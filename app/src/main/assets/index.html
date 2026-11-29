@@ -1,461 +1,1185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bg">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Подаръци</title>
 <style>
-:root{color-scheme:light dark;
---bg:#fff;--ink:#1a1a19;--ink2:#6b6a66;--ink3:#8d8c86;--line:rgba(0,0,0,.09);--line2:rgba(0,0,0,.28);--neutral:rgba(0,0,0,.05);
---prim:#191919;--onprim:#fff;--ok:#3B6D11;--warn:#BA7517;--danger:#A32D2D;
---c-bg:#FAECE7;--c-lbl:#993C1D;--c-ttl:#712B13;--sheet:#fff;--scrim:rgba(0,0,0,.4)}
-@media(prefers-color-scheme:dark){:root{
---bg:#1f1f1f;--ink:#ededed;--ink2:#a3a3a0;--ink3:#7d7d79;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.3);--neutral:rgba(255,255,255,.07);
---prim:#efefef;--onprim:#191919;--ok:#97C459;--warn:#EF9F27;--danger:#F09595;
---c-bg:#4A1B0C;--c-lbl:#F0997B;--c-ttl:#FAECE7;--sheet:#2a2a2a;--scrim:rgba(0,0,0,.6)}}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Roboto,"Segoe UI",system-ui,sans-serif}
-body{padding:16px 16px 90px;max-width:520px;margin:0 auto;overflow-x:hidden}
-p{margin:0}
-svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-button{font:inherit;color:var(--ink);background:transparent;border:0.5px solid var(--line2);border-radius:8px;height:44px;padding:0 10px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
-button svg.i{width:18px;height:18px}
-button:active{transform:scale(.98)}
-button.pri{background:var(--prim);color:var(--onprim);border:0}
-button.ic{border:0;width:44px;padding:0;color:var(--ink2)}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;min-height:44px}
-.top h1{font-size:22px;font-weight:500;margin:0}
-.hero{background:var(--c-bg);border-radius:16px;padding:14px 16px;margin-bottom:14px;cursor:pointer}
-.hero .l{font-size:13px;color:var(--c-lbl)}
-.hero .t{font-size:18px;font-weight:500;color:var(--c-ttl);margin:2px 0}
-.hero .b{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.hero .d{font-size:24px;font-weight:500;color:var(--c-ttl);white-space:nowrap}
-.pills{display:flex;gap:8px;margin-bottom:6px;overflow-x:auto;scrollbar-width:none}
-.pills::-webkit-scrollbar{display:none}
-.pill{font-size:13px;padding:5px 12px;border-radius:999px;white-space:nowrap;background:var(--neutral);color:var(--ink2);border:0;height:auto;cursor:pointer}
-.pill.on{background:var(--prim);color:var(--onprim)}
-.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--line);cursor:pointer}
-.row:last-child,.row:has(+.btns),.row:has(+h2){border-bottom:0}
-.gi{width:28px;display:flex;justify-content:center;flex:none}
-.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;flex:none}
-.grow{flex:1;min-width:0}
-.nm{font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sub{font-size:13px;color:var(--ink2)}
-.days{font-size:14px;color:var(--ink2);white-space:nowrap}
-.days.hot{color:var(--c-lbl);font-weight:500}
-.btns{display:flex;gap:8px;margin-top:10px}
-.btns button{flex:1}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.tile{background:var(--neutral);border-radius:8px;padding:10px 12px}
-.tile .v{font-weight:500}
-h2{font-size:15px;font-weight:500;margin:16px 0 2px}
-.ideat{font-size:15px}
-.price{font-size:14px;white-space:nowrap}
-.st{border:0;width:36px;height:36px;padding:0;margin:-4px;flex:none}
-.st svg.i{width:22px;height:22px}
-.ok{color:var(--ok)}.warn{color:var(--warn)}.mut{color:var(--ink2)}
-.empty{text-align:center;padding:40px 12px}
-.empty .big{width:72px;height:72px;border-radius:50%;background:var(--c-bg);color:var(--c-lbl);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
-.empty .big svg.i{width:34px;height:34px}
-.empty h3{font-size:18px;font-weight:500;margin:0 0 6px}
-.note{font-size:13px;color:var(--ink3);text-align:center;margin-top:18px}
-.note a{color:var(--ink2);text-decoration:underline}
-input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--neutral);border:0.5px solid var(--line);border-radius:8px;height:44px;padding:0 12px;width:100%}
-textarea{height:auto;min-height:72px;padding:10px 12px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--line2);outline-offset:0}
-label.f{display:block;font-size:13px;color:var(--ink2);margin:12px 0 4px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px}
-.err{font-size:13px;color:var(--danger);margin-top:4px}
-.seg{display:flex;gap:6px}
-.seg .pill{flex:1;height:40px;font-size:14px;padding:0 4px}
-.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px}
-.chk input{width:22px;height:22px;flex:none;accent-color:var(--prim)}
-.scrim{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;z-index:10;animation:fade .15s}
-.sheet{background:var(--sheet);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:8px 16px 20px;max-height:92vh;overflow-y:auto;animation:up .2s ease-out}
-.grab{width:36px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 6px}
-.sh{display:flex;align-items:center;justify-content:space-between}
-.sh h3{font-size:18px;font-weight:500;margin:0}
-.del{color:var(--danger);border-color:transparent;width:100%;margin-top:6px}
-.toast{position:fixed;left:16px;right:16px;bottom:20px;max-width:488px;margin:0 auto;background:var(--prim);color:var(--onprim);border-radius:10px;padding:6px 6px 6px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;z-index:20;animation:up .2s}
-.toast button{color:var(--onprim);border:0;height:36px;font-weight:500}
-.sug{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--line)}
-.sug button{width:40px;height:40px;padding:0;flex:none}
-.sug.added button{color:var(--ok);border-color:transparent}
-#search{margin-bottom:12px}
-@keyframes up{from{transform:translateY(24px);opacity:0}}
+:root{
+  --page:#ECE6E0;
+  --app-bg:#FBF8F4; --surface:#FFFFFF; --surface-2:#F4EEE8; --surface-3:#EAE2DA;
+  --line:#E8DFD6; --ink:#221B19; --ink-2:#6B605A; --ink-3:#9A8F88;
+  --primary:#C8364E; --on-primary:#FFFFFF; --primary-soft:#FBE4E7; --primary-ink:#9E1F37;
+  --hero-1:#C8364E; --hero-2:#8E1E40;
+  --gold:#A86A00; --gold-soft:#FFF0D2;
+  --teal:#0B7F73; --teal-soft:#D8F1ED;
+  --indigo:#4553C9; --indigo-soft:#E3E6FB;
+  --scrim:rgba(24,16,14,.45);
+  --shadow:0 1px 2px rgba(60,30,20,.06),0 4px 14px rgba(60,30,20,.06);
+  --sheet-shadow:0 -10px 30px rgba(40,20,10,.18);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --page:#0B0909;
+    --app-bg:#151213; --surface:#1F1A1C; --surface-2:#2A2426; --surface-3:#342D30;
+    --line:#362E31; --ink:#F4EEEB; --ink-2:#BBAFAA; --ink-3:#877C78;
+    --primary:#FF7086; --on-primary:#2E0712; --primary-soft:#3E1B23; --primary-ink:#FFB4C0;
+    --hero-1:#7A1F35; --hero-2:#3F1022;
+    --gold:#F2B54A; --gold-soft:#3A2C12;
+    --teal:#56D3C1; --teal-soft:#123430;
+    --indigo:#9AA5FF; --indigo-soft:#23274A;
+    --scrim:rgba(0,0,0,.6);
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+    --sheet-shadow:0 -10px 30px rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{
+  height:100%;overflow:hidden;background:var(--page);color:var(--ink);
+  font-family:Roboto,"Google Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  line-height:1.4;overscroll-behavior:none;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;color:inherit}
+svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.s18{width:18px;height:18px}
+svg.s20{width:20px;height:20px}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+/* ---------- app shell ---------- */
+#app{position:relative;height:100%;max-width:560px;margin:0 auto;overflow:hidden;background:var(--app-bg);color:var(--ink);display:flex;flex-direction:column;isolation:isolate}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative;padding-top:env(safe-area-inset-top)}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ---------- app bar ---------- */
+.appbar{display:flex;align-items:center;gap:4px;padding:4px 8px 4px 20px;min-height:60px}
+.appbar.back{padding-left:6px}
+.appbar h2{flex:1;font-size:22px;font-weight:600;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appbar h2.sm{font-size:18px;font-weight:500}
+.icon-btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ink);position:relative;flex:none}
+.icon-btn:active{background:var(--surface-2)}
+.dot-badge{position:absolute;top:11px;right:12px;width:9px;height:9px;border-radius:50%;background:var(--primary);border:2px solid var(--app-bg)}
+.greet{padding:0 20px 10px;color:var(--ink-2);font-size:14.5px}
+.searchbar{padding:0 16px 12px}
+.searchbar .input{background:var(--surface)}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+
+/* ---------- hero ---------- */
+.hero{margin:0 16px;border-radius:28px;padding:18px 18px 16px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,var(--hero-1),var(--hero-2))}
+.hero .ribbon{position:absolute;right:-30px;top:-30px;width:170px;height:170px;opacity:.13}
+.hero .lbl{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.85;font-weight:600;display:flex;align-items:center;gap:6px}
+.hero-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:10px}
+.hero h3{font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+.hero .date{opacity:.85;font-size:14px;margin-top:4px}
+.count{width:84px;height:84px;flex:none;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;text-align:center;position:relative}
+.count svg{position:absolute;inset:0;width:84px;height:84px;transform:rotate(-90deg)}
+.count b{font-size:30px;line-height:1;display:block}
+.count b.word{font-size:19px}
+.count small{font-size:12px;opacity:.9}
+.hero-chips{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.hchip{display:flex;align-items:center;gap:5px;white-space:nowrap;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:500}
+.hero-cta{margin-top:14px;width:100%;min-height:48px;border-radius:999px;background:#fff;color:#8E1E40;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px}
+.hero-cta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:8px;padding:18px 16px 6px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:500;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.chip .c{font-size:12px;color:var(--ink-3);font-weight:500}
+.chip.on{background:var(--ink);color:var(--app-bg);border-color:var(--ink)}
+.chip.on .c{color:inherit;opacity:.7}
+.chip .gdot{width:8px;height:8px;border-radius:50%}
+
+.sec{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 8px;gap:12px}
+.sec h4{font-size:15px;font-weight:600}
+.sec .link{font-size:14px;color:var(--primary);font-weight:500;min-height:44px;display:flex;align-items:center;gap:4px}
+.sec .muted{font-size:13px;color:var(--ink-3);font-weight:400}
+
+/* ---------- people list ---------- */
+.list{margin:0 16px;background:var(--surface);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.person{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:76px;width:100%;text-align:left}
+.person:active{background:var(--surface-2)}
+.person + .person{border-top:1px solid var(--line)}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.av.fam{background:var(--primary-soft);color:var(--primary-ink)}
+.av.fri{background:var(--teal-soft);color:var(--teal)}
+.av.work{background:var(--indigo-soft);color:var(--indigo)}
+.av.fam2{background:var(--gold-soft);color:var(--gold)}
+.pbody{flex:1;min-width:0}
+.pname{font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px;min-width:0}
+.pname .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gtag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;flex:none}
+.gtag.fam{background:var(--primary-soft);color:var(--primary-ink)}
+.gtag.fri{background:var(--teal-soft);color:var(--teal)}
+.gtag.work{background:var(--indigo-soft);color:var(--indigo)}
+.gtag.oth{background:var(--gold-soft);color:var(--gold)}
+.pocc{display:flex;align-items:center;gap:6px;color:var(--ink-2);font-size:13.5px;margin-top:3px;white-space:nowrap;overflow:hidden}
+.pocc span{overflow:hidden;text-overflow:ellipsis}
+.pmeta{font-size:12.5px;color:var(--ink-3);margin-top:4px;display:flex;gap:6px;align-items:center}
+.pmeta .warn{color:var(--gold);font-weight:600}
+.days{text-align:right;flex:none}
+.days b{font-size:20px;display:block;line-height:1.05}
+.days b.word{font-size:16px}
+.days small{font-size:12px;color:var(--ink-3)}
+.days.soon b{color:var(--primary)}
+.blank{margin:0 16px;background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:22px 20px;text-align:center;color:var(--ink-2);font-size:14.5px;line-height:1.5}
+.blank b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+/* ---------- action bar & nav ---------- */
+.actions{position:absolute;left:0;right:0;bottom:80px;padding:12px 16px;display:flex;gap:10px;z-index:2;
+  background:linear-gradient(to top,var(--app-bg) 60%,transparent)}
+.actions.solo{bottom:0;padding-bottom:max(12px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--app-bg) 70%,transparent)}
+.btn{min-height:52px;border-radius:999px;padding:0 16px;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;flex:1;white-space:nowrap}
+.btn.filled{background:var(--primary);color:var(--on-primary);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--primary) 70%,transparent)}
+.btn.tonal{background:var(--primary-soft);color:var(--primary-ink)}
+.btn.outline{border:1.5px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.danger{border:1.5px solid color-mix(in srgb,var(--primary) 40%,transparent);color:var(--primary)}
+.btn.block{width:100%;flex:none}
+.btn:active{filter:brightness(.95)}
+.nav{height:80px;flex:none;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:8px 8px 0;position:relative;z-index:3;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:500;color:var(--ink-2);min-height:56px;justify-content:flex-start}
+.nav .pill{width:60px;height:32px;border-radius:16px;display:grid;place-items:center}
+.nav button.on{color:var(--ink);font-weight:600}
+.nav button.on .pill{background:var(--primary-soft);color:var(--primary-ink)}
+
+/* ---------- person ---------- */
+.phead{display:flex;align-items:center;gap:16px;padding:4px 20px 18px}
+.phead .av{width:72px;height:72px;font-size:28px}
+.phead h3{font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.1;overflow-wrap:anywhere}
+.phead p{font-size:14px;color:var(--ink-2);margin-top:6px;display:flex;align-items:center;gap:8px}
+.occ{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.occ.one{grid-template-columns:1fr}
+.ocard{background:var(--surface);border-radius:20px;padding:14px;box-shadow:var(--shadow);border:1.5px solid transparent;min-width:0}
+.ocard.next{border-color:var(--primary);background:var(--primary-soft)}
+.ocard .oh{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);font-weight:500}
+.ocard .oh span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ocard.next .oh{color:var(--primary-ink)}
+.ocard b{display:block;font-size:19px;margin-top:8px}
+.ocard small{font-size:13px;color:var(--ink-3)}
+.ocard.next small{color:var(--primary-ink);font-weight:600}
+.ocard.add{display:flex;align-items:center;justify-content:center;gap:8px;min-height:96px;color:var(--ink-2);border:1.5px dashed var(--line);box-shadow:none;background:transparent;font-weight:500;width:100%}
+.also{margin:10px 16px 0;font-size:13.5px;color:var(--ink-2);display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:var(--surface-2)}
+
+.card{margin:12px 16px 0;background:var(--surface);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+.card h4{font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card p{font-size:14px;color:var(--ink-2);margin-top:6px;line-height:1.5}
+.budget-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.budget-top .k{font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.budget-top .v{font-size:28px;font-weight:700;margin-top:2px;letter-spacing:-.01em}
+.budget-top .left{text-align:right}
+.budget-top .left .v{font-size:20px;color:var(--teal)}
+.budget-top .left .v.over{color:var(--primary)}
+.budget-top .set{min-height:44px;padding:0 14px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font-weight:600;font-size:14px}
+.bar{height:12px;border-radius:8px;background:var(--surface-2);margin-top:14px;display:flex;overflow:hidden}
+.bar i{display:block;height:100%}
+.bar .sp{background:var(--primary)}
+.bar .pl{background:color-mix(in srgb,var(--primary) 35%,transparent)}
+.legend{display:flex;gap:16px;margin-top:10px;font-size:12.5px;color:var(--ink-2);flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:block}
+
+.likes{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px}
+.like{min-height:40px;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14px;color:var(--ink)}
+.like svg{color:var(--primary)}
+.like.add{border-style:dashed;color:var(--ink-2);background:transparent}
+.likes.pick{padding:0;margin-top:10px}
+.likes.pick .like{min-height:44px;background:var(--app-bg)}
+.likes.pick .like.on{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-ink)}
+
+.ideas{margin:0 16px;display:flex;flex-direction:column;gap:8px}
+.idea{background:var(--surface);border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);min-height:72px;cursor:pointer;text-align:left}
+.idea:active{background:var(--surface-2)}
+.idea .ib{flex:1;min-width:0}
+.idea .t{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.idea .n{font-size:13px;color:var(--ink-3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idea .pr{text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.idea .pr b{font-size:16px}
+.st{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px 3px 7px;border-radius:999px;position:relative}
+.st::before{content:"";position:absolute;inset:-12px -6px}
+.st svg{width:14px;height:14px;stroke-width:2.2}
+.st.idea-s{background:var(--surface-2);color:var(--ink-2)}
+.st.bought{background:var(--gold-soft);color:var(--gold)}
+.st.given{background:var(--teal-soft);color:var(--teal)}
+
+.history{margin:0 16px;background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:6px 0;overflow:hidden}
+.hrow{display:flex;gap:14px;padding:12px 16px;align-items:center;width:100%;text-align:left;min-height:64px}
+.hrow:active{background:var(--surface-2)}
+.hrow + .hrow{border-top:1px solid var(--line)}
+.yr{width:52px;flex:none;text-align:center;border-radius:12px;background:var(--surface-2);padding:6px 0}
+.yr b{display:block;font-size:15px}
+.yr small{font-size:11px;color:var(--ink-3)}
+.hrow .hb{flex:1;min-width:0}
+.hrow .hb .t{font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.hrow .hb .o{font-size:12.5px;color:var(--ink-3);margin-top:2px;display:flex;gap:5px;align-items:center}
+.hrow .p{font-size:14px;color:var(--ink-2)}
+.hempty{padding:14px 16px;font-size:14px;color:var(--ink-3)}
+.hint{margin:10px 16px 0;font-size:12.5px;color:var(--ink-3);display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.spacer{height:110px}
+
+/* ---------- sheet ---------- */
+#overlay{position:fixed;top:0;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;z-index:30}
+.scrim{position:absolute;inset:0;background:var(--scrim);animation:fade .2s ease-out}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);color:var(--ink);border-radius:28px 28px 0 0;box-shadow:var(--sheet-shadow);padding:8px 20px 0;display:flex;flex-direction:column;max-height:92%;animation:up .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.handle{width:36px;height:4px;border-radius:4px;background:var(--ink-3);opacity:.5;margin:6px auto 10px;flex:none}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex:none}
+.sheet-h h3{font-size:20px;font-weight:600}
+.sheet-body{flex:1;overflow-y:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+.sheet-body::-webkit-scrollbar{display:none}
+.fld{margin-top:14px}
+.fld > label,.lbl2{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:8px}
+.fld .opt{font-weight:400;color:var(--ink-3)}
+.who{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.who::-webkit-scrollbar{display:none}
+.wchip{flex:none;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px 0 5px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;font-weight:500}
+.wchip .av{width:34px;height:34px;font-size:14px}
+.wchip.on{border:2px solid var(--primary);background:var(--primary-soft);color:var(--primary-ink)}
+.input{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--app-bg);padding:0 14px;display:flex;align-items:center;font-size:16px;gap:10px;position:relative}
+.input:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
+.input input,.input textarea,.input select{flex:1;min-width:0;border:0;background:none;outline:none;font-size:16px;color:var(--ink);height:48px}
+.input input::placeholder,.input textarea::placeholder{color:var(--ink-3)}
+.input.area{align-items:flex-start;padding:12px 14px;min-height:76px;font-size:15px;line-height:1.45}
+.input textarea{height:auto;min-height:52px;resize:none;font-size:15px;line-height:1.45}
+.input select{appearance:none;-webkit-appearance:none;padding-right:24px;cursor:pointer}
+.input .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%) rotate(90deg);color:var(--ink-3);pointer-events:none}
+.input .lead{color:var(--primary)}
+.input .sfx{margin-left:auto;color:var(--ink-2);font-weight:600}
+.input.bad{border-color:var(--primary)}
+.row2{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+.row2d{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.help{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+.help.warn{color:var(--gold);font-weight:500;display:flex;gap:6px;align-items:flex-start}
+.err{font-size:12.5px;color:var(--primary);margin-top:6px;font-weight:500}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface-2);border-radius:16px;padding:4px;gap:4px}
+.seg.g2{grid-template-columns:1fr 1fr}
+.seg button{min-height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+.seg button.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+.seg button.on svg{color:var(--primary)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 14px;border-radius:14px;background:var(--app-bg);border:1.5px solid var(--line);font-size:15px;cursor:pointer}
+.switch-row span{display:flex;align-items:center;gap:10px}
+.switch-row svg{color:var(--teal)}
+.sw{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:16px;background:var(--surface-3);position:relative;flex:none;cursor:pointer;transition:background .15s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.sw:checked{background:var(--primary)}
+.sw:checked::after{transform:translateX(20px);background:var(--on-primary)}
+.sheet-foot{display:flex;gap:10px;padding:14px 0 max(12px,env(safe-area-inset-bottom));flex:none}
+.sheet-foot .btn.ghost{flex:0 0 auto;padding:0 18px;color:var(--ink-2)}
+.menu-item{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:0 4px;font-size:16px;text-align:left;border-radius:12px}
+.menu-item:active{background:var(--surface-2)}
+.menu-item.danger{color:var(--primary)}
+.sheet p.lead{font-size:15px;color:var(--ink-2);line-height:1.5;margin:2px 0 6px}
+
+/* ---------- suggestions ---------- */
+.ctx{margin:0 16px;border-radius:20px;padding:14px 16px;background:var(--primary-soft);color:var(--primary-ink)}
+.ctx .r{display:flex;gap:10px;align-items:center}
+.ctx b{font-size:15px}
+.ctx p{font-size:13px;margin-top:6px;opacity:.9;line-height:1.5}
+.sug{margin:0 16px;display:flex;flex-direction:column;gap:10px}
+.sitem{background:var(--surface);border-radius:22px;padding:14px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow)}
+.tile{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.tile.r{background:var(--primary-soft);color:var(--primary-ink)}
+.tile.g{background:var(--teal-soft);color:var(--teal)}
+.tile.y{background:var(--gold-soft);color:var(--gold)}
+.tile.b{background:var(--indigo-soft);color:var(--indigo)}
+.sitem .sb{flex:1;min-width:0}
+.sitem .t{font-size:15px;font-weight:600;line-height:1.3}
+.sitem .why{font-size:12.5px;color:var(--ink-3);margin-top:4px;display:flex;align-items:center;gap:5px}
+.sitem .pr{font-size:14px;font-weight:600;margin-top:4px;color:var(--ink-2)}
+.add-btn{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--primary);color:var(--on-primary)}
+.add-btn.ok{background:var(--teal-soft);color:var(--teal)}
+.hidden-note{margin:12px 16px 0;padding:12px 14px;border-radius:16px;border:1px dashed var(--line);font-size:13px;color:var(--ink-2);display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.hidden-note b{color:var(--ink)}
+#snack{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;z-index:40;pointer-events:none}
+.snack{position:absolute;left:16px;right:16px;background:var(--ink);color:var(--app-bg);border-radius:14px;padding:0 8px 0 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.25);pointer-events:auto;animation:fade .2s}
+.snack span{padding:8px 0}
+.snack button{color:var(--primary);font-weight:600;min-height:44px;padding:0 12px;filter:brightness(1.35);flex:none}
+
+/* ---------- empty ---------- */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 28px 0}
+.empty .art{width:236px;height:200px;margin-top:8px}
+.empty h3{font-size:24px;font-weight:700;margin-top:14px;letter-spacing:-.01em}
+.empty p{color:var(--ink-2);font-size:15px;margin-top:8px;line-height:1.5}
+.empty .btns{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.auto{margin:26px 16px 0;background:var(--surface);border-radius:22px;padding:6px 0;box-shadow:var(--shadow)}
+.auto .ar{display:flex;gap:14px;align-items:center;padding:12px 16px;text-align:left}
+.auto .ar + .ar{border-top:1px solid var(--line)}
+.auto .tile{width:44px;height:44px;border-radius:14px}
+.auto .ar b{font-size:14.5px;display:block}
+.auto .ar small{font-size:12.5px;color:var(--ink-3)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stats div{background:var(--surface-2);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-size:20px}
+.stats small{font-size:12px;color:var(--ink-3)}
+.card .btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<svg width="0" height="0" style="position:absolute">
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></symbol>
-<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M3 12h1m8-9v1m8 8h1M5.6 5.6l.7.7m12.1-.7-.7.7M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0-1 3a2 2 0 0 1-4 0a3.5 3.5 0 0 0-1-3M9.7 17h4.6"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14M5 12l6 6M5 12l6-6"/></symbol>
-<symbol id="i-edit" viewBox="0 0 24 24"><path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"/><path d="M20.4 6.6a2.1 2.1 0 0 0-3-3L9 12v3h3l8.4-8.4zM16 5l3 3"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></symbol>
-<symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C9 3 11 5 12 8c1-3 3-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
-<symbol id="i-spark" viewBox="0 0 24 24"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2-2a2 2 0 0 1-2-2a2 2 0 0 1-2 2zm0-12a2 2 0 0 1 2 2a2 2 0 0 1 2-2a2 2 0 0 1-2-2a2 2 0 0 1-2 2zM9 18a6 6 0 0 1 6-6a6 6 0 0 1-6-6a6 6 0 0 1-6 6a6 6 0 0 1 6 6z"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
-<symbol id="i-down" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/></symbol>
-<symbol id="i-up" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5 5 5M12 4v12"/></symbol>
-<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13M12 8C10.5 4.5 9 3.5 7.8 3.6 6 3.8 6 7.5 12 8zm0 0c1.5-3.5 3-4.5 4.2-4.4C18 3.8 18 7.5 12 8z"/></symbol>
+    <symbol id="cake" viewBox="0 0 24 24"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16.5c1.6 1 3.2 1 4.6 0s3-1 4.6 0 3.2 1 4.8 0M12 12V8.5M12 6c.9-.8.9-2 0-3-.9 1-.9 2.2 0 3z"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 3.5l2.4 5 5.5.7-4 3.8 1 5.4L12 15.8l-4.9 2.6 1-5.4-4-3.8 5.5-.7z"/></symbol>
+    <symbol id="tree" viewBox="0 0 24 24"><path d="M12 2.5 16.5 8H14l4 5h-2.6l3.6 5H5l3.6-5H6l4-5H7.5zM12 18v3.5"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2zM10 21h4"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3a6.2 6.2 0 0 1 3.5 5.7"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1v.1h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3.5l1.7 4.6L16.3 10l-4.6 1.7L10 16.3l-1.7-4.6L3.7 10l4.6-1.9zM18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5M3.5 3.5v5h5M12 7.5V12l3 2"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M19 7V5.5A1.5 1.5 0 0 0 17.5 4H6a2 2 0 0 0 0 4h14v11a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6M16 14h.01"/></symbol>
+    <symbol id="cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="18.5" r="1.3"/></symbol>
+    <symbol id="cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.3l2-7.5H6.3M9 20h.01M17 20h.01"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C5 10.5 10.5 5 20 4c0 9.5-5.5 15-13.5 15zM5 19l7.5-7.5"/></symbol>
+    <symbol id="mug" viewBox="0 0 24 24"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.7.8-.7 1.7 0 2.5M12 3.5c-.7.8-.7 1.7 0 2.5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M4 18.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13v-4"/></symbol>
+    <symbol id="headph" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1zM20 15h-3v5h2a1 1 0 0 0 1-1z"/></symbol>
+    <symbol id="pot" viewBox="0 0 24 24"><path d="M3.5 9.5h17M5 9.5l1.6 9.6a1 1 0 0 0 1 .9h8.8a1 1 0 0 0 1-.9L19 9.5M12 9.5c0-3 1.5-5 3.5-6M12 9.5c0-2-1-3.5-3-4.5"/></symbol>
+    <symbol id="seed" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5zM12 15c0-3-2.3-5-5.5-5 0 3 2.3 5 5.5 5zM7 21h10"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.5.8-1.6 2.2-3.1 3.5M6.6 6.6C4.6 7.9 3.1 9.8 2.5 12c1 1.5 4.5 6 9.5 6 1.6 0 3-.4 4.3-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M4.5 19.5h15"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V5M7 9.5l5-5 5 5M4.5 19.5h15"/></symbol>
+    <symbol id="cutlery" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3"/></symbol>
+    <symbol id="dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></symbol>
+    <symbol id="mountain" viewBox="0 0 24 24"><path d="M3 20 9.5 8l4 7 2.5-4L21 20zM7.6 11.5l1.9 1.5 1.9-1.5"/></symbol>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7zM10 13l11-10"/></symbol>
+    <symbol id="wine" viewBox="0 0 24 24"><path d="M8 3h8l-.5 5a3.5 3.5 0 0 1-7 0zM12 11.5V20M8.5 20.5h7"/></symbol>
+    <symbol id="shirt" viewBox="0 0 24 24"><path d="M8 3.5 4 6 2.5 10l3 1.5V20h13v-8.5l3-1.5L20 6l-4-2.5a4 4 0 0 1-8 0z"/></symbol>
+    <symbol id="car" viewBox="0 0 24 24"><path d="M5 16.5H3.5V12l2-5h13l2 5v4.5H19M5 12h14M9 16.5h6"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></symbol>
+    <symbol id="fish" viewBox="0 0 24 24"><path d="M3 12c3-4.5 9-6 13-3l4.5-3v12L16 15c-4 3-10 1.5-13-3z"/><circle cx="8" cy="11" r=".7" fill="currentColor"/></symbol>
+    <symbol id="brush" viewBox="0 0 24 24"><path d="M18.5 3.5 10 12l2 2 8.5-8.5a1.4 1.4 0 0 0-2-2zM10 12c-2 0-3.5 1.5-3.5 3.5 0 1.5-1 2.5-3 3 2 1.5 6 1.5 7.5-.5 1-1.2 1-2.8 1-4z"/></symbol>
+    <symbol id="film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+    <symbol id="paw" viewBox="0 0 24 24"><circle cx="6.5" cy="10.5" r="1.8"/><circle cx="10" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18" cy="10.5" r="1.8"/><path d="M12.2 12c-3 0-5.5 3.5-5.5 5.5 0 1.5 1.2 2.5 2.7 2.5 1 0 1.8-.5 2.8-.5s1.8.5 2.8.5c1.5 0 2.7-1 2.7-2.5 0-2-2.5-5.5-5.5-5.5z"/></symbol>
+    <symbol id="house" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  </defs>
 </svg>
+
+<div id="app"></div>
+<div id="overlay" hidden></div>
+<div id="snack"></div>
+<input type="file" id="fileIn" accept="application/json,.json,text/plain" hidden>
+
 <script>
-{
-const KEY='podaratsi.v1';
-const GROUPS=['Семейство','Приятели','Работа','Друго'];
-const MON=['яну.','февр.','март','апр.','май','юни','юли','авг.','септ.','окт.','ноем.','дек.'];
-const MONF=['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
-const TINTS=[['#FAECE7','#712B13','#712B13','#FAECE7'],['#E1F5EE','#085041','#085041','#E1F5EE'],['#EEEDFE','#3C3489','#3C3489','#EEEDFE'],['#F1EFE8','#444441','#444441','#F1EFE8'],['#FBEAF0','#72243E','#72243E','#FBEAF0'],['#E6F1FB','#0C447C','#0C447C','#E6F1FB']];
-const dark=matchMedia('(prefers-color-scheme: dark)');
+(function(){
+'use strict';
 
-let S={people:[]};
-try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.people))S=d}}catch(e){}
-let view={screen:'home',pid:null,filter:'Всички',q:'',searchOpen:false};
-let sheet=null, undoSnap=null, toastTimer=null;
+/* ================= данни ================= */
+var KEY='podaratsi.v1';
+var GROUPS=['Семейство','Приятели','Работа','Друго'];
+var MONF=['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
+var MON3=['яну','фев','мар','апр','май','юни','юли','авг','сеп','окт','ное','дек'];
+var WD=['нд','пн','вт','ср','чт','пт','сб'];
+var WDF=['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'];
 
-const $=s=>document.querySelector(s);
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic=(n,cls='')=>`<svg class="i ${cls}"><use href="#i-${n}"/></svg>`;
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const person=id=>S.people.find(p=>p.id===id);
-const money=n=>(Math.round(n*100)/100).toLocaleString('bg-BG',{maximumFractionDigits:2})+' €';
-const plural=(n,one,many)=>n===1?`1 ${one}`:`${n} ${many}`;
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 
-function today(){const d=new Date();d.setHours(0,0,0,0);return d}
-function daysUntil(md){
-  if(!md)return null;const [m,d]=md.split('-').map(Number);if(!m||!d)return null;
-  const t=today();let x=new Date(t.getFullYear(),m-1,d);
+function normalize(d){
+  if(!d||typeof d!=='object'||!Array.isArray(d.people))return null;
+  d.people=d.people.filter(function(p){return p&&typeof p==='object'});
+  d.people.forEach(function(p,i){
+    if(!p.id)p.id=uid();
+    p.name=String(p.name==null?'':p.name).trim()||'Без име';
+    if(GROUPS.indexOf(p.group)<0)p.group=p.group?'Друго':'Семейство';
+    if(Array.isArray(p.likes))p.likes=p.likes.join(', ');
+    if(p.likes==null)p.likes='';
+    p.likes=String(p.likes);
+    if(p.tint==null)p.tint=i;
+    if(!Array.isArray(p.ideas))p.ideas=[];
+    p.ideas=p.ideas.filter(function(x){return x&&typeof x==='object'});
+    p.ideas.forEach(function(x){
+      if(!x.id)x.id=uid();
+      x.text=String(x.text==null?'':x.text);
+      if(['idea','bought','given'].indexOf(x.status)<0)x.status='idea';
+    });
+  });
+  return d;
+}
+
+var S={people:[]};
+try{var raw=localStorage.getItem(KEY);if(raw){var d0=normalize(JSON.parse(raw));if(d0)S=d0}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ================= имени дни ================= */
+var ND=[
+ ['01-01','Васильовден',['васил','василка','василена','васко']],
+ ['01-06','Йордановден',['йордан','йорданка','дана','данчо','богдан','богдана','божидар','божидара','божана','бояна']],
+ ['01-07','Ивановден',['иван','иванка','ивана','ваня','ванко','йоан','йоана','жан','жана','ивайло','ивелина','иво']],
+ ['01-17','Антоновден',['антон','антония','андон','тони']],
+ ['01-18','Атанасовден',['атанас','атанаска','наско','таня','тания']],
+ ['02-01','Трифоновден',['трифон','трифонка']],
+ ['02-10','Харалампиевден',['харалампи','ламби']],
+ ['02-14','Св. Валентин',['валентин','валентина']],
+ ['03-25','Благовещение',['благой','благовест','благовеста','блага','евангелина','вангел']],
+ ['05-06','Гергьовден',['георги','георгина','гергана','гошо','жоро','гюро','гинка']],
+ ['05-11','Св. Кирил и Методий',['кирил','кирила','методий']],
+ ['05-21','Св. Константин и Елена',['константин','костадин','коста','косьо','елена','еленка','лена','ели']],
+ ['06-29','Петровден',['петър','петя','петра','петрана','пепа','павел','павлина','паулина','павлин']],
+ ['07-17','Св. Марина',['марина','огнян','огняна','маргарита']],
+ ['07-20','Илинден',['илия','илиян','илияна','илиана','илко']],
+ ['07-27','Пантелеймоновден',['пантелей','пантелеймон']],
+ ['08-15','Голяма Богородица',['мария','мариана','марияна','мариян','марин','мара','мариела','мариета','маша','мими','мира']],
+ ['09-17','Вяра, Надежда и Любов',['вяра','надежда','надя','любов','люба','любка','любомир','софия','софи']],
+ ['10-14','Петковден',['петко','петкан','параскева','петкана']],
+ ['10-18','Лукинден',['лука','лъчезар','лъчезара']],
+ ['10-26','Димитровден',['димитър','димитрина','митко','митра','димана','димо','мими']],
+ ['11-08','Архангелова задушница',['михаил','михаела','мишо','гаврил','гавраил','ангел','ангелина','рафаил','серафим']],
+ ['11-11','Св. Мина',['мина','виктор','виктория']],
+ ['11-24','Екатерина',['екатерина','катерина','катя','катина','кети']],
+ ['11-30','Андреевден',['андрей','андреа','андрея','андриана','първан']],
+ ['12-04','Варвара',['варвара']],
+ ['12-05','Савовден',['сава','савина','савка']],
+ ['12-06','Никулден',['никола','николай','николина','нина','кольо','никол']],
+ ['12-09','Анинден',['анна','ана','анка','ани','анелия','анета']],
+ ['12-12','Спиридоновден',['спиридон','спиро']],
+ ['12-17','Даниеловден',['даниел','даниела','данаил','данаила']],
+ ['12-20','Игнажден',['игнат','игнатий']],
+ ['12-22','Анастасия',['анастасия','настя']],
+ ['12-25','Коледа',['христо','христина','християн','кристиан','кристина','емануил','емануела']],
+ ['12-27','Стефановден',['стефан','стефка','стефани','стефания','стоян','стоянка','венцислав','венцислава','фани']]
+];
+function nameDayFor(name){
+  var w=String(name||'').trim().toLowerCase().split(/[\s,.(]+/);
+  for(var k=0;k<w.length;k++){for(var i=0;i<ND.length;i++){if(ND[i][2].indexOf(w[k])>=0)return {md:ND[i][0],feast:ND[i][1]}}}
+  return null;
+}
+function feastFor(md){for(var i=0;i<ND.length;i++)if(ND[i][0]===md)return ND[i][1];return ''}
+
+/* ================= каталог с идеи (без интернет) ================= */
+// [заглавие, цена €, етикети: e = преживяване, h = ръчна изработка]
+var CAT=[
+ {name:'Градинарство',icon:'leaf',tone:'g',keys:['градин','цвет','растен','двор','саксии','разсад','овощ'],items:[
+  ['Градинска престилка с джобове',22,''],['Комплект градински ръкавици и ножици',28,''],['Семена от стари български сортове домати',9,''],['Керамична саксия с подложка',24,'h'],['Ръчно плетена висяща кашпа',18,'h'],['Обиколка на ботаническа градина с беседа',15,'e'],['Електрическа ножица за храсти',65,'']]},
+ {name:'Чай',icon:'mug',tone:'r',keys:['чай','билк'],items:[
+  ['Ръчно рисувана чаша с цедка за чай',16,'h'],['Билков чай от Родопите, комплект',18,''],['Стъклен чайник с цедка',25,''],['Чаена церемония за двама',35,'e'],['Мед и билки в подаръчна кошница',22,'h']]},
+ {name:'Кафе',icon:'mug',tone:'y',keys:['кафе','еспресо','капучино'],items:[
+  ['Ръчна мелничка за кафе',35,''],['Прясно изпечено кафе от малка печена',18,''],['Френска преса',25,''],['Курс по латте арт',45,'e'],['Керамична чаша за кафе, ръчна изработка',14,'h']]},
+ {name:'Книги',icon:'book',tone:'b',keys:['книг','чет','роман','поези','литератур','криминал'],items:[
+  ['Нов роман от любим автор',18,''],['Ваучер за книжарница',30,''],['Лампа за четене с щипка',20,''],['Кожен разделител с гравюра',12,'h'],['Аудиокниги, абонамент за 3 месеца',27,''],['Литературна вечер или среща с автор',15,'e']]},
+ {name:'Готвене',icon:'cutlery',tone:'r',keys:['готв','кухн','печ','хляб','рецепт','сладкиш','торт'],items:[
+  ['Курс по готвене за двама',60,'e'],['Чугунен съд за фурна',55,''],['Престилка с бродирано име',20,'h'],['Комплект подправки от цял свят',22,''],['Дървена дъска за рязане, ръчна изработка',30,'h']]},
+ {name:'Спорт',icon:'dumbbell',tone:'g',keys:['спорт','фитнес','бяга','бягане','тренир','футбол','колело','велосипед','плуван','тенис','баскетбол','волейбол'],items:[
+  ['Спортна бутилка-термос',18,''],['Умна гривна за тренировки',45,''],['Масажна пушка',60,''],['Безжични спортни слушалки',50,''],['Билети за мач',30,'e']]},
+ {name:'Йога',icon:'spark',tone:'b',keys:['йога','медитац','пилатес'],items:[
+  ['Постелка за йога',25,''],['Блокчета и колан за йога',15,''],['Месец посещения в йога студио',45,'e'],['Ароматна свещ от соев восък',18,'h']]},
+ {name:'Планина',icon:'mountain',tone:'g',keys:['планин','туриз','поход','къмпинг','природ','хижа','алпин'],items:[
+  ['Челник',20,''],['Термос за планина',25,''],['Щеки за ходене',40,''],['Раница за еднодневен преход',45,''],['Нощувка в хижа',35,'e']]},
+ {name:'Музика',icon:'music',tone:'b',keys:['музик','китар','пиан','концерт','песн','плоч','джаз','рок','опера'],items:[
+  ['Билети за концерт',45,'e'],['Bluetooth колонка',40,''],['Плоча на любим изпълнител',30,''],['Комплект перца и струни',15,''],['Безжични слушалки',50,'']]},
+ {name:'Игри',icon:'dice',tone:'y',keys:['игр','настолн','гейм','конзол','пъзел','шах'],items:[
+  ['Настолна игра за компания',35,''],['Пъзел 1000 части',18,''],['Стая на загадките за компания',50,'e'],['Геймърски контролер',55,''],['Дървен шах, ръчна изработка',40,'h']]},
+ {name:'Техника',icon:'laptop',tone:'b',keys:['технолог','техник','компют','телефон','джадж','програм','гаджет','електрон','смарт'],items:[
+  ['Външна батерия',25,''],['Безжично зарядно',22,''],['Смарт крушка',15,''],['Механична клавиатура',60,''],['Стойка за лаптоп',28,'']]},
+ {name:'Снимки',icon:'camera',tone:'r',keys:['снима','снимк','фото','камер'],items:[
+  ['Фотокнига от общи снимки',30,'h'],['Фотоапарат за моментни снимки',70,''],['Статив за телефон',18,''],['Курс по фотография',55,'e']]},
+ {name:'Пътувания',icon:'plane',tone:'b',keys:['пътув','почивк','море$','екскурз','почивки'],items:[
+  ['Органайзер за куфар',20,''],['Възглавница за път',15,''],['Скреч карта на света',18,''],['Уикенд в къща за гости',90,'e'],['Пътеводител за следващата дестинация',16,'']]},
+ {name:'Вино',icon:'wine',tone:'r',keys:['вино$','вина$','винa','бира','ракия','уиски','коктейл'],items:[
+  ['Бутилка хубаво българско вино',25,''],['Дегустация на вина',45,'e'],['Декантер',30,''],['Комплект за коктейли',35,'']]},
+ {name:'Козметика и СПА',icon:'heart',tone:'r',keys:['козмет','грим','парфюм','спа$','масаж','глезене'],items:[
+  ['Ваучер за масаж',50,'e'],['Комплект натурална козметика',30,''],['Ръчно направен сапун',12,'h'],['Хавлиен халат',35,'']]},
+ {name:'Мода',icon:'shirt',tone:'y',keys:['мода','дрех','обувк','бижу','чант','аксесоар'],items:[
+  ['Шал от мериносова вълна',35,''],['Кожен портфейл',35,''],['Сребърно колие',45,''],['Ръчно плетена шапка',25,'h']]},
+ {name:'Коли',icon:'car',tone:'b',keys:['кола$','коли$','шофир','автомоб','мотор','мотори'],items:[
+  ['Комплект за почистване на кола',30,''],['Стойка за телефон за кола',15,''],['Видеорегистратор',60,''],['Курс по спортно шофиране',80,'e']]},
+ {name:'Риболов',icon:'fish',tone:'g',keys:['риболов','риба','въдиц','рибар'],items:[
+  ['Комплект примамки',20,''],['Сгъваем стол за риболов',30,''],['Риболовна кутия с отделения',25,''],['Ден риболов на язовир с лодка',45,'e'],['Непромокаема шапка',18,'']]},
+ {name:'Рисуване и керамика',icon:'brush',tone:'y',keys:['рисув','изкуств','рисун','творч','керамик','грънч','бои'],items:[
+  ['Комплект акварелни бои',30,''],['Скицник от качествена хартия',15,''],['Урок по грънчарство – за двама с теб',40,'e'],['Билети за изложба',12,'e'],['Ръчно рисувана ваза',28,'h']]},
+ {name:'Кино и театър',icon:'film',tone:'b',keys:['кино','филм','сериал','театър','театри'],items:[
+  ['Кино за двама',20,'e'],['Билети за театър',30,'e'],['Мини проектор',60,''],['Кутия за филмова вечер',15,'h']]},
+ {name:'Звезди',icon:'star',tone:'b',keys:['звезд','телескоп','космос','астроном','планет','небе'],items:[
+  ['Карта на звездното небе от рождената дата',30,''],['Билет за планетариума',10,'e'],['Бинокъл за наблюдения',55,''],['Книга за космоса с илюстрации',25,''],['Нощ на наблюдения в обсерватория',20,'e']]},
+ {name:'Животни',icon:'paw',tone:'y',keys:['куче','кучета','котк','котe','животн','любимец'],items:[
+  ['Играчка за любимеца',12,''],['Портрет на любимеца, рисуван',40,'h'],['Удобно легло за любимеца',35,''],['Фотосесия с любимеца',50,'e']]},
+ {name:'Дом и уют',icon:'house',tone:'g',keys:['дом$','уют','интериор','декор','свещ'],items:[
+  ['Мек плед',30,''],['Ароматна свещ от соев восък',18,'h'],['Рамка с обща снимка',20,''],['Растение в хубава саксия',25,'']]},
+ {name:'Деца',icon:'gift',tone:'r',keys:['дет','бебе','играчк'],items:[
+  ['Конструктор',35,''],['Детска книжка с картинки',15,''],['Комплект за рисуване',20,''],['Детско представление',25,'e']]}
+];
+var GENERAL={name:'Общи идеи',icon:'gift',tone:'r',items:[
+  ['Кошница с местни деликатеси',35,'h'],['Ръчно написано писмо и цветя',15,'h'],['Вечеря в любим ресторант',60,'e'],['Ваучер за преживяване по избор',50,'e'],['Рамка с обща снимка',20,''],['Мек плед',30,'']]};
+var INTERESTS=['Градинарство','Книги','Чай','Кафе','Готвене','Спорт','Планина','Музика','Техника','Риболов','Звезди','Пътувания','Рисуване','Кино','Игри','Йога'];
+
+function likesList(p){return String(p.likes||'').split(/[,;\n]+/).map(function(s){return s.trim()}).filter(Boolean)}
+function keyMatch(word,key){return key.charAt(key.length-1)==='$'?word===key.slice(0,-1):word.indexOf(key)===0}
+function catsFor(text){
+  var words=String(text||'').toLowerCase().split(/[^a-zа-яѝ0-9]+/i).filter(Boolean),out=[];
+  CAT.forEach(function(c){if(c.keys.some(function(k){return words.some(function(w){return keyMatch(w,k)})}))out.push(c)});
+  return out;
+}
+
+/* ================= помощни ================= */
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ic(n,cls){return '<svg class="i'+(cls?' '+cls:'')+'"><use href="#'+n+'"/></svg>'}
+function num(n){n=+n||0;return (Math.round(n*100)/100).toLocaleString('bg-BG',{maximumFractionDigits:2})}
+function eur(n){return num(n)+' €'}
+function plural(n,one,many){return n===1?'1 '+one:n+' '+many}
+function lc(s){return s?s.charAt(0).toLowerCase()+s.slice(1):s}
+function person(id){for(var i=0;i<S.people.length;i++)if(S.people[i].id===id)return S.people[i];return null}
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function nextDate(md){
+  if(!md||typeof md!=='string')return null;
+  var a=md.split('-').map(Number),m=a[0],d=a[1];
+  if(!(m>=1&&m<=12&&d>=1&&d<=31))return null;
+  var t=today(),x=new Date(t.getFullYear(),m-1,d);
   if(x<t)x=new Date(t.getFullYear()+1,m-1,d);
-  return Math.round((x-t)/864e5);
+  return {date:x,days:Math.round((x-t)/864e5)};
 }
 function occs(p){
-  const o=[];
-  if(p.bd)o.push({label:'Рожден ден',md:p.bd});
-  if(p.nd)o.push({label:'Имен ден',md:p.nd});
-  if(p.xmas)o.push({label:'Коледа',md:'12-25'});
-  if(p.oName&&p.oDate)o.push({label:p.oName,md:p.oDate});
-  return o.map(x=>({...x,days:daysUntil(x.md)})).filter(x=>x.days!==null);
+  var o=[];
+  if(p.bd)o.push({k:'bd',label:'Рожден ден',icon:'cake',md:p.bd});
+  if(p.nd)o.push({k:'nd',label:'Имен ден',icon:'star',md:p.nd});
+  if(p.xmas)o.push({k:'xmas',label:'Коледа',icon:'tree',md:'12-25'});
+  if(p.oName&&p.oDate)o.push({k:'o',label:String(p.oName),icon:'flag',md:p.oDate});
+  return o.map(function(x){var n=nextDate(x.md);if(!n)return null;x.days=n.days;x.date=n.date;return x}).filter(Boolean).sort(function(a,b){return a.days-b.days});
 }
-function nextOcc(p){const o=occs(p);return o.length?o.reduce((a,b)=>b.days<a.days?b:a):null}
-const daysTxt=d=>d===null?'—':d===0?'днес':d===1?'утре':`${d} дни`;
-const fmtMD=md=>{if(!md)return '—';const [m,d]=md.split('-').map(Number);return `${d} ${MON[m-1]}`};
-const openIdeas=p=>p.ideas.filter(i=>i.status!=='given');
-function tint(p){const t=TINTS[(p.tint??0)%TINTS.length];return dark.matches?{bg:t[2],fg:t[3]}:{bg:t[0],fg:t[1]}}
-function lc(s){return s?s.charAt(0).toLowerCase()+s.slice(1):s}
-function ideaCount(p){const n=openIdeas(p).length;return n?plural(n,'идея','идеи'):'няма идеи'}
-function spent(p){const y=new Date().getFullYear();return p.ideas.filter(i=>i.status==='bought'||(i.status==='given'&&i.year===y)).reduce((s,i)=>s+(+i.price||0),0)}
+function nextOcc(p){return occs(p)[0]||null}
+function occIcon(label){return label==='Рожден ден'?'cake':label==='Имен ден'?'star':label==='Коледа'?'tree':'flag'}
+function occFor(label){return {'Рожден ден':'рождения ден','Имен ден':'имения ден','Коледа':'Коледа'}[label]||lc(label)}
+function openIdeas(p){return p.ideas.filter(function(i){return i.status!=='given'})}
+function givenIdeas(p){return p.ideas.filter(function(i){return i.status==='given'}).sort(function(a,b){return (b.year||0)-(a.year||0)||(b.gm==null?-1:b.gm)-(a.gm==null?-1:a.gm)||(b.created||0)-(a.created||0)})}
+function spent(p){var y=new Date().getFullYear();return p.ideas.filter(function(i){return i.status==='bought'||(i.status==='given'&&i.year===y)}).reduce(function(s,i){return s+(+i.price||0)},0)}
+function planned(p){return p.ideas.filter(function(i){return i.status==='idea'}).reduce(function(s,i){return s+(+i.price||0)},0)}
+function hasBudget(p){return p.budget!==''&&p.budget!=null&&!isNaN(+p.budget)&&+p.budget>0}
+function avClass(p){return {'Приятели':'fri','Работа':'work','Друго':'fam2'}[p.group]||((+p.tint||0)%2?'fam2':'fam')}
+function gClass(g){return {'Семейство':'fam','Приятели':'fri','Работа':'work'}[g]||'oth'}
+function gColor(g){return {'Семейство':'var(--primary)','Приятели':'var(--teal)','Работа':'var(--indigo)'}[g]||'var(--gold)'}
+function initial(p){var c=Array.from(p.name.trim())[0];return c?c.toUpperCase():'?'}
+function av(p){return '<span class="av '+avClass(p)+'">'+esc(initial(p))+'</span>'}
+function sortedPeople(){
+  return S.people.map(function(p){return {p:p,n:nextOcc(p)}}).sort(function(a,b){return (a.n?a.n.days:1e9)-(b.n?b.n.days:1e9)||a.p.name.localeCompare(b.p.name,'bg')});
+}
+function daysBox(days,cls){
+  if(days==null)return '<span class="days"><b>—</b><small>без повод</small></span>';
+  if(days===0)return '<span class="days soon"><b class="word">Днес</b><small>&nbsp;</small></span>';
+  return '<span class="days'+(days<=14?' soon':'')+'"><b class="num">'+days+'</b><small>'+(days===1?'ден':'дни')+'</small></span>';
+}
+function afterTxt(d){return d===0?'днес':d===1?'утре':'след '+d+' дни'}
+function fmtShort(md){var a=md.split('-').map(Number);return a[1]+' '+MON3[a[0]-1]}
+function fmtLong(md){var a=md.split('-').map(Number);return a[1]+' '+MONF[a[0]-1]}
+function parseMoney(v){v=String(v==null?'':v).replace(/\s/g,'').replace(',','.').replace('€','');if(v==='')return '';var n=+v;return isNaN(n)||n<0?null:Math.round(n*100)/100}
+
+var STOP=['комплект','подаръчен','подаръчна','ваучер','хубава','хубаво','хубав','ръчна','ръчно','изработка','билети','билет','курс','за','от','на','с','и','в','с','любим','любима','нов','нова'];
+function stems(t){return String(t||'').toLowerCase().split(/[^a-zа-яѝ0-9]+/i).filter(function(w){return w.length>=3&&STOP.indexOf(w)<0}).map(function(w){return w.slice(0,5)})}
+function similar(a,b){var A=stems(a),B=stems(b);return A.some(function(w){return B.indexOf(w)>=0})}
+
+/* ================= състояние на изгледа ================= */
+var view={screen:'tab',tab:'people',pid:null,filter:'Всички',q:'',search:false,ideaF:'all',sug:{f:'all',n:5,seed:1}};
+var undoSnap=null,snackTimer=null,sheetOpen=false;
 
 function snapshot(){undoSnap=JSON.stringify(S)}
-function toast(msg,undo){
-  clearTimeout(toastTimer);let t=$('.toast');if(t)t.remove();
-  t=document.createElement('div');t.className='toast';
-  const s=document.createElement('span');s.textContent=msg;t.appendChild(s);
-  if(undo){const b=document.createElement('button');b.textContent='Отмени';b.onclick=()=>{if(undoSnap){S=JSON.parse(undoSnap);undoSnap=null;save();render()}t.remove()};t.appendChild(b)}
-  document.body.appendChild(t);toastTimer=setTimeout(()=>t.remove(),4000);
+function commit(undoable){save();if(!undoable){undoSnap=null}}
+function snackBottom(){
+  if(view.screen==='suggest')return 20;
+  if(view.screen==='person')return 88;
+  if(view.tab==='people'&&S.people.length)return 160;
+  return 92;
 }
-
-/* ---------- screens ---------- */
-function render(){
-  const a=$('#app');
-  a.innerHTML=view.screen==='person'&&person(view.pid)?personScreen(person(view.pid)):homeScreen();
-  if(view.searchOpen){const s=$('#search');if(s&&document.activeElement!==s&&!render.keepFocus)s.focus()}
+function snack(msg,undo){
+  clearTimeout(snackTimer);
+  var r=$('#snack');
+  r.innerHTML='<div class="snack" style="bottom:'+snackBottom()+'px" role="status"><span>'+esc(msg)+'</span>'+(undo&&undoSnap?'<button type="button" data-undo>Отмени</button>':'')+'</div>';
+  snackTimer=setTimeout(function(){r.innerHTML=''},undo?6000:3000);
 }
-function homeScreen(){
-  if(!S.people.length)return `
-  <div class="top"><h1>Подаръци</h1></div>
-  <div class="empty">
-    <div class="big">${ic('gift')}</div>
-    <h3>Добави първия човек</h3>
-    <p class="sub">Записвай идеи през годината и ще виждаш чий повод наближава.</p>
-    <div class="btns" style="max-width:260px;margin:18px auto 0"><button class="pri" data-a="newPerson">${ic('plus')} Човек</button></div>
-  </div>
-  <p class="note"><a href="#" data-a="backup">Архив и възстановяване</a></p>`;
-  const q=view.q.trim().toLowerCase();
-  let list=S.people.map(p=>({p,n:nextOcc(p)}));
-  list.sort((a,b)=>(a.n?a.n.days:1e9)-(b.n?b.n.days:1e9)||a.p.name.localeCompare(b.p.name,'bg'));
-  const first=list.find(x=>x.n);
-  let shown=list.filter(x=>view.filter==='Всички'||x.p.group===view.filter);
-  if(q)shown=shown.filter(x=>x.p.name.toLowerCase().includes(q)||x.p.ideas.some(i=>i.text.toLowerCase().includes(q))||(x.p.likes||'').toLowerCase().includes(q));
-  let hero='';
-  if(first&&!q){
-    const op=openIdeas(first.p),b=op.filter(i=>i.status==='bought').length;
-    hero=`<div class="hero" data-a="open" data-id="${first.p.id}">
-      <p class="l">Следващ повод</p>
-      <p class="t">${esc(first.p.name)} — ${esc(lc(first.n.label))}</p>
-      <div class="b"><p class="l">${ideaCount(first.p)}${b?` · ${plural(b,'купен','купени')}`:''}</p><p class="d">${daysTxt(first.n.days)}</p></div>
-    </div>`;
-  }
-  const pills=['Всички','Семейство','Приятели','Работа'].concat(S.people.some(p=>p.group==='Друго')?['Друго']:[]);
-  return `
-  <div class="top"><h1>Подаръци</h1><button class="ic" data-a="search" aria-label="Търсене">${ic(view.searchOpen?'x':'search')}</button></div>
-  ${view.searchOpen?`<input id="search" type="search" placeholder="Име или идея" value="${esc(view.q)}">`:''}
-  ${hero}
-  <div class="pills">${pills.map(g=>`<button class="pill${view.filter===g?' on':''}" data-a="filter" data-g="${g}">${g}</button>`).join('')}</div>
-  <div>${shown.length?shown.map(({p,n})=>{const t=tint(p);return `
-    <div class="row" data-a="open" data-id="${p.id}">
-      <div class="av" style="background:${t.bg};color:${t.fg}">${esc(p.name.trim().charAt(0).toUpperCase())}</div>
-      <div class="grow"><p class="nm">${esc(p.name)}</p><p class="sub">${n?esc(n.label):'Без дата'} · ${ideaCount(p)}</p></div>
-      <p class="days${first&&p===first.p?' hot':''}">${n?daysTxt(n.days):'—'}</p>
-    </div>`}).join(''):`<p class="sub" style="padding:20px 0;text-align:center">${q?'Нищо не намерих.':'Няма хора в тази група.'}</p>`}</div>
-  <div class="btns">
-    <button data-a="quickIdea">${ic('bulb')} Бърза идея</button>
-    <button class="pri" data-a="newPerson">${ic('plus')} Човек</button>
-  </div>
-  <p class="note"><a href="#" data-a="backup">Архив и възстановяване</a></p>`;
-}
-function ideaRow(i){
-  const st=i.status==='bought'?`<button class="st ok" data-a="cycle" data-iid="${i.id}" aria-label="Отбележи като подарен">${ic('check')}</button>`
-    :`<button class="st warn" data-a="cycle" data-iid="${i.id}" aria-label="Отбележи като купен">${ic('bulb')}</button>`;
-  const sub=i.status==='bought'?`Купен${i.occ?` · за ${esc(lc(i.occ))}`:''}`:`Идея${i.note?` · ${esc(i.note)}`:''}`;
-  return `<div class="row" data-a="editIdea" data-iid="${i.id}">${st}
-    <div class="grow"><p class="ideat">${esc(i.text)}</p><p class="sub">${sub}</p></div>
-    <p class="price">${i.price?money(+i.price):''}</p></div>`;
-}
-function personScreen(p){
-  const ideas=p.ideas.filter(i=>i.status!=='given').sort((a,b)=>(a.status==='bought'?0:1)-(b.status==='bought'?0:1));
-  const given=p.ideas.filter(i=>i.status==='given').sort((a,b)=>(b.year||0)-(a.year||0));
-  const extra=[p.xmas?'Коледа':'',p.oName&&p.oDate?`${p.oName} · ${fmtMD(p.oDate)}`:''].filter(Boolean).join(' · ');
-  return `
-  <div class="top" style="justify-content:flex-start;gap:4px">
-    <button class="ic" data-a="home" aria-label="Назад" style="margin-left:-12px;color:var(--ink)">${ic('back')}</button>
-    <h1 style="font-size:18px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</h1>
-    <button class="ic" data-a="editPerson" aria-label="Редактирай" style="margin-right:-12px">${ic('edit')}</button>
-  </div>
-  <div class="tiles">
-    <div class="tile"><p class="sub">Рожден ден</p><p class="v">${fmtMD(p.bd)}</p></div>
-    <div class="tile"><p class="sub">Имен ден</p><p class="v">${fmtMD(p.nd)}</p></div>
-    <div class="tile"><p class="sub">Бюджет</p><p class="v">${p.budget?money(+p.budget):'—'}</p></div>
-    <div class="tile"><p class="sub">Похарчено</p><p class="v">${money(spent(p))}</p></div>
-  </div>
-  ${extra?`<p class="sub" style="margin-bottom:4px">Още поводи: ${esc(extra)}</p>`:''}
-  ${p.likes?`<p class="sub" style="margin-bottom:4px">Харесва: ${esc(p.likes)}</p>`:''}
-  <h2>Идеи</h2>
-  ${ideas.length?ideas.map(ideaRow).join(''):`<p class="sub" style="padding:10px 0">Още няма идеи. Добави една или натисни „Предложи идеи“.</p>`}
-  ${given.length?`<h2>Подарено досега</h2>${given.map(i=>`
-    <div class="row" data-a="editIdea" data-iid="${i.id}">
-      <span class="mut gi">${ic('gift')}</span>
-      <div class="grow"><p class="ideat">${esc(i.text)}</p><p class="sub">${esc(i.occ||'Подарък')}${i.year?' '+i.year:''}</p></div>
-      <p class="price mut">${i.price?money(+i.price):''}</p></div>`).join('')}`:''}
-  <div class="btns">
-    <button data-a="suggest">${ic('spark')} Предложи идеи</button>
-    <button class="pri" data-a="newIdea">${ic('plus')} Идея</button>
-  </div>`;
-}
-
-/* ---------- sheets ---------- */
-function openSheet(html,onMount){
-  closeSheet(true);
-  const s=document.createElement('div');s.className='scrim';
-  s.innerHTML=`<div class="sheet" role="dialog"><div class="grab"></div>${html}</div>`;
-  s.addEventListener('click',e=>{if(e.target===s)closeSheet()});
-  document.body.appendChild(s);sheet=s;onMount&&onMount(s);
-}
-function closeSheet(silent){if(sheet){sheet.remove();sheet=null}}
-const sheetHead=t=>`<div class="sh"><h3>${t}</h3><button class="ic" data-close aria-label="Затвори" style="margin-right:-12px">${ic('x')}</button></div>`;
-function dateSel(name,md){
-  const [m,d]=md?md.split('-').map(Number):[0,0];
-  return `<div class="two">
-    <select name="${name}D"><option value="">Ден</option>${Array.from({length:31},(_,i)=>`<option${d===i+1?' selected':''}>${i+1}</option>`).join('')}</select>
-    <select name="${name}M"><option value="">Месец</option>${MONF.map((x,i)=>`<option value="${i+1}"${m===i+1?' selected':''}>${x}</option>`).join('')}</select></div>`;
-}
-const readMD=(f,n)=>{const d=+f[n+'D'].value,m=+f[n+'M'].value;return d&&m?`${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`:''};
-
-function personSheet(p){
-  const e=p||{name:'',group:'Семейство',bd:'',nd:'',xmas:true,oName:'',oDate:'',likes:'',budget:''};
-  openSheet(`${sheetHead(p?'Редактирай':'Нов човек')}
-  <form id="pf" novalidate>
-    <label class="f" for="pn">Име</label><input id="pn" name="name" value="${esc(e.name)}" placeholder="Мама" autocomplete="off"><p class="err" id="pnErr" hidden>Напиши име.</p>
-    <label class="f">Група</label>
-    <div class="seg" id="grp">${GROUPS.map(g=>`<button type="button" class="pill${e.group===g?' on':''}" data-g="${g}">${g}</button>`).join('')}</div>
-    <label class="f">Рожден ден</label>${dateSel('bd',e.bd)}
-    <label class="f">Имен ден</label>${dateSel('nd',e.nd)}
-    <label class="chk"><input type="checkbox" name="xmas"${e.xmas?' checked':''}> Подарък и за Коледа</label>
-    <label class="f">Друг повод (по желание)</label>
-    <input name="oName" value="${esc(e.oName)}" placeholder="Годишнина" style="margin-bottom:8px">${dateSel('o',e.oDate)}
-    <label class="f">Какво харесва</label><textarea name="likes" placeholder="градина, чай, книги">${esc(e.likes)}</textarea>
-    <label class="f">Бюджет за подарък, €</label><input name="budget" type="number" inputmode="decimal" min="0" step="1" value="${esc(e.budget)}" placeholder="50">
-    <div class="btns" style="margin-top:18px"><button type="submit" class="pri">Запази</button></div>
-    ${p?`<button type="button" class="del" id="delP">Изтрий човека</button>`:''}
-  </form>`,s=>{
-    const f=s.querySelector('#pf');let group=e.group;
-    s.querySelector('#grp').onclick=ev=>{const b=ev.target.closest('[data-g]');if(!b)return;group=b.dataset.g;s.querySelectorAll('#grp .pill').forEach(x=>x.classList.toggle('on',x===b))};
-    f.name.oninput=()=>s.querySelector('#pnErr').hidden=true;
-    f.onsubmit=ev=>{ev.preventDefault();
-      const name=f.name.value.trim();if(!name){s.querySelector('#pnErr').hidden=false;f.name.focus();return}
-      const data={name,group,bd:readMD(f,'bd'),nd:readMD(f,'nd'),xmas:f.xmas.checked,oName:f.oName.value.trim(),oDate:readMD(f,'o'),likes:f.likes.value.trim(),budget:f.budget.value===''?'':Math.max(0,+f.budget.value)};
-      if(p)Object.assign(p,data);else{const np={id:uid(),tint:S.people.length%TINTS.length,ideas:[],...data};S.people.push(np);view={...view,screen:'person',pid:np.id}}
-      save();closeSheet();render();
-    };
-    const d=s.querySelector('#delP');
-    if(d)d.onclick=()=>{if(d.dataset.sure){snapshot();S.people=S.people.filter(x=>x!==p);save();closeSheet();view.screen='home';render();toast(`${p.name} е изтрит`,true)}else{d.dataset.sure=1;d.textContent='Натисни пак, за да изтриеш'}};
-  });
-}
-function ideaSheet(p,idea,quick){
-  const e=idea||{text:'',price:'',note:'',status:'idea'};
-  const st=[['idea','Идея'],['bought','Купен'],['given','Подарен']];
-  const people=[...S.people].sort((a,b)=>a.name.localeCompare(b.name,'bg'));
-  openSheet(`${sheetHead(idea?'Идея':'Нова идея')}
-  <form id="if" novalidate>
-    ${quick?`<label class="f" for="who">За кого</label><select id="who" name="who">${people.map(x=>`<option value="${x.id}"${p&&x.id===p.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}
-    <label class="f" for="it">Идея</label><input id="it" name="text" value="${esc(e.text)}" placeholder="Билети за театър" autocomplete="off"><p class="err" id="itErr" hidden>Напиши идеята.</p>
-    <label class="f">Цена, €</label><input name="price" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(e.price)}" placeholder="40">
-    <label class="f">Бележка</label><input name="note" value="${esc(e.note)}" placeholder="спомена го през юли" autocomplete="off">
-    <label class="f">Статус</label>
-    <div class="seg" id="sts">${st.map(([k,v])=>`<button type="button" class="pill${e.status===k?' on':''}" data-s="${k}">${v}</button>`).join('')}</div>
-    <div class="btns" style="margin-top:18px"><button type="submit" class="pri">Запази</button></div>
-    ${idea?`<button type="button" class="del" id="delI">Изтрий идеята</button>`:''}
-  </form>`,s=>{
-    const f=s.querySelector('#if');let status=e.status;
-    s.querySelector('#sts').onclick=ev=>{const b=ev.target.closest('[data-s]');if(!b)return;status=b.dataset.s;s.querySelectorAll('#sts .pill').forEach(x=>x.classList.toggle('on',x===b))};
-    f.text.oninput=()=>s.querySelector('#itErr').hidden=true;
-    if(!idea)setTimeout(()=>f.text.focus(),250);
-    f.onsubmit=ev=>{ev.preventDefault();
-      const text=f.text.value.trim();if(!text){s.querySelector('#itErr').hidden=false;f.text.focus();return}
-      const owner=quick?person(f.who.value):p;if(!owner)return;
-      const data={text,price:f.price.value===''?'':Math.max(0,+f.price.value),note:f.note.value.trim()};
-      const it=idea||{id:uid(),status:'idea',created:Date.now()};
-      Object.assign(it,data);setStatus(owner,it,status);
-      if(!idea)owner.ideas.push(it);
-      save();closeSheet();render();
-      if(quick&&!idea)toast(`Добавено за ${owner.name}`);
-    };
-    const d=s.querySelector('#delI');
-    if(d)d.onclick=()=>{snapshot();p.ideas=p.ideas.filter(x=>x!==idea);save();closeSheet();render();toast('Идеята е изтрита',true)};
-  });
-}
-function setStatus(p,i,status){
-  if(i.status===status&&!(status==='given'&&!i.year))return;
-  const n=nextOcc(p);
-  if(status==='bought'){i.occ=i.occ||(n?n.label:'')}
-  if(status==='given'){i.occ=i.occ||(n?n.label:'Подарък');i.year=i.year||new Date().getFullYear()}
-  if(status==='idea'){delete i.occ;delete i.year}
-  i.status=status;
-}
-
-/* ---------- offline suggestions ---------- */
-const CAT=[
- [['градин','цвет','растен','двор'],[['Комплект градински инструменти',35],['Красива саксия с растение',25],['Ръкавици и престилка за градина',20],['Семена от редки цветя',10],['Електрическа ножица за храсти',60]]],
- [['чай','билк'],[['Чаена кутия с билки',20],['Стъклен чайник с цедка',25],['Подаръчен комплект чай от цял свят',30],['Мед и билков чай в кошница',22]]],
- [['кафе','еспресо'],[['Ръчна мелничка за кафе',35],['Специално кафе от местна печене',18],['Френска преса',25],['Курс по латте арт',45]]],
- [['книг','чет','роман'],[['Нова книга от любим автор',18],['Ваучер за книжарница',30],['Лампа за четене',20],['Кожен разделител с гравюра',12],['Абонамент за аудиокниги',40]]],
- [['готв','кухн','печ','хляб','рецепт'],[['Курс по готвене за двама',60],['Чугунен съд',55],['Престилка с име',20],['Готварска книга',25],['Комплект подправки',22]]],
- [['спорт','фитнес','бяга','тренир','йога'],[['Умна гривна за тренировки',45],['Постелка за йога',25],['Спортна бутилка-термос',18],['Масажна пушка',60],['Безжични спортни слушалки',50]]],
- [['планин','туриз','поход','къмпинг','природ'],[['Челник',20],['Термос за планина',25],['Щеки за ходене',40],['Раница за еднодневен преход',45],['Карта и пътеводител на планина',15]]],
- [['музик','китар','пиан','концерт','песн'],[['Билети за концерт',50],['Bluetooth колонка',40],['Плоча на любим изпълнител',30],['Слушалки',45]]],
- [['игр','настолн','гейм','конзол','пъзел'],[['Настолна игра за компания',35],['Пъзел 1000 части',18],['Ваучер за игра в стаята на загадките',50],['Геймърски контролер',55]]],
- [['технолог','компют','телефон','джаджа','техник','програм'],[['Външна батерия',25],['Безжично зарядно',22],['Смарт крушка',15],['Механична клавиатура',60],['Стойка за лаптоп',28]]],
- [['снима','фото','камер'],[['Фотокнига от общи снимки',30],['Мини фотоапарат за моментни снимки',70],['Статив за телефон',18],['Курс по фотография',55]]],
- [['пътув','почивк','море','екскурз'],[['Органайзер за куфар',20],['Възглавница за път',15],['Ваучер за уикенд',90],['Скреч карта на света',18]]],
- [['вино','бира','ракия','уиски','коктейл'],[['Бутилка хубаво вино',25],['Дегустация на вина',45],['Декантер',30],['Комплект за коктейли',35]]],
- [['козмет','грим','парфюм','спа','масаж'],[['Ваучер за масаж',50],['Комплект натурална козметика',30],['Парфюм',60],['Ароматна свещ',18]]],
- [['мода','дрех','обувк','бижу','чант'],[['Шал от мериносова вълна',35],['Кожен портфейл',35],['Сребърно колие',45],['Ваучер за любим магазин',50]]],
- [['кол','шофир','автомоб'],[['Комплект за почистване на кола',30],['Стойка за телефон за кола',15],['Видеорегистратор',60],['Ароматизатор и органайзер',15]]],
- [['риболов','риба','въдиц'],[['Комплект примамки',20],['Сгъваем стол за риболов',30],['Риболовна кутия',25],['Челник',20]]],
- [['рисув','изкуств','рисун','арт','творч'],[['Комплект акварелни бои',30],['Скицник от качествена хартия',15],['Работилница по керамика',45],['Билети за изложба',20]]],
- [['кино','филм','сериал'],[['Ваучер за кино за двама',20],['Абонамент за стрийминг',30],['Проектор за телефон',60],['Кутия пуканки и любим филм',15]]],
- [['звезд','телескоп','космос','астроном','физик','метеорит'],[['Звездна карта на небето от рожден ден',30],['Билет за планетариум',15],['Червен фенер за наблюдения',12],['Книга за космоса',25],['Сертификат за метеорит',45]]],
- [['куче','котк','животн','домашен любимец'],[['Играчка за любимеца',12],['Портрет на любимеца',40],['Удобно легло за любимеца',35],['Фотосесия с любимеца',50]]],
- [['дом','уют','интериор','декор'],[['Мек плед',30],['Ароматна свещ',18],['Растение в хубава саксия',25],['Рамка с обща снимка',20]]],
- [['дет','бебе','играчк'],[['Конструктор',35],['Детска книжка с картинки',15],['Комплект за рисуване',20],['Билети за детско представление',25]]],
-];
-const GENERAL=[['Ваучер за преживяване',50],['Рамка с обща снимка',20],['Хубава чаша с послание',12],['Кошница с местни деликатеси',35],['Мек плед',30],['Ароматна свещ',18],['Ръчно написано писмо и цветя',15],['Вечеря в любим ресторант',60]];
-function suggestions(p){
-  const likes=(p.likes||'').toLowerCase(),have=new Set(p.ideas.map(i=>i.text.toLowerCase()));
-  let out=[];
-  for(const [keys,items] of CAT){if(keys.some(k=>likes.includes(k)))out.push(...items.map(([t,c])=>({t,c,why:keys[0]})))}
-  const matched=out.length>0;
-  out.push(...GENERAL.map(([t,c])=>({t,c,gen:true})));
-  const b=+p.budget||0;
-  out=out.filter(x=>!have.has(x.t.toLowerCase()));
-  if(b)out=out.filter(x=>x.c<=b*1.15);
-  const seen=new Set();out=out.filter(x=>!seen.has(x.t)&&seen.add(x.t));
-  return {list:out,matched};
-}
-function suggestSheet(p){
-  let page=0;const {list,matched}=suggestions(p);
-  const shuffled=[...list.filter(x=>!x.gen).sort(()=>Math.random()-.5),...list.filter(x=>x.gen).sort(()=>Math.random()-.5)];
-  const draw=s=>{
-    const items=shuffled.slice(page*6,page*6+6);
-    s.querySelector('#sl').innerHTML=items.length?items.map((x,k)=>`<div class="sug" data-k="${page*6+k}">
-      <div class="grow"><p class="ideat">${esc(x.t)}</p><p class="sub">около ${money(x.c)}</p></div>
-      <button data-add aria-label="Добави">${ic('plus')}</button></div>`).join(''):`<p class="sub" style="padding:14px 0">Изчерпах идеите за този бюджет.</p>`;
-    s.querySelector('#more').hidden=shuffled.length<=6;
-  };
-  const sub=[matched?`според: ${p.likes}`:(p.likes?'не разпознах интересите, ето общи идеи':'добави какво харесва, за по-точни идеи'),p.budget?`до ${money(+p.budget)}`:''].filter(Boolean).join(' · ');
-  openSheet(`${sheetHead(`Идеи за ${esc(p.name)}`)}
-    <p class="sub" style="margin-bottom:6px">${esc(sub)}</p>
-    <div id="sl"></div>
-    <div class="btns"><button id="more">${ic('refresh')} Още идеи</button></div>`,s=>{
-    draw(s);
-    s.querySelector('#more').onclick=()=>{page=(page+1)*6<shuffled.length?page+1:0;draw(s)};
-    s.querySelector('#sl').onclick=e=>{const b=e.target.closest('[data-add]');if(!b)return;const row=b.closest('.sug');if(row.classList.contains('added'))return;
-      const x=shuffled[+row.dataset.k];p.ideas.push({id:uid(),text:x.t,price:x.c,note:'',status:'idea',created:Date.now()});save();
-      row.classList.add('added');b.innerHTML=ic('check');render()};
-  });
-}
-
-/* ---------- backup ---------- */
-function backupSheet(){
-  const hasNative=!!window.Android;
-  openSheet(`${sheetHead('Архив')}
-    <p class="sub" style="margin:4px 0 14px">Данните се пазят само в този телефон. Запази архив, за да не ги загубиш. При запазване избери Google Drive.</p>
-    <div style="display:grid;gap:8px">
-      <button id="exp">${ic('down')} Запази архив</button>
-      <button id="imp">${ic('up')} Възстанови от архив</button>
-    </div>
-    <p class="err" id="bErr" hidden></p>
-    <input type="file" id="fileIn" accept="application/json,.json" hidden>`,s=>{
-    s.querySelector('#exp').onclick=()=>{
-      const name=`podaratsi-${new Date().toISOString().slice(0,10)}.json`,json=JSON.stringify(S,null,1);
-      if(hasNative)window.Android.exportData(json,name);
-      else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;a.click()}
-    };
-    const imp=s.querySelector('#imp');
-    imp.onclick=()=>{
-      if(!imp.dataset.sure&&S.people.length){imp.dataset.sure=1;imp.innerHTML=`${ic('up')} Натисни пак – текущите данни ще се заменят`;return}
-      if(hasNative)window.Android.importData();else s.querySelector('#fileIn').click();
-    };
-    s.querySelector('#fileIn').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(window.onImport)};
-  });
-}
-window.onImport=txt=>{
-  try{const d=JSON.parse(txt);if(!d||!Array.isArray(d.people))throw 0;
-    d.people.forEach(p=>{p.ideas=Array.isArray(p.ideas)?p.ideas:[];p.id=p.id||uid();p.name=String(p.name||'Без име')});
-    snapshot();S=d;save();closeSheet();view={...view,screen:'home'};render();toast('Архивът е възстановен',true);
-  }catch(e){const er=document.querySelector('#bErr');if(er){er.hidden=false;er.textContent='Файлът не е архив от Подаръци.'}}
-};
-window.onExported=ok=>{closeSheet();toast(ok?'Архивът е запазен':'Архивът не беше запазен')};
-
-/* ---------- events ---------- */
-document.addEventListener('click',e=>{
-  if(e.target.closest('[data-close]')){closeSheet();return}
-  const el=e.target.closest('[data-a]');if(!el||el.closest('.sheet'))return;
-  const a=el.dataset.a,p=person(view.pid);
-  if(a==='open'){view.screen='person';view.pid=el.dataset.id;render();scrollTo(0,0)}
-  else if(a==='home'){view.screen='home';render()}
-  else if(a==='filter'){view.filter=el.dataset.g;render()}
-  else if(a==='search'){view.searchOpen=!view.searchOpen;if(!view.searchOpen)view.q='';render()}
-  else if(a==='newPerson')personSheet();
-  else if(a==='editPerson'&&p)personSheet(p);
-  else if(a==='quickIdea'){ideaSheet(person(view.pid)||null,null,true)}
-  else if(a==='newIdea'&&p)ideaSheet(p);
-  else if(a==='suggest'&&p)suggestSheet(p);
-  else if(a==='backup'){e.preventDefault();backupSheet()}
-  else if(a==='cycle'&&p){e.stopPropagation();const i=p.ideas.find(x=>x.id===el.dataset.iid);if(!i)return;snapshot();
-    if(i.status==='idea'){setStatus(p,i,'bought');save();render();toast('Отбелязан като купен',true)}
-    else{setStatus(p,i,'given');save();render();toast('Отбелязан като подарен',true)}}
-  else if(a==='editIdea'&&p){const i=p.ideas.find(x=>x.id===el.dataset.iid);if(i)ideaSheet(p,i)}
+function hideSnack(){clearTimeout(snackTimer);$('#snack').innerHTML=''}
+$('#snack').addEventListener('click',function(e){
+  if(!e.target.closest('[data-undo]')||!undoSnap)return;
+  var d=normalize(JSON.parse(undoSnap));undoSnap=null;
+  if(d){S=d;save()}
+  if(view.pid&&!person(view.pid)){view.screen='tab';view.pid=null}
+  hideSnack();render();
 });
-document.addEventListener('input',e=>{if(e.target.id==='search'){view.q=e.target.value;const pos=e.target.selectionStart;render.keepFocus=true;render();render.keepFocus=false;const s=$('#search');s.focus();s.setSelectionRange(pos,pos)}});
-window.onBack=()=>{if(sheet){closeSheet();return true}if(view.screen==='person'){view.screen='home';render();return true}if(view.searchOpen){view.searchOpen=false;view.q='';render();return true}return false};
-dark.addEventListener('change',render);
-render();
+
+/* ================= екрани ================= */
+function navHTML(){
+  var t=view.tab;
+  function b(id,icon,label){return '<button type="button" class="'+(t===id?'on':'')+'" data-a="tab" data-t="'+id+'"><span class="pill">'+ic(icon)+'</span>'+label+'</button>'}
+  return '<nav class="nav">'+b('people','users','Хора')+b('occ','cal','Поводи')+b('ideas','bulb','Идеи')+b('settings','cog','Настройки')+'</nav>';
 }
+
+function emptyHTML(){
+  return '<div class="scroll" id="sc"><div class="appbar"><h2>Подаръци</h2><button class="icon-btn" aria-label="Настройки" data-a="tab" data-t="settings">'+ic('cog')+'</button></div>'+
+  '<div class="empty">'+
+  '<svg class="art" viewBox="0 0 236 200" fill="none" aria-hidden="true">'+
+   '<ellipse cx="118" cy="182" rx="88" ry="10" fill="var(--surface-3)"/>'+
+   '<g transform="rotate(-8 64 92)"><rect x="22" y="50" width="84" height="92" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><rect x="22" y="50" width="84" height="26" rx="14" fill="var(--indigo-soft)"/><rect x="22" y="64" width="84" height="12" fill="var(--indigo-soft)"/><path d="M44 44v14M84 44v14" stroke="var(--indigo)" stroke-width="4" stroke-linecap="round"/><text x="64" y="120" text-anchor="middle" font-size="34" font-weight="700" fill="var(--indigo)" font-family="Roboto,system-ui,sans-serif">9</text></g>'+
+   '<rect x="96" y="96" width="104" height="80" rx="12" fill="var(--primary)"/><rect x="88" y="78" width="120" height="28" rx="10" fill="var(--primary)"/><rect x="88" y="78" width="120" height="28" rx="10" fill="#fff" opacity=".12"/><rect x="139" y="78" width="18" height="98" fill="var(--gold)"/>'+
+   '<path d="M148 78c-10-22-34-26-36-12-2 12 22 14 36 12zM148 78c10-22 34-26 36-12 2 12-22 14-36 12z" fill="var(--gold)" stroke="var(--gold)" stroke-width="2" stroke-linejoin="round"/>'+
+   '<path d="M206 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--gold)"/><path d="M28 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="var(--primary)" opacity=".7"/><circle cx="190" cy="60" r="4" fill="var(--teal)"/><circle cx="112" cy="30" r="3" fill="var(--indigo)" opacity=".6"/>'+
+  '</svg>'+
+  '<h3>Още няма никого тук</h3>'+
+  '<p>Добави близките си и записвай идеи, щом ти хрумнат. Ще ти напомним навреме за всеки повод.</p>'+
+  '<div class="btns"><button class="btn filled block" data-a="newPerson">'+ic('plus','s20')+'Добави първия човек</button>'+
+  '<button class="btn outline block" data-a="import">'+ic('up','s20')+'Възстанови от архив</button></div></div>'+
+  '<div class="auto">'+
+   '<div class="ar"><span class="tile r">'+ic('cake','s20')+'</span><div><b>Рождени дни</b><small>Отброяваме дните до всеки рожден ден</small></div></div>'+
+   '<div class="ar"><span class="tile y">'+ic('star','s20')+'</span><div><b>Имени дни</b><small>Попълваме ги сами по името</small></div></div>'+
+   '<div class="ar"><span class="tile g">'+ic('tree','s20')+'</span><div><b>Коледа и собствени поводи</b><small>Годишнини, сватби, размени в офиса</small></div></div>'+
+  '</div><div style="height:24px"></div></div>'+navHTML();
+}
+
+function greeting(){
+  var h=new Date().getHours(),g=h<11?'Добро утро!':h<18?'Добър ден!':'Добър вечер!';
+  var x=nextDate('12-25').days;
+  if(x===0)return 'Весела Коледа!';
+  return g+' До Коледа '+(x===1?'остава <b class="num">1</b> ден.':'остават <b class="num">'+x+'</b> дни.');
+}
+
+function heroHTML(p,n){
+  var title=(n.k==='bd'||n.k==='nd')?esc(n.label)+'<br>на '+esc(p.name):esc(n.label)+'<br>за '+esc(p.name);
+  var feast=n.k==='nd'?feastFor(n.md):'';
+  var dt=n.date,date=(feast?esc(feast)+' · ':'')+WD[dt.getDay()]+', '+dt.getDate()+' '+MONF[dt.getMonth()];
+  var frac=n.days===0?1:Math.max(.04,1-n.days/20),off=(245*(1-frac)).toFixed(0);
+  var op=openIdeas(p),bought=op.filter(function(i){return i.status==='bought'}).length;
+  var chips='<span class="hchip">'+ic('bulb','s18')+(op.length?plural(op.length,'идея','идеи'):'Няма идеи')+'</span>';
+  if(bought)chips+='<span class="hchip">'+ic('cart','s18')+plural(bought,'купена','купени')+'</span>';
+  if(hasBudget(p))chips+='<span class="hchip num">'+ic('wallet','s18')+num(spent(p))+' / '+eur(p.budget)+'</span>';
+  return '<div class="hero">'+
+    '<svg class="ribbon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><use href="#gift"/></svg>'+
+    '<div class="lbl">'+ic('bell','s18')+'Най-близък повод</div>'+
+    '<div class="hero-row"><div style="min-width:0"><h3>'+title+'</h3><p class="date">'+date+'</p></div>'+
+    '<div class="count"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="39" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4"/><circle cx="42" cy="42" r="39" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="245" stroke-dashoffset="'+off+'"/></svg>'+
+    (n.days===0?'<div><b class="word">Днес</b></div>':'<div><b class="num">'+n.days+'</b><small>'+(n.days===1?'ден':'дни')+'</small></div>')+'</div></div>'+
+    '<div class="hero-chips">'+chips+'</div>'+
+    '<button class="hero-cta" data-a="open" data-id="'+p.id+'"><span>Виж идеите за '+esc(p.name)+'</span>'+ic('chev','s20')+'</button></div>';
+}
+
+function personRow(p,n){
+  var op=openIdeas(p).length,meta;
+  if(!op)meta='<span class="warn">Още няма идеи</span>'+(hasBudget(p)?' · <span class="num">бюджет '+eur(p.budget)+'</span>':'');
+  else{var sp=spent(p);meta=plural(op,'идея','идеи')+(hasBudget(p)?' · <span class="num">'+(sp>0?num(sp)+' от '+eur(p.budget):'бюджет '+eur(p.budget))+'</span>':'')}
+  var occ=n?ic(n.icon,'s18')+'<span>'+esc(n.label)+' · '+fmtShort(n.md)+'</span>':ic('cal','s18')+'<span>Няма зададен повод</span>';
+  return '<button class="person" data-a="open" data-id="'+p.id+'">'+av(p)+
+    '<span class="pbody"><span class="pname"><span class="nm">'+esc(p.name)+'</span> <span class="gtag '+gClass(p.group)+'">'+esc(p.group)+'</span></span>'+
+    '<span class="pocc">'+occ+'</span><span class="pmeta">'+meta+'</span></span>'+daysBox(n?n.days:null)+'</button>';
+}
+
+function homeBodyHTML(){
+  var all=sortedPeople(),q=view.q.trim().toLowerCase(),h='';
+  var first=all.filter(function(x){return x.n})[0];
+  if(first&&!q)h+=heroHTML(first.p,first.n);
+  var groups=['Всички','Семейство','Приятели','Работа'];
+  if(S.people.some(function(p){return p.group==='Друго'}))groups.push('Друго');
+  if(groups.indexOf(view.filter)<0)view.filter='Всички';
+  h+='<div class="chips" role="tablist">'+groups.map(function(g){
+    var c=g==='Всички'?S.people.length:S.people.filter(function(p){return p.group===g}).length;
+    return '<button class="chip'+(view.filter===g?' on':'')+'" data-a="filter" data-g="'+g+'">'+(g==='Всички'?'':'<i class="gdot" style="background:'+gColor(g)+'"></i>')+g+' <span class="c">'+c+'</span></button>';
+  }).join('')+'</div>';
+  var shown=all.filter(function(x){return view.filter==='Всички'||x.p.group===view.filter});
+  if(q)shown=shown.filter(function(x){var p=x.p;return p.name.toLowerCase().indexOf(q)>=0||String(p.likes).toLowerCase().indexOf(q)>=0||p.ideas.some(function(i){return i.text.toLowerCase().indexOf(q)>=0||String(i.note||'').toLowerCase().indexOf(q)>=0})});
+  h+='<div class="sec"><h4>'+(q?'Резултати':'Наближават')+'</h4><span class="muted">'+(q?plural(shown.length,'човек','души'):'по дата')+'</span></div>';
+  if(shown.length)h+='<div class="list">'+shown.map(function(x){return personRow(x.p,x.n)}).join('')+'</div>';
+  else h+='<div class="blank">'+(q?'<b>Нищо не намерих</b>Няма човек или идея с „'+esc(view.q.trim())+'“.':'<b>Няма никого в „'+esc(view.filter)+'“</b>Добави човек и избери тази група.')+'</div>';
+  return h;
+}
+
+function homeHTML(){
+  if(!S.people.length)return emptyHTML();
+  var soon=S.people.some(function(p){var n=nextOcc(p);return n&&n.days<=14});
+  return '<div class="scroll" id="sc">'+
+    '<div class="appbar"><h2>Подаръци</h2>'+
+    '<button class="icon-btn" aria-label="'+(view.search?'Затвори търсенето':'Търсене')+'" data-a="search">'+ic(view.search?'close':'search')+'</button>'+
+    '<button class="icon-btn" aria-label="Поводи" data-a="tab" data-t="occ">'+ic('bell')+(soon?'<i class="dot-badge"></i>':'')+'</button></div>'+
+    (view.search?'<div class="searchbar"><div class="input">'+ic('search','s20')+'<input id="q" type="search" placeholder="Име, интерес или идея" value="'+esc(view.q)+'" autocomplete="off" enterkeyhint="search"></div></div>':'<p class="greet">'+greeting()+'</p>')+
+    '<div id="homeBody">'+homeBodyHTML()+'</div><div style="height:170px"></div></div>'+
+    '<div class="actions"><button class="btn tonal" data-a="quickIdea">'+ic('bolt','s20')+'Бърза идея</button><button class="btn filled" data-a="newPerson">'+ic('plus','s20')+'Човек</button></div>'+navHTML();
+}
+
+function occTabHTML(){
+  var rows=[];
+  S.people.forEach(function(p){occs(p).forEach(function(o){rows.push({p:p,o:o})})});
+  rows.sort(function(a,b){return a.o.days-b.o.days||a.p.name.localeCompare(b.p.name,'bg')});
+  function row(x){
+    var d=x.o.date;
+    return '<button class="person" data-a="open" data-id="'+x.p.id+'">'+av(x.p)+
+      '<span class="pbody"><span class="pname"><span class="nm">'+esc(x.p.name)+'</span></span>'+
+      '<span class="pocc">'+ic(x.o.icon,'s18')+'<span>'+esc(x.o.label)+(x.o.k==='nd'&&feastFor(x.o.md)?' · '+esc(feastFor(x.o.md)):'')+'</span></span>'+
+      '<span class="pmeta">'+WDF[d.getDay()]+', '+d.getDate()+' '+MONF[d.getMonth()]+' '+d.getFullYear()+'</span></span>'+daysBox(x.o.days)+'</button>';
+  }
+  var soon=rows.filter(function(x){return x.o.days<=30}),later=rows.filter(function(x){return x.o.days>30});
+  var h='<div class="scroll" id="sc"><div class="appbar"><h2>Поводи</h2></div>';
+  if(!rows.length)h+='<div class="blank" style="margin-top:8px"><b>Още няма поводи</b>Добави хора с рожден ден, имен ден, Коледа или собствен повод.</div>';
+  if(soon.length)h+='<div class="sec" style="padding-top:4px"><h4>Следващите 30 дни</h4><span class="muted">'+plural(soon.length,'повод','повода')+'</span></div><div class="list">'+soon.map(row).join('')+'</div>';
+  if(later.length)h+='<div class="sec"><h4>По-нататък</h4><span class="muted">'+plural(later.length,'повод','повода')+'</span></div><div class="list">'+later.map(row).join('')+'</div>';
+  return h+'<div style="height:24px"></div></div>'+navHTML();
+}
+
+function statusPill(i,pid){
+  var m={idea:['idea-s','bulb','Идея'],bought:['bought','cart','Купен'],given:['given','check','Подарен']}[i.status];
+  var next={idea:'„Купен“',bought:'„Подарен“'}[i.status];
+  return '<button type="button" class="st '+m[0]+'" data-a="cycle" data-pid="'+pid+'" data-iid="'+i.id+'" aria-label="'+m[2]+(next?', маркирай като '+next:'')+'">'+ic(m[1])+m[2]+'</button>';
+}
+function ideaCard(p,i,withName){
+  var note=i.note?String(i.note):(i.occ&&i.status==='bought'?'за '+occFor(i.occ):'');
+  if(withName)note=p.name+(note?' · '+note:'');
+  var price=i.price!==''&&i.price!=null&&!isNaN(+i.price)?'<b class="num">'+eur(i.price)+'</b>':'';
+  return '<div class="idea" role="button" tabindex="0" data-a="editIdea" data-pid="'+p.id+'" data-iid="'+i.id+'"><div class="ib"><div class="t">'+esc(i.text)+'</div>'+(note?'<div class="n">'+esc(note)+'</div>':'')+'</div>'+
+    '<div class="pr">'+price+statusPill(i,p.id)+'</div></div>';
+}
+
+function ideasTabHTML(){
+  var all=[];
+  sortedPeople().forEach(function(x){openIdeas(x.p).sort(function(a,b){return (a.status==='bought'?0:1)-(b.status==='bought'?0:1)}).forEach(function(i){all.push({p:x.p,i:i})})});
+  var ci=all.filter(function(x){return x.i.status==='idea'}).length,cb=all.length-ci;
+  var shown=all.filter(function(x){return view.ideaF==='all'||x.i.status===view.ideaF});
+  function chip(f,l,c){return '<button class="chip'+(view.ideaF===f?' on':'')+'" data-a="ideaF" data-f="'+f+'">'+l+' <span class="c">'+c+'</span></button>'}
+  var h='<div class="scroll" id="sc"><div class="appbar"><h2>Идеи</h2>'+(S.people.length?'<button class="icon-btn" aria-label="Бърза идея" data-a="quickIdea">'+ic('plus')+'</button>':'')+'</div>'+
+    '<div class="chips" style="padding-top:4px">'+chip('all','Всички',all.length)+chip('idea','Идеи',ci)+chip('bought','Купени',cb)+'</div><div style="height:10px"></div>';
+  if(shown.length)h+='<div class="ideas">'+shown.map(function(x){return ideaCard(x.p,x.i,true)}).join('')+'</div>';
+  else h+='<div class="blank">'+(S.people.length?'<b>Няма идеи тук</b>Записвай идеите си с „Бърза идея“ веднага щом ти хрумнат.':'<b>Още няма идеи</b>Първо добави човек от раздел „Хора“.')+'</div>';
+  return h+'<div style="height:24px"></div></div>'+navHTML();
+}
+
+function settingsHTML(){
+  var ni=0,ng=0;S.people.forEach(function(p){p.ideas.forEach(function(i){if(i.status==='given')ng++;else ni++})});
+  var dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+  return '<div class="scroll" id="sc"><div class="appbar"><h2>Настройки</h2></div>'+
+    '<div class="card" style="margin-top:4px"><h4>'+ic('lock','s20')+'Архив и възстановяване</h4>'+
+    '<p>Данните се пазят само в този телефон. Запазвай архив от време на време – например в Google Drive – за да не ги загубиш.</p>'+
+    '<div class="btns"><button class="btn filled block" data-a="export">'+ic('down','s20')+'Запази архив</button>'+
+    '<button class="btn outline block" data-a="import">'+ic('up','s20')+'Възстанови от архив</button></div></div>'+
+    '<div class="card"><h4>'+ic(dark?'moon':'sun','s20')+'Тема</h4><p>Следва темата на телефона. Сега е '+(dark?'тъмна':'светла')+'.</p></div>'+
+    '<div class="card"><h4>'+ic('gift','s20')+'Подаръци</h4><div class="stats">'+
+     '<div><b class="num">'+S.people.length+'</b><small>'+(S.people.length===1?'човек':'души')+'</small></div>'+
+     '<div><b class="num">'+ni+'</b><small>'+(ni===1?'идея':'идеи')+'</small></div>'+
+     '<div><b class="num">'+ng+'</b><small>подарени</small></div></div></div>'+
+    '<div style="height:24px"></div></div>'+navHTML();
+}
+
+function personHTML(p){
+  var os=occs(p),h='';
+  h+='<div class="scroll" id="sc"><div class="appbar back">'+
+    '<button class="icon-btn" aria-label="Назад" data-a="back">'+ic('back')+'</button><h2></h2>'+
+    '<button class="icon-btn" aria-label="Редактирай" data-a="editPerson">'+ic('edit')+'</button>'+
+    '<button class="icon-btn" aria-label="Още" data-a="personMenu">'+ic('more')+'</button></div>';
+  h+='<div class="phead">'+av(p)+'<div style="min-width:0"><h3>'+esc(p.name)+'</h3><p><span class="gtag '+gClass(p.group)+'">'+esc(p.group)+'</span></p></div></div>';
+
+  function card(o,next){return '<div class="ocard'+(next?' next':'')+'"><div class="oh">'+ic(o.icon,'s18')+'<span>'+esc(o.label)+'</span></div><b>'+fmtLong(o.md)+'</b><small>'+afterTxt(o.days)+'</small></div>'}
+  if(!os.length)h+='<div class="occ one"><button class="ocard add" data-a="editPerson">'+ic('plus','s20')+'Добави рожден или имен ден</button></div>';
+  else{
+    h+='<div class="occ'+(os.length===1?' one':'')+'">'+os.slice(0,2).map(function(o,k){return card(o,k===0)}).join('')+'</div>';
+    os.slice(2).forEach(function(o){h+='<div class="also">'+ic(o.icon,'s18')+'Също: '+esc(o.label)+' · '+fmtShort(o.md)+' · '+afterTxt(o.days)+'</div>'});
+  }
+
+  var sp=spent(p),pl=planned(p),n=os[0];
+  var title='Бюджет'+(n?' за '+esc(occFor(n.label)):' за подарък');
+  if(hasBudget(p)){
+    var b=+p.budget,left=b-sp,tot=Math.max(b,sp+pl)||1;
+    h+='<div class="card"><div class="budget-top"><div><div class="k">'+ic('wallet','s18')+title+'</div><div class="v num">'+eur(b)+'</div></div>'+
+      '<div class="left"><div class="k" style="justify-content:flex-end">'+(left<0?'Надхвърлен с':'Остават')+'</div><div class="v num'+(left<0?' over':'')+'">'+eur(Math.abs(left))+'</div></div></div>'+
+      '<div class="bar"><i class="sp" style="width:'+(sp/tot*100).toFixed(1)+'%"></i><i class="pl" style="width:'+(pl/tot*100).toFixed(1)+'%"></i></div>'+
+      '<div class="legend"><span><i style="background:var(--primary)"></i>Похарчено <b class="num">'+eur(sp)+'</b></span><span><i style="background:color-mix(in srgb,var(--primary) 35%,transparent)"></i>Планирано <b class="num">'+eur(pl)+'</b></span></div></div>';
+  }else{
+    h+='<div class="card"><div class="budget-top"><div><div class="k">'+ic('wallet','s18')+title+'</div><div class="v">—</div></div>'+
+      '<button class="set" data-a="editPerson" data-focus="budget">Задай бюджет</button></div>'+
+      '<div class="legend"><span><i style="background:var(--primary)"></i>Похарчено <b class="num">'+eur(sp)+'</b></span><span><i style="background:color-mix(in srgb,var(--primary) 35%,transparent)"></i>Планирано <b class="num">'+eur(pl)+'</b></span></div></div>';
+  }
+
+  var ll=likesList(p);
+  h+='<div class="sec"><h4>Харесва</h4></div><div class="likes">'+ll.map(function(l){var c=catsFor(l)[0];return '<span class="like">'+ic(c?c.icon:'heart','s18')+esc(l)+'</span>'}).join('')+
+    '<button class="like add" data-a="editPerson" data-focus="likes">'+ic('plus','s18')+'Добави</button></div>';
+
+  var op=openIdeas(p).sort(function(a,b){return (a.status==='bought'?0:1)-(b.status==='bought'?0:1)||(a.created||0)-(b.created||0)});
+  h+='<div class="sec"><h4>Идеи <span class="muted">· '+op.length+'</span></h4><button class="link" data-a="newIdea">'+ic('plus','s18')+'Добави</button></div>';
+  if(op.length)h+='<div class="ideas">'+op.map(function(i){return ideaCard(p,i)}).join('')+'</div>';
+  else h+='<div class="blank">Още няма идеи. Добави своя или натисни „Предложи идеи“.</div>';
+
+  var g=givenIdeas(p);
+  h+='<div class="sec"><h4>Подарено досега</h4><span class="muted">'+plural(g.length,'подарък','подаръка')+'</span></div><div class="history">';
+  if(g.length)h+=g.map(function(i){
+    return '<button class="hrow" data-a="editIdea" data-pid="'+p.id+'" data-iid="'+i.id+'"><div class="yr"><b class="num">'+(i.year||'—')+'</b><small>'+(i.gm!=null&&MON3[i.gm]?MON3[i.gm]:'&nbsp;')+'</small></div>'+
+      '<div class="hb"><div class="t">'+esc(i.text)+'</div><div class="o">'+ic(occIcon(i.occ),'s18')+esc(i.occ||'Подарък')+'</div></div>'+
+      (i.price!==''&&i.price!=null&&!isNaN(+i.price)?'<span class="p num">'+eur(i.price)+'</span>':'')+'</button>';
+  }).join('');
+  else h+='<div class="hempty">Тук ще се появят идеите, които маркираш като „Подарен“.</div>';
+  h+='</div><p class="hint">'+ic('history','s18')+'Ще те предупредим, ако нова идея прилича на нещо, което вече си подарил.</p><div class="spacer"></div></div>';
+  h+='<div class="actions solo"><button class="btn tonal" data-a="suggest">'+ic('spark','s20')+'Предложи идеи</button><button class="btn filled" data-a="newIdea">'+ic('plus','s20')+'Идея</button></div>';
+  return h;
+}
+
+/* ---------- предложения ---------- */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function suggestions(p){
+  var cats=catsFor(p.likes),r=rng(view.sug.seed),items=[];
+  shuffle(cats.reduce(function(a,c){return a.concat(c.items.map(function(x){return {t:x[0],c:x[1],tags:x[2],cat:c}}))},[]),r).forEach(function(x){items.push(x)});
+  shuffle(GENERAL.items.map(function(x){return {t:x[0],c:x[1],tags:x[2],cat:GENERAL}}),r).forEach(function(x){items.push(x)});
+  var seen={};items=items.filter(function(x){if(seen[x.t])return false;seen[x.t]=1;return true});
+  var sp=spent(p),limit=null;
+  if(hasBudget(p)){var left=+p.budget-sp;limit=left>0?left:+p.budget}
+  if(limit!=null)items=items.filter(function(x){return x.c<=limit*1.1});
+  var given=givenIdeas(p),hidden=[],hiddenOf={};
+  items=items.filter(function(x){
+    for(var k=0;k<given.length;k++){if(similar(x.t,given[k].text)){hidden.push(x);hiddenOf[given[k].text]=1;return false}}
+    return true;
+  });
+  return {items:items,matched:cats.length>0,limit:limit,hidden:hidden,hiddenOf:Object.keys(hiddenOf)};
+}
+function suggestHTML(p){
+  var s=suggestions(p),f=view.sug.f,n=nextOcc(p);
+  var list=s.items.filter(function(x){return f==='all'||(f==='u20'&&x.c<=20)||(f==='e'&&x.tags.indexOf('e')>=0)||(f==='h'&&x.tags.indexOf('h')>=0)});
+  var have={};p.ideas.forEach(function(i){if(i.status!=='given')have[i.text.toLowerCase()]=i.id});
+  var shown=list.slice(0,view.sug.n);
+  var head=(n?'За '+occFor(n.label):'За следващия повод')+' · '+(hasBudget(p)?(+p.budget-spent(p)>0?'остават '+eur(+p.budget-spent(p)):'бюджетът е изхарчен'):'без бюджет');
+  var sub=s.matched?'Според: '+likesList(p).join(', '):(likesList(p).length?'Не разпознах интересите – ето общи идеи. Опитай „градинарство“, „книги“, „риболов“…':'Добави какво харесва, за да са предложенията по-точни.');
+  function chip(id,l){return '<button class="chip'+(f===id?' on':'')+'" data-a="sugF" data-f="'+id+'">'+l+'</button>'}
+  var h='<div class="scroll" id="sc"><div class="appbar back"><button class="icon-btn" aria-label="Назад" data-a="back">'+ic('back')+'</button>'+
+    '<h2 class="sm">Предложения за '+esc(p.name)+'</h2><button class="icon-btn" aria-label="Интереси и бюджет" data-a="editPerson" data-focus="likes">'+ic('sliders')+'</button></div>'+
+    '<div class="ctx"><div class="r">'+ic('spark','s20')+'<b>'+esc(head)+'</b></div><p>'+esc(sub)+'</p></div>'+
+    '<div class="chips">'+chip('all','Всички')+chip('u20','До 20 €')+chip('e','Преживявания')+chip('h','Ръчна изработка')+'</div>'+
+    '<div class="sug" style="margin-top:8px">';
+  if(shown.length)h+=shown.map(function(x){
+    var on=have[x.t.toLowerCase()]!=null;
+    return '<div class="sitem"><span class="tile '+x.cat.tone+'">'+ic(x.cat.icon)+'</span><div class="sb"><div class="t">'+esc(x.t)+'</div>'+
+      '<div class="why">'+ic('heart','s18')+esc(x.cat.name)+(x.tags.indexOf('e')>=0?' · преживяване':'')+(x.tags.indexOf('h')>=0?' · ръчна изработка':'')+'</div><div class="pr num">~ '+eur(x.c)+'</div></div>'+
+      '<button class="add-btn'+(on?' ok':'')+'" aria-label="'+(on?'Махни от идеите':'Добави в идеите')+'" data-a="sugAdd" data-t="'+esc(x.t)+'" data-c="'+x.c+'">'+ic(on?'check':'plus')+'</button></div>';
+  }).join('');
+  else h+='<div class="blank" style="margin:0">'+(s.limit!=null?'Няма предложения до '+eur(s.limit)+' в тази категория.':'Няма предложения в тази категория.')+'</div>';
+  h+='</div>';
+  if(s.hidden.length)h+='<div class="hidden-note">'+ic('eyeoff','s20')+'<span>Скрихме <b>'+plural(s.hidden.length,'предложение','предложения')+'</b>, '+(s.hidden.length===1?'което прилича':'които приличат')+' на вече подарени – '+s.hiddenOf.map(function(t){return '„'+esc(t)+'“'}).join(', ')+'.</span></div>';
+  if(list.length>5)h+='<div style="padding:14px 16px 0"><button class="btn outline block" data-a="sugMore">'+ic('spark','s20')+(view.sug.n<list.length?'Още предложения':'Разбъркай отново')+'</button></div>';
+  return h+'<div style="height:90px"></div></div>';
+}
+
+/* ---------- render ---------- */
+function screenKey(){return view.screen+':'+view.tab+':'+view.pid}
+var lastKey='';
+function render(){
+  var app=$('#app'),sc=$('#sc'),key=screenKey(),top=(sc&&key===lastKey)?sc.scrollTop:0;
+  if(view.screen!=='tab'&&!person(view.pid)){view.screen='tab';view.pid=null;key=screenKey()}
+  var p=person(view.pid);
+  if(view.screen==='person')app.innerHTML=personHTML(p);
+  else if(view.screen==='suggest')app.innerHTML=suggestHTML(p);
+  else if(view.tab==='occ')app.innerHTML=occTabHTML();
+  else if(view.tab==='ideas')app.innerHTML=ideasTabHTML();
+  else if(view.tab==='settings')app.innerHTML=settingsHTML();
+  else app.innerHTML=homeHTML();
+  var ns=$('#sc');if(ns)ns.scrollTop=key===lastKey?top:0;
+  lastKey=key;
+}
+
+/* ================= прозорци (bottom sheet) ================= */
+function openSheet(html,init){
+  var o=$('#overlay');
+  o.innerHTML='<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true"><div class="handle"></div>'+html+'</div>';
+  o.hidden=false;sheetOpen=true;
+  if(init)init(o.querySelector('.sheet'));
+}
+function closeSheet(){var o=$('#overlay');o.hidden=true;o.innerHTML='';sheetOpen=false}
+function sheetHead(t){return '<div class="sheet-h"><h3>'+t+'</h3><button type="button" class="icon-btn" data-close aria-label="Затвори" style="margin-right:-12px">'+ic('close')+'</button></div>'}
+$('#overlay').addEventListener('click',function(e){if(e.target.closest('[data-close]'))closeSheet()});
+
+function dateSel(n,md){
+  var a=md?md.split('-').map(Number):[0,0],m=a[0],d=a[1],chev='<svg class="i s18 chev"><use href="#chev"/></svg>';
+  var ds='<option value="">Ден</option>';for(var i=1;i<=31;i++)ds+='<option value="'+i+'"'+(d===i?' selected':'')+'>'+i+'</option>';
+  var ms='<option value="">Месец</option>'+MONF.map(function(x,i){return '<option value="'+(i+1)+'"'+(m===i+1?' selected':'')+'>'+x+'</option>'}).join('');
+  return '<div class="row2d"><div class="input"><select name="'+n+'D" aria-label="Ден">'+ds+'</select>'+chev+'</div><div class="input"><select name="'+n+'M" aria-label="Месец">'+ms+'</select>'+chev+'</div></div>';
+}
+function readMD(f,n){
+  var d=+f[n+'D'].value,m=+f[n+'M'].value;if(!d||!m)return '';
+  var max=[31,29,31,30,31,30,31,31,30,31,30,31][m-1];if(d>max)d=max;
+  return (m<10?'0':'')+m+'-'+(d<10?'0':'')+d;
+}
+function setMD(f,n,md){var a=md.split('-').map(Number);f[n+'M'].value=String(a[0]);f[n+'D'].value=String(a[1])}
+
+function personSheet(p,focus){
+  var e=p||{name:'',group:view.filter!=='Всички'&&GROUPS.indexOf(view.filter)>=0?view.filter:'Семейство',bd:'',nd:'',xmas:true,oName:'',oDate:'',likes:'',budget:''};
+  openSheet(sheetHead(p?'Редакция':'Нов човек')+
+  '<form class="sheet-body" id="pf" novalidate autocomplete="off">'+
+   '<div class="fld"><label for="pfName">Име</label><div class="input" id="nameBox"><input id="pfName" name="name" value="'+esc(p?e.name:'')+'" placeholder="Например Мама или Иван" maxlength="40"></div><p class="err" id="nameErr" hidden>Напиши име.</p></div>'+
+   '<div class="fld"><span class="lbl2">Група</span><div class="seg g2" id="grp">'+GROUPS.map(function(g){return '<button type="button" class="'+(e.group===g?'on':'')+'" data-g="'+g+'">'+g+'</button>'}).join('')+'</div></div>'+
+   '<div class="fld"><span class="lbl2">Рожден ден</span>'+dateSel('bd',e.bd||'')+'</div>'+
+   '<div class="fld"><span class="lbl2">Имен ден</span>'+dateSel('nd',e.nd||'')+'<p class="help" id="ndHelp" hidden></p></div>'+
+   '<div class="fld"><label class="switch-row"><span>'+ic('tree','s20')+'Подарък и за Коледа</span><input type="checkbox" name="xmas" class="sw"'+(e.xmas?' checked':'')+'></label></div>'+
+   '<div class="fld"><label for="pfO">Собствен повод <span class="opt">· по желание</span></label><div class="input"><input id="pfO" name="oName" value="'+esc(e.oName||'')+'" placeholder="Годишнина, сватба, размяна в офиса" maxlength="40"></div><div style="margin-top:8px">'+dateSel('o',e.oDate||'')+'</div><p class="err" id="oErr" hidden>Попълни и името, и датата на повода.</p></div>'+
+   '<div class="fld"><label for="pfLikes">Какво харесва</label><div class="input"><input id="pfLikes" name="likes" value="'+esc(e.likes||'')+'" placeholder="градинарство, чай, книги"></div><div class="likes pick" id="pick"></div></div>'+
+   '<div class="fld"><label for="pfBudget">Бюджет за подарък</label><div class="input"><input id="pfBudget" name="budget" inputmode="decimal" value="'+(hasBudget(e)?esc(e.budget):'')+'" placeholder="50"><span class="sfx">€</span></div><p class="err" id="bErr" hidden>Въведи сума, например 60.</p></div>'+
+   (p?'<div class="fld" style="margin-top:22px"><button type="button" class="btn danger block" id="delP">'+ic('trash','s20')+'Изтрий човека</button></div>':'')+
+  '</form>'+
+  '<div class="sheet-foot"><button type="button" class="btn ghost" data-close>Отказ</button><button type="button" class="btn filled" id="pfSave">'+ic('check','s20')+'Запази</button></div>',
+  function(s){
+    var f=s.querySelector('#pf'),group=e.group,autoND=false;
+    s.querySelector('#grp').onclick=function(ev){var b=ev.target.closest('[data-g]');if(!b)return;group=b.dataset.g;s.querySelectorAll('#grp button').forEach(function(x){x.classList.toggle('on',x===b)})};
+    var help=s.querySelector('#ndHelp');
+    function ndAuto(){
+      var r=nameDayFor(f.name.value),empty=!f.ndD.value&&!f.ndM.value;
+      if(r&&(empty||autoND)){setMD(f,'nd',r.md);autoND=true;help.hidden=false;help.textContent='Попълнен по името: '+r.feast+', '+fmtLong(r.md)+'.'}
+      else if(autoND&&!r){f.ndD.value='';f.ndM.value='';autoND=false;help.hidden=true}
+    }
+    f.name.addEventListener('input',function(){s.querySelector('#nameErr').hidden=true;s.querySelector('#nameBox').classList.remove('bad');ndAuto()});
+    f.ndD.addEventListener('change',function(){autoND=false;help.hidden=true});
+    f.ndM.addEventListener('change',function(){autoND=false;help.hidden=true});
+    var pick=s.querySelector('#pick');
+    function drawPick(){
+      var cur=f.likes.value.split(/[,;]+/).map(function(x){return x.trim().toLowerCase()});
+      pick.innerHTML=INTERESTS.map(function(t){var on=cur.indexOf(t.toLowerCase())>=0;return '<button type="button" class="like'+(on?' on':'')+'" data-t="'+t+'">'+ic(on?'check':(catsFor(t)[0]||{icon:'heart'}).icon,'s18')+t+'</button>'}).join('');
+    }
+    drawPick();
+    f.likes.addEventListener('input',drawPick);
+    pick.onclick=function(ev){
+      var b=ev.target.closest('[data-t]');if(!b)return;
+      var t=b.dataset.t,list=f.likes.value.split(/[,;]+/).map(function(x){return x.trim()}).filter(Boolean);
+      var i=list.map(function(x){return x.toLowerCase()}).indexOf(t.toLowerCase());
+      if(i>=0)list.splice(i,1);else list.push(list.length?t.toLowerCase():t);
+      f.likes.value=list.join(', ');drawPick();
+    };
+    function doSave(){
+      var name=f.name.value.trim();
+      if(!name){s.querySelector('#nameErr').hidden=false;s.querySelector('#nameBox').classList.add('bad');f.name.focus();return}
+      var oName=f.oName.value.trim(),oDate=readMD(f,'o');
+      if((oName&&!oDate)||(!oName&&oDate)){s.querySelector('#oErr').hidden=false;return}
+      var bud=parseMoney(f.budget.value);
+      if(bud===null){s.querySelector('#bErr').hidden=false;f.budget.focus();return}
+      var data={name:name,group:group,bd:readMD(f,'bd'),nd:readMD(f,'nd'),xmas:f.xmas.checked,oName:oName,oDate:oDate,likes:f.likes.value.split(/[,;]+/).map(function(x){return x.trim()}).filter(Boolean).join(', '),budget:bud===''||bud===0?'':bud};
+      if(p){Object.assign(p,data);commit(false);closeSheet();render();snack('Промените са запазени')}
+      else{
+        var np=Object.assign({id:uid(),tint:S.people.length,ideas:[]},data);
+        S.people.push(np);commit(false);closeSheet();
+        view.screen='person';view.pid=np.id;render();snack('Добавихме „'+np.name+'“');
+      }
+    }
+    s.querySelector('#pfSave').onclick=doSave;
+    f.onsubmit=function(ev){ev.preventDefault();doSave()};
+    var del=s.querySelector('#delP');
+    if(del)del.onclick=function(){
+      if(!del.dataset.sure){del.dataset.sure='1';del.innerHTML=ic('trash','s20')+'Натисни пак, за да изтриеш';return}
+      deletePerson(p);
+    };
+    if(focus){var el=f[focus];if(el){setTimeout(function(){el.scrollIntoView({block:'center'});el.focus()},50)}}
+    else if(!p)setTimeout(function(){f.name.focus()},80);
+  });
+}
+function deletePerson(p){
+  snapshot();S.people=S.people.filter(function(x){return x!==p});commit(true);
+  closeSheet();view.screen='tab';view.pid=null;render();snack('Изтрихме „'+p.name+'“',true);
+}
+function personMenu(p){
+  openSheet(sheetHead(esc(p.name))+
+    '<div class="sheet-body" style="padding-bottom:12px">'+
+    '<button class="menu-item" id="mEdit">'+ic('edit')+'Редактирай</button>'+
+    '<button class="menu-item" id="mIdea">'+ic('plus')+'Нова идея</button>'+
+    '<button class="menu-item" id="mSug">'+ic('spark')+'Предложи идеи</button>'+
+    '<button class="menu-item danger" id="mDel">'+ic('trash')+'Изтрий човека</button></div>',function(s){
+    s.querySelector('#mEdit').onclick=function(){closeSheet();personSheet(p)};
+    s.querySelector('#mIdea').onclick=function(){closeSheet();ideaSheet(p.id)};
+    s.querySelector('#mSug').onclick=function(){closeSheet();openSuggest()};
+    var d=s.querySelector('#mDel');
+    d.onclick=function(){if(!d.dataset.sure){d.dataset.sure='1';d.lastChild.textContent='Натисни пак, за да изтриеш '+p.name;return}deletePerson(p)};
+  });
+}
+
+function applyStatus(p,i,st){
+  var n=nextOcc(p);
+  if(st==='given'){
+    if(i.status!=='given'||!i.year){var t=new Date();i.year=t.getFullYear();i.gm=t.getMonth()}
+    i.occ=i.occ||(n?n.label:'Подарък');
+  }else if(st==='bought'){i.occ=i.occ||(n?n.label:'');if(!i.occ)delete i.occ;delete i.year;delete i.gm}
+  else{delete i.year;delete i.gm}
+  i.status=st;
+}
+var ST_MSG={idea:'Върнато като идея',bought:'Маркирано като „Купен“',given:'Маркирано като „Подарен“'};
+
+function ideaSheet(pid,iid){
+  var owner=person(pid),idea=owner&&iid?owner.ideas.filter(function(x){return x.id===iid})[0]:null;
+  var sel=owner||(sortedPeople()[0]||{}).p;
+  if(!sel){personSheet();return}
+  var status=idea?idea.status:'idea';
+  var people=sortedPeople().map(function(x){return x.p});
+  openSheet(sheetHead(idea?'Редакция на идея':'Нова идея')+
+  '<form class="sheet-body" id="if" novalidate autocomplete="off">'+
+   '<div class="fld" style="margin-top:6px"><span class="lbl2">За кого</span><div class="who" id="who">'+people.map(function(q){return '<button type="button" class="wchip'+(q===sel?' on':'')+'" data-pid="'+q.id+'">'+av(q)+esc(q.name)+(q===sel?ic('check','s18'):'')+'</button>'}).join('')+'</div></div>'+
+   '<div class="fld"><label for="ifText">Идея</label><div class="input" id="textBox"><input id="ifText" name="text" value="'+esc(idea?idea.text:'')+'" placeholder="Какво да подариш?" maxlength="120"></div><p class="err" id="textErr" hidden>Напиши идеята.</p><p class="help warn" id="simWarn" hidden></p></div>'+
+   '<div class="fld row2"><div><label class="lbl2" for="ifPrice">Цена</label><div class="input"><input id="ifPrice" name="price" inputmode="decimal" class="num" value="'+(idea&&idea.price!==''&&idea.price!=null?esc(idea.price):'')+'" placeholder="0"><span class="sfx">€</span></div></div>'+
+   '<div><label class="lbl2" for="ifOcc">Повод</label><div class="input" style="font-size:15px" id="occBox"></div></div></div>'+
+   '<p class="err" id="priceErr" hidden>Въведи цена с цифри, например 24.</p><p class="help num" id="spentHelp"></p>'+
+   '<div class="fld"><label for="ifNote">Бележка</label><div class="input area"><textarea id="ifNote" name="note" rows="2" placeholder="Размер, цвят, къде се продава…" maxlength="300">'+esc(idea?idea.note||'':'')+'</textarea></div></div>'+
+   '<div class="fld"><span class="lbl2">Статус</span><div class="seg" id="sts">'+
+     [['idea','bulb','Идея'],['bought','cart','Купен'],['given','gift','Подарен']].map(function(x){return '<button type="button" class="'+(status===x[0]?'on':'')+'" data-s="'+x[0]+'">'+ic(x[1],'s18')+x[2]+'</button>'}).join('')+'</div></div>'+
+   (idea?'<div class="fld" style="margin-top:20px"><button type="button" class="btn danger block" id="delI">'+ic('trash','s20')+'Изтрий идеята</button></div>':'')+
+  '</form>'+
+  '<div class="sheet-foot"><button type="button" class="btn ghost" data-close>Отказ</button><button type="button" class="btn filled" id="ifSave">'+ic('check','s20')+'Запази идеята</button></div>',
+  function(s){
+    var f=s.querySelector('#if');
+    function drawOcc(){
+      var os=occs(sel),cur=idea&&sel===owner?(idea.occ||''):(os[0]?os[0].label:'');
+      var labels=os.map(function(o){return o.label});
+      if(cur&&labels.indexOf(cur)<0)labels.push(cur);
+      var icon=cur?occIcon(cur):'cal';
+      s.querySelector('#occBox').innerHTML='<svg class="i s18 lead"><use href="#'+icon+'"/></svg><select id="ifOcc" name="occ">'+labels.map(function(l){return '<option'+(l===cur?' selected':'')+'>'+esc(l)+'</option>'}).join('')+'<option value=""'+(!cur?' selected':'')+'>Без повод</option></select><svg class="i s18 chev"><use href="#chev"/></svg>';
+      var se=s.querySelector('#ifOcc');se.onchange=function(){s.querySelector('#occBox use').setAttribute('href','#'+(se.value?occIcon(se.value):'cal'))};
+      s.querySelector('#spentHelp').textContent='Купено до момента: '+eur(spent(sel))+(hasBudget(sel)?' от '+eur(sel.budget):'');
+      checkSim();
+    }
+    function checkSim(){
+      var t=f.text.value.trim(),w=s.querySelector('#simWarn');
+      var hit=t.length>=3?givenIdeas(sel).filter(function(g){return g!==idea&&similar(t,g.text)})[0]:null;
+      if(hit){w.hidden=false;w.innerHTML=ic('history','s18')+'<span>Прилича на „'+esc(hit.text)+'“, подарено '+(hit.year?'през '+hit.year:'преди')+'.</span>'}else w.hidden=true;
+    }
+    drawOcc();
+    s.querySelector('#who').onclick=function(ev){
+      var b=ev.target.closest('[data-pid]');if(!b)return;sel=person(b.dataset.pid);
+      s.querySelectorAll('#who .wchip').forEach(function(x){var on=x===b;x.classList.toggle('on',on);var c=x.querySelector('svg.i');if(c)c.remove();if(on)x.insertAdjacentHTML('beforeend',ic('check','s18'))});
+      drawOcc();
+    };
+    f.text.addEventListener('input',function(){s.querySelector('#textErr').hidden=true;s.querySelector('#textBox').classList.remove('bad');checkSim()});
+    s.querySelector('#sts').onclick=function(ev){var b=ev.target.closest('[data-s]');if(!b)return;status=b.dataset.s;s.querySelectorAll('#sts button').forEach(function(x){x.classList.toggle('on',x===b)})};
+    function doSave(){
+      var text=f.text.value.trim();
+      if(!text){s.querySelector('#textErr').hidden=false;s.querySelector('#textBox').classList.add('bad');f.text.focus();return}
+      var price=parseMoney(f.price.value);
+      if(price===null){s.querySelector('#priceErr').hidden=false;f.price.focus();return}
+      snapshot();
+      var it=idea,prev=idea?idea.status:null,moved=false;
+      if(!it){it={id:uid(),status:'idea',created:Date.now()};sel.ideas.push(it)}
+      else if(sel!==owner){owner.ideas=owner.ideas.filter(function(x){return x!==it});sel.ideas.push(it);moved=true}
+      it.text=text;it.price=price;it.note=f.note.value.trim();
+      var occ=s.querySelector('#ifOcc').value;if(occ)it.occ=occ;else delete it.occ;
+      applyStatus(sel,it,status);
+      commit(true);closeSheet();render();
+      if(!idea)snack('Добавено в идеите за '+sel.name,true);
+      else if(prev!==status)snack(ST_MSG[status],true);
+      else snack(moved?'Преместено при '+sel.name:'Идеята е запазена',true);
+    }
+    s.querySelector('#ifSave').onclick=doSave;
+    f.onsubmit=function(ev){ev.preventDefault();doSave()};
+    var del=s.querySelector('#delI');
+    if(del)del.onclick=function(){snapshot();owner.ideas=owner.ideas.filter(function(x){return x!==idea});commit(true);closeSheet();render();snack('Идеята е изтрита',true)};
+    if(!idea)setTimeout(function(){f.text.focus()},80);
+  });
+}
+
+function openSuggest(){view.screen='suggest';view.sug={f:'all',n:5,seed:(Date.now()%100000)+1};render()}
+
+/* ================= архив ================= */
+function stamp(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function doExport(){
+  var json=JSON.stringify(S,null,1),name='podaratsi-'+stamp()+'.json';
+  if(window.Android&&window.Android.exportData){try{window.Android.exportData(json,name)}catch(e){snack('Архивът не беше запазен')}return}
+  try{
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+    snack('Архивът е свален: '+name);
+  }catch(e){snack('Архивът не беше запазен')}
+}
+function startImport(){
+  if(window.Android&&window.Android.importData)window.Android.importData();
+  else{var fi=$('#fileIn');fi.value='';fi.click()}
+}
+function doImport(){
+  if(!S.people.length){startImport();return}
+  openSheet(sheetHead('Възстановяване')+'<div class="sheet-body"><p class="lead">Данните от архива ще заменят сегашните ('+plural(S.people.length,'човек','души')+'). След това ще можеш да натиснеш „Отмени“.</p></div>'+
+    '<div class="sheet-foot"><button type="button" class="btn ghost" data-close>Отказ</button><button type="button" class="btn filled" id="impGo">'+ic('up','s20')+'Избери архив</button></div>',function(s){
+    s.querySelector('#impGo').onclick=function(){closeSheet();startImport()};
+  });
+}
+$('#fileIn').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(){window.onImport(String(r.result||''))};r.onerror=function(){window.onImport('')};r.readAsText(f);
+});
+window.onImport=function(text){
+  if(!text){snack('Файлът не можа да бъде прочетен');return}
+  var d=null;try{d=normalize(JSON.parse(text))}catch(e){d=null}
+  if(!d){snack('Файлът не е архив от „Подаръци“');return}
+  snapshot();S=d;commit(true);closeSheet();
+  view.screen='tab';view.tab='people';view.pid=null;view.filter='Всички';view.q='';view.search=false;
+  render();snack('Възстановени: '+plural(S.people.length,'човек','души'),true);
+};
+window.onExported=function(ok){snack(ok?'Архивът е запазен':'Архивът не беше запазен')};
+
+/* ================= събития ================= */
+document.getElementById('app').addEventListener('click',function(e){
+  var el=e.target.closest('[data-a]');if(!el)return;
+  var a=el.dataset.a,p=person(el.dataset.pid||view.pid);
+  switch(a){
+    case 'open':view.screen='person';view.pid=el.dataset.id;render();break;
+    case 'back':window.onBack();break;
+    case 'tab':view.screen='tab';view.tab=el.dataset.t;view.pid=null;render();break;
+    case 'search':
+      view.search=!view.search;if(!view.search)view.q='';render();
+      if(view.search){var q=$('#q');if(q)q.focus()}
+      break;
+    case 'filter':view.filter=el.dataset.g;updateHome();break;
+    case 'ideaF':view.ideaF=el.dataset.f;render();break;
+    case 'newPerson':personSheet();break;
+    case 'editPerson':if(p)personSheet(p,el.dataset.focus);break;
+    case 'personMenu':if(p)personMenu(p);break;
+    case 'quickIdea':ideaSheet(view.screen==='person'?view.pid:null);break;
+    case 'newIdea':if(p)ideaSheet(p.id);break;
+    case 'editIdea':if(p)ideaSheet(p.id,el.dataset.iid);break;
+    case 'cycle':{
+      e.stopPropagation();if(!p)return;
+      var i=p.ideas.filter(function(x){return x.id===el.dataset.iid})[0];if(!i||i.status==='given')return;
+      snapshot();applyStatus(p,i,i.status==='idea'?'bought':'given');commit(true);render();snack(ST_MSG[i.status],true);break;
+    }
+    case 'suggest':openSuggest();break;
+    case 'sugF':view.sug.f=el.dataset.f;view.sug.n=5;render();break;
+    case 'sugMore':{
+      var s=suggestions(p),f=view.sug.f,len=s.items.filter(function(x){return f==='all'||(f==='u20'&&x.c<=20)||(f==='e'&&x.tags.indexOf('e')>=0)||(f==='h'&&x.tags.indexOf('h')>=0)}).length;
+      if(view.sug.n<len)view.sug.n+=5;else{view.sug.n=5;view.sug.seed=(view.sug.seed*7+13)%100000+1;$('#sc').scrollTop=0}
+      render();break;
+    }
+    case 'sugAdd':{
+      if(!p)return;var t=el.dataset.t,ex=p.ideas.filter(function(x){return x.status!=='given'&&x.text.toLowerCase()===t.toLowerCase()})[0];
+      snapshot();
+      if(ex){p.ideas=p.ideas.filter(function(x){return x!==ex});commit(true);render();snack('Премахнато от идеите',true)}
+      else{p.ideas.push({id:uid(),text:t,price:+el.dataset.c,note:'',status:'idea',created:Date.now()});commit(true);render();snack('Добавено в идеите за '+p.name,true)}
+      break;
+    }
+    case 'export':doExport();break;
+    case 'import':doImport();break;
+  }
+});
+document.getElementById('app').addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.idea[role=button]')){e.preventDefault();e.target.click()}
+});
+function updateHome(){var b=$('#homeBody');if(b)b.innerHTML=homeBodyHTML();else render()}
+document.getElementById('app').addEventListener('input',function(e){if(e.target.id==='q'){view.q=e.target.value;updateHome()}});
+
+window.onBack=function(){
+  if(sheetOpen){closeSheet();return true}
+  if(view.screen==='suggest'){view.screen='person';render();return true}
+  if(view.screen==='person'){view.screen='tab';view.pid=null;render();return true}
+  if(view.search){view.search=false;view.q='';render();return true}
+  if(view.tab!=='people'){view.tab='people';render();return true}
+  return false;
+};
+
+if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');var rr=function(){if(view.tab==='settings')render()};if(mq.addEventListener)mq.addEventListener('change',rr);else if(mq.addListener)mq.addListener(rr)}
+// поводите се смятат спрямо днешната дата – обнови при връщане в приложението на следващия ден
+var lastDay=today().getTime();
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&today().getTime()!==lastDay){lastDay=today().getTime();if(!sheetOpen)render()}});
+
+render();
+})();
 </script>
 </body>
 </html>
