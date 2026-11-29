@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Подаръци</title>
+<style>
+:root{color-scheme:light dark;
+--bg:#fff;--ink:#1a1a19;--ink2:#6b6a66;--ink3:#8d8c86;--line:rgba(0,0,0,.09);--line2:rgba(0,0,0,.28);--neutral:rgba(0,0,0,.05);
+--prim:#191919;--onprim:#fff;--ok:#3B6D11;--warn:#BA7517;--danger:#A32D2D;
+--c-bg:#FAECE7;--c-lbl:#993C1D;--c-ttl:#712B13;--sheet:#fff;--scrim:rgba(0,0,0,.4)}
+@media(prefers-color-scheme:dark){:root{
+--bg:#1f1f1f;--ink:#ededed;--ink2:#a3a3a0;--ink3:#7d7d79;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.3);--neutral:rgba(255,255,255,.07);
+--prim:#efefef;--onprim:#191919;--ok:#97C459;--warn:#EF9F27;--danger:#F09595;
+--c-bg:#4A1B0C;--c-lbl:#F0997B;--c-ttl:#FAECE7;--sheet:#2a2a2a;--scrim:rgba(0,0,0,.6)}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Roboto,"Segoe UI",system-ui,sans-serif}
+body{padding:16px 16px 90px;max-width:520px;margin:0 auto;overflow-x:hidden}
+p{margin:0}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:var(--ink);background:transparent;border:0.5px solid var(--line2);border-radius:8px;height:44px;padding:0 10px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+button svg.i{width:18px;height:18px}
+button:active{transform:scale(.98)}
+button.pri{background:var(--prim);color:var(--onprim);border:0}
+button.ic{border:0;width:44px;padding:0;color:var(--ink2)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;min-height:44px}
+.top h1{font-size:22px;font-weight:500;margin:0}
+.hero{background:var(--c-bg);border-radius:16px;padding:14px 16px;margin-bottom:14px;cursor:pointer}
+.hero .l{font-size:13px;color:var(--c-lbl)}
+.hero .t{font-size:18px;font-weight:500;color:var(--c-ttl);margin:2px 0}
+.hero .b{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hero .d{font-size:24px;font-weight:500;color:var(--c-ttl);white-space:nowrap}
+.pills{display:flex;gap:8px;margin-bottom:6px;overflow-x:auto;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{font-size:13px;padding:5px 12px;border-radius:999px;white-space:nowrap;background:var(--neutral);color:var(--ink2);border:0;height:auto;cursor:pointer}
+.pill.on{background:var(--prim);color:var(--onprim)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--line);cursor:pointer}
+.row:last-child,.row:has(+.btns),.row:has(+h2){border-bottom:0}
+.gi{width:28px;display:flex;justify-content:center;flex:none}
+.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;flex:none}
+.grow{flex:1;min-width:0}
+.nm{font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{font-size:13px;color:var(--ink2)}
+.days{font-size:14px;color:var(--ink2);white-space:nowrap}
+.days.hot{color:var(--c-lbl);font-weight:500}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns button{flex:1}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.tile{background:var(--neutral);border-radius:8px;padding:10px 12px}
+.tile .v{font-weight:500}
+h2{font-size:15px;font-weight:500;margin:16px 0 2px}
+.ideat{font-size:15px}
+.price{font-size:14px;white-space:nowrap}
+.st{border:0;width:36px;height:36px;padding:0;margin:-4px;flex:none}
+.st svg.i{width:22px;height:22px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.mut{color:var(--ink2)}
+.empty{text-align:center;padding:40px 12px}
+.empty .big{width:72px;height:72px;border-radius:50%;background:var(--c-bg);color:var(--c-lbl);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.empty .big svg.i{width:34px;height:34px}
+.empty h3{font-size:18px;font-weight:500;margin:0 0 6px}
+.note{font-size:13px;color:var(--ink3);text-align:center;margin-top:18px}
+.note a{color:var(--ink2);text-decoration:underline}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--neutral);border:0.5px solid var(--line);border-radius:8px;height:44px;padding:0 12px;width:100%}
+textarea{height:auto;min-height:72px;padding:10px 12px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--line2);outline-offset:0}
+label.f{display:block;font-size:13px;color:var(--ink2);margin:12px 0 4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px}
+.err{font-size:13px;color:var(--danger);margin-top:4px}
+.seg{display:flex;gap:6px}
+.seg .pill{flex:1;height:40px;font-size:14px;padding:0 4px}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--prim)}
+.scrim{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;z-index:10;animation:fade .15s}
+.sheet{background:var(--sheet);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:8px 16px 20px;max-height:92vh;overflow-y:auto;animation:up .2s ease-out}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 6px}
+.sh{display:flex;align-items:center;justify-content:space-between}
+.sh h3{font-size:18px;font-weight:500;margin:0}
+.del{color:var(--danger);border-color:transparent;width:100%;margin-top:6px}
+.toast{position:fixed;left:16px;right:16px;bottom:20px;max-width:488px;margin:0 auto;background:var(--prim);color:var(--onprim);border-radius:10px;padding:6px 6px 6px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;z-index:20;animation:up .2s}
+.toast button{color:var(--onprim);border:0;height:36px;font-weight:500}
+.sug{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--line)}
+.sug button{width:40px;height:40px;padding:0;flex:none}
+.sug.added button{color:var(--ok);border-color:transparent}
+#search{margin-bottom:12px}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M3 12h1m8-9v1m8 8h1M5.6 5.6l.7.7m12.1-.7-.7.7M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0-1 3a2 2 0 0 1-4 0a3.5 3.5 0 0 0-1-3M9.7 17h4.6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14M5 12l6 6M5 12l6-6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"/><path d="M20.4 6.6a2.1 2.1 0 0 0-3-3L9 12v3h3l8.4-8.4zM16 5l3 3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C9 3 11 5 12 8c1-3 3-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2-2a2 2 0 0 1-2-2a2 2 0 0 1-2 2zm0-12a2 2 0 0 1 2 2a2 2 0 0 1 2-2a2 2 0 0 1-2-2a2 2 0 0 1-2 2zM9 18a6 6 0 0 1 6-6a6 6 0 0 1-6-6a6 6 0 0 1-6 6a6 6 0 0 1 6 6z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5 5 5M12 4v12"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
+</svg>
+<script>
+{
+const KEY='podaratsi.v1';
+const GROUPS=['Семейство','Приятели','Работа','Друго'];
+const MON=['яну.','февр.','март','апр.','май','юни','юли','авг.','септ.','окт.','ноем.','дек.'];
+const MONF=['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
+const TINTS=[['#FAECE7','#712B13','#712B13','#FAECE7'],['#E1F5EE','#085041','#085041','#E1F5EE'],['#EEEDFE','#3C3489','#3C3489','#EEEDFE'],['#F1EFE8','#444441','#444441','#F1EFE8'],['#FBEAF0','#72243E','#72243E','#FBEAF0'],['#E6F1FB','#0C447C','#0C447C','#E6F1FB']];
+const dark=matchMedia('(prefers-color-scheme: dark)');
+
+let S={people:[]};
+try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.people))S=d}}catch(e){}
+let view={screen:'home',pid:null,filter:'Всички',q:'',searchOpen:false};
+let sheet=null, undoSnap=null, toastTimer=null;
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,cls='')=>`<svg class="i ${cls}"><use href="#i-${n}"/></svg>`;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const person=id=>S.people.find(p=>p.id===id);
+const money=n=>(Math.round(n*100)/100).toLocaleString('bg-BG',{maximumFractionDigits:2})+' €';
+const plural=(n,one,many)=>n===1?`1 ${one}`:`${n} ${many}`;
+
+function today(){const d=new Date();d.setHours(0,0,0,0);return d}
+function daysUntil(md){
+  if(!md)return null;const [m,d]=md.split('-').map(Number);if(!m||!d)return null;
+  const t=today();let x=new Date(t.getFullYear(),m-1,d);
+  if(x<t)x=new Date(t.getFullYear()+1,m-1,d);
+  return Math.round((x-t)/864e5);
+}
+function occs(p){
+  const o=[];
+  if(p.bd)o.push({label:'Рожден ден',md:p.bd});
+  if(p.nd)o.push({label:'Имен ден',md:p.nd});
+  if(p.xmas)o.push({label:'Коледа',md:'12-25'});
+  if(p.oName&&p.oDate)o.push({label:p.oName,md:p.oDate});
+  return o.map(x=>({...x,days:daysUntil(x.md)})).filter(x=>x.days!==null);
+}
+function nextOcc(p){const o=occs(p);return o.length?o.reduce((a,b)=>b.days<a.days?b:a):null}
+const daysTxt=d=>d===null?'—':d===0?'днес':d===1?'утре':`${d} дни`;
+const fmtMD=md=>{if(!md)return '—';const [m,d]=md.split('-').map(Number);return `${d} ${MON[m-1]}`};
+const openIdeas=p=>p.ideas.filter(i=>i.status!=='given');
+function tint(p){const t=TINTS[(p.tint??0)%TINTS.length];return dark.matches?{bg:t[2],fg:t[3]}:{bg:t[0],fg:t[1]}}
+function lc(s){return s?s.charAt(0).toLowerCase()+s.slice(1):s}
+function ideaCount(p){const n=openIdeas(p).length;return n?plural(n,'идея','идеи'):'няма идеи'}
+function spent(p){const y=new Date().getFullYear();return p.ideas.filter(i=>i.status==='bought'||(i.status==='given'&&i.year===y)).reduce((s,i)=>s+(+i.price||0),0)}
+
+function snapshot(){undoSnap=JSON.stringify(S)}
+function toast(msg,undo){
+  clearTimeout(toastTimer);let t=$('.toast');if(t)t.remove();
+  t=document.createElement('div');t.className='toast';
+  const s=document.createElement('span');s.textContent=msg;t.appendChild(s);
+  if(undo){const b=document.createElement('button');b.textContent='Отмени';b.onclick=()=>{if(undoSnap){S=JSON.parse(undoSnap);undoSnap=null;save();render()}t.remove()};t.appendChild(b)}
+  document.body.appendChild(t);toastTimer=setTimeout(()=>t.remove(),4000);
+}
+
+/* ---------- screens ---------- */
+function render(){
+  const a=$('#app');
+  a.innerHTML=view.screen==='person'&&person(view.pid)?personScreen(person(view.pid)):homeScreen();
+  if(view.searchOpen){const s=$('#search');if(s&&document.activeElement!==s&&!render.keepFocus)s.focus()}
+}
+function homeScreen(){
+  if(!S.people.length)return `
+  <div class="top"><h1>Подаръци</h1></div>
+  <div class="empty">
+    <div class="big">${ic('gift')}</div>
+    <h3>Добави първия човек</h3>
+    <p class="sub">Записвай идеи през годината и ще виждаш чий повод наближава.</p>
+    <div class="btns" style="max-width:260px;margin:18px auto 0"><button class="pri" data-a="newPerson">${ic('plus')} Човек</button></div>
+  </div>
+  <p class="note"><a href="#" data-a="backup">Архив и възстановяване</a></p>`;
+  const q=view.q.trim().toLowerCase();
+  let list=S.people.map(p=>({p,n:nextOcc(p)}));
+  list.sort((a,b)=>(a.n?a.n.days:1e9)-(b.n?b.n.days:1e9)||a.p.name.localeCompare(b.p.name,'bg'));
+  const first=list.find(x=>x.n);
+  let shown=list.filter(x=>view.filter==='Всички'||x.p.group===view.filter);
+  if(q)shown=shown.filter(x=>x.p.name.toLowerCase().includes(q)||x.p.ideas.some(i=>i.text.toLowerCase().includes(q))||(x.p.likes||'').toLowerCase().includes(q));
+  let hero='';
+  if(first&&!q){
+    const op=openIdeas(first.p),b=op.filter(i=>i.status==='bought').length;
+    hero=`<div class="hero" data-a="open" data-id="${first.p.id}">
+      <p class="l">Следващ повод</p>
+      <p class="t">${esc(first.p.name)} — ${esc(lc(first.n.label))}</p>
+      <div class="b"><p class="l">${ideaCount(first.p)}${b?` · ${plural(b,'купен','купени')}`:''}</p><p class="d">${daysTxt(first.n.days)}</p></div>
+    </div>`;
+  }
+  const pills=['Всички','Семейство','Приятели','Работа'].concat(S.people.some(p=>p.group==='Друго')?['Друго']:[]);
+  return `
+  <div class="top"><h1>Подаръци</h1><button class="ic" data-a="search" aria-label="Търсене">${ic(view.searchOpen?'x':'search')}</button></div>
+  ${view.searchOpen?`<input id="search" type="search" placeholder="Име или идея" value="${esc(view.q)}">`:''}
+  ${hero}
+  <div class="pills">${pills.map(g=>`<button class="pill${view.filter===g?' on':''}" data-a="filter" data-g="${g}">${g}</button>`).join('')}</div>
+  <div>${shown.length?shown.map(({p,n})=>{const t=tint(p);return `
+    <div class="row" data-a="open" data-id="${p.id}">
+      <div class="av" style="background:${t.bg};color:${t.fg}">${esc(p.name.trim().charAt(0).toUpperCase())}</div>
+      <div class="grow"><p class="nm">${esc(p.name)}</p><p class="sub">${n?esc(n.label):'Без дата'} · ${ideaCount(p)}</p></div>
+      <p class="days${first&&p===first.p?' hot':''}">${n?daysTxt(n.days):'—'}</p>
+    </div>`}).join(''):`<p class="sub" style="padding:20px 0;text-align:center">${q?'Нищо не намерих.':'Няма хора в тази група.'}</p>`}</div>
+  <div class="btns">
+    <button data-a="quickIdea">${ic('bulb')} Бърза идея</button>
+    <button class="pri" data-a="newPerson">${ic('plus')} Човек</button>
+  </div>
+  <p class="note"><a href="#" data-a="backup">Архив и възстановяване</a></p>`;
+}
+function ideaRow(i){
+  const st=i.status==='bought'?`<button class="st ok" data-a="cycle" data-iid="${i.id}" aria-label="Отбележи като подарен">${ic('check')}</button>`
+    :`<button class="st warn" data-a="cycle" data-iid="${i.id}" aria-label="Отбележи като купен">${ic('bulb')}</button>`;
+  const sub=i.status==='bought'?`Купен${i.occ?` · за ${esc(lc(i.occ))}`:''}`:`Идея${i.note?` · ${esc(i.note)}`:''}`;
+  return `<div class="row" data-a="editIdea" data-iid="${i.id}">${st}
+    <div class="grow"><p class="ideat">${esc(i.text)}</p><p class="sub">${sub}</p></div>
+    <p class="price">${i.price?money(+i.price):''}</p></div>`;
+}
+function personScreen(p){
+  const ideas=p.ideas.filter(i=>i.status!=='given').sort((a,b)=>(a.status==='bought'?0:1)-(b.status==='bought'?0:1));
+  const given=p.ideas.filter(i=>i.status==='given').sort((a,b)=>(b.year||0)-(a.year||0));
+  const extra=[p.xmas?'Коледа':'',p.oName&&p.oDate?`${p.oName} · ${fmtMD(p.oDate)}`:''].filter(Boolean).join(' · ');
+  return `
+  <div class="top" style="justify-content:flex-start;gap:4px">
+    <button class="ic" data-a="home" aria-label="Назад" style="margin-left:-12px;color:var(--ink)">${ic('back')}</button>
+    <h1 style="font-size:18px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</h1>
+    <button class="ic" data-a="editPerson" aria-label="Редактирай" style="margin-right:-12px">${ic('edit')}</button>
+  </div>
+  <div class="tiles">
+    <div class="tile"><p class="sub">Рожден ден</p><p class="v">${fmtMD(p.bd)}</p></div>
+    <div class="tile"><p class="sub">Имен ден</p><p class="v">${fmtMD(p.nd)}</p></div>
+    <div class="tile"><p class="sub">Бюджет</p><p class="v">${p.budget?money(+p.budget):'—'}</p></div>
+    <div class="tile"><p class="sub">Похарчено</p><p class="v">${money(spent(p))}</p></div>
+  </div>
+  ${extra?`<p class="sub" style="margin-bottom:4px">Още поводи: ${esc(extra)}</p>`:''}
+  ${p.likes?`<p class="sub" style="margin-bottom:4px">Харесва: ${esc(p.likes)}</p>`:''}
+  <h2>Идеи</h2>
+  ${ideas.length?ideas.map(ideaRow).join(''):`<p class="sub" style="padding:10px 0">Още няма идеи. Добави една или натисни „Предложи идеи“.</p>`}
+  ${given.length?`<h2>Подарено досега</h2>${given.map(i=>`
+    <div class="row" data-a="editIdea" data-iid="${i.id}">
+      <span class="mut gi">${ic('gift')}</span>
+      <div class="grow"><p class="ideat">${esc(i.text)}</p><p class="sub">${esc(i.occ||'Подарък')}${i.year?' '+i.year:''}</p></div>
+      <p class="price mut">${i.price?money(+i.price):''}</p></div>`).join('')}`:''}
+  <div class="btns">
+    <button data-a="suggest">${ic('spark')} Предложи идеи</button>
+    <button class="pri" data-a="newIdea">${ic('plus')} Идея</button>
+  </div>`;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html,onMount){
+  closeSheet(true);
+  const s=document.createElement('div');s.className='scrim';
+  s.innerHTML=`<div class="sheet" role="dialog"><div class="grab"></div>${html}</div>`;
+  s.addEventListener('click',e=>{if(e.target===s)closeSheet()});
+  document.body.appendChild(s);sheet=s;onMount&&onMount(s);
+}
+function closeSheet(silent){if(sheet){sheet.remove();sheet=null}}
+const sheetHead=t=>`<div class="sh"><h3>${t}</h3><button class="ic" data-close aria-label="Затвори" style="margin-right:-12px">${ic('x')}</button></div>`;
+function dateSel(name,md){
+  const [m,d]=md?md.split('-').map(Number):[0,0];
+  return `<div class="two">
+    <select name="${name}D"><option value="">Ден</option>${Array.from({length:31},(_,i)=>`<option${d===i+1?' selected':''}>${i+1}</option>`).join('')}</select>
+    <select name="${name}M"><option value="">Месец</option>${MONF.map((x,i)=>`<option value="${i+1}"${m===i+1?' selected':''}>${x}</option>`).join('')}</select></div>`;
+}
+const readMD=(f,n)=>{const d=+f[n+'D'].value,m=+f[n+'M'].value;return d&&m?`${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`:''};
+
+function personSheet(p){
+  const e=p||{name:'',group:'Семейство',bd:'',nd:'',xmas:true,oName:'',oDate:'',likes:'',budget:''};
+  openSheet(`${sheetHead(p?'Редактирай':'Нов човек')}
+  <form id="pf" novalidate>
+    <label class="f" for="pn">Име</label><input id="pn" name="name" value="${esc(e.name)}" placeholder="Мама" autocomplete="off"><p class="err" id="pnErr" hidden>Напиши име.</p>
+    <label class="f">Група</label>
+    <div class="seg" id="grp">${GROUPS.map(g=>`<button type="button" class="pill${e.group===g?' on':''}" data-g="${g}">${g}</button>`).join('')}</div>
+    <label class="f">Рожден ден</label>${dateSel('bd',e.bd)}
+    <label class="f">Имен ден</label>${dateSel('nd',e.nd)}
+    <label class="chk"><input type="checkbox" name="xmas"${e.xmas?' checked':''}> Подарък и за Коледа</label>
+    <label class="f">Друг повод (по желание)</label>
+    <input name="oName" value="${esc(e.oName)}" placeholder="Годишнина" style="margin-bottom:8px">${dateSel('o',e.oDate)}
+    <label class="f">Какво харесва</label><textarea name="likes" placeholder="градина, чай, книги">${esc(e.likes)}</textarea>
+    <label class="f">Бюджет за подарък, €</label><input name="budget" type="number" inputmode="decimal" min="0" step="1" value="${esc(e.budget)}" placeholder="50">
+    <div class="btns" style="margin-top:18px"><button type="submit" class="pri">Запази</button></div>
+    ${p?`<button type="button" class="del" id="delP">Изтрий човека</button>`:''}
+  </form>`,s=>{
+    const f=s.querySelector('#pf');let group=e.group;
+    s.querySelector('#grp').onclick=ev=>{const b=ev.target.closest('[data-g]');if(!b)return;group=b.dataset.g;s.querySelectorAll('#grp .pill').forEach(x=>x.classList.toggle('on',x===b))};
+    f.name.oninput=()=>s.querySelector('#pnErr').hidden=true;
+    f.onsubmit=ev=>{ev.preventDefault();
+      const name=f.name.value.trim();if(!name){s.querySelector('#pnErr').hidden=false;f.name.focus();return}
+      const data={name,group,bd:readMD(f,'bd'),nd:readMD(f,'nd'),xmas:f.xmas.checked,oName:f.oName.value.trim(),oDate:readMD(f,'o'),likes:f.likes.value.trim(),budget:f.budget.value===''?'':Math.max(0,+f.budget.value)};
+      if(p)Object.assign(p,data);else{const np={id:uid(),tint:S.people.length%TINTS.length,ideas:[],...data};S.people.push(np);view={...view,screen:'person',pid:np.id}}
+      save();closeSheet();render();
+    };
+    const d=s.querySelector('#delP');
+    if(d)d.onclick=()=>{if(d.dataset.sure){snapshot();S.people=S.people.filter(x=>x!==p);save();closeSheet();view.screen='home';render();toast(`${p.name} е изтрит`,true)}else{d.dataset.sure=1;d.textContent='Натисни пак, за да изтриеш'}};
+  });
+}
+function ideaSheet(p,idea,quick){
+  const e=idea||{text:'',price:'',note:'',status:'idea'};
+  const st=[['idea','Идея'],['bought','Купен'],['given','Подарен']];
+  const people=[...S.people].sort((a,b)=>a.name.localeCompare(b.name,'bg'));
+  openSheet(`${sheetHead(idea?'Идея':'Нова идея')}
+  <form id="if" novalidate>
+    ${quick?`<label class="f" for="who">За кого</label><select id="who" name="who">${people.map(x=>`<option value="${x.id}"${p&&x.id===p.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}
+    <label class="f" for="it">Идея</label><input id="it" name="text" value="${esc(e.text)}" placeholder="Билети за театър" autocomplete="off"><p class="err" id="itErr" hidden>Напиши идеята.</p>
+    <label class="f">Цена, €</label><input name="price" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(e.price)}" placeholder="40">
+    <label class="f">Бележка</label><input name="note" value="${esc(e.note)}" placeholder="спомена го през юли" autocomplete="off">
+    <label class="f">Статус</label>
+    <div class="seg" id="sts">${st.map(([k,v])=>`<button type="button" class="pill${e.status===k?' on':''}" data-s="${k}">${v}</button>`).join('')}</div>
+    <div class="btns" style="margin-top:18px"><button type="submit" class="pri">Запази</button></div>
+    ${idea?`<button type="button" class="del" id="delI">Изтрий идеята</button>`:''}
+  </form>`,s=>{
+    const f=s.querySelector('#if');let status=e.status;
+    s.querySelector('#sts').onclick=ev=>{const b=ev.target.closest('[data-s]');if(!b)return;status=b.dataset.s;s.querySelectorAll('#sts .pill').forEach(x=>x.classList.toggle('on',x===b))};
+    f.text.oninput=()=>s.querySelector('#itErr').hidden=true;
+    if(!idea)setTimeout(()=>f.text.focus(),250);
+    f.onsubmit=ev=>{ev.preventDefault();
+      const text=f.text.value.trim();if(!text){s.querySelector('#itErr').hidden=false;f.text.focus();return}
+      const owner=quick?person(f.who.value):p;if(!owner)return;
+      const data={text,price:f.price.value===''?'':Math.max(0,+f.price.value),note:f.note.value.trim()};
+      const it=idea||{id:uid(),status:'idea',created:Date.now()};
+      Object.assign(it,data);setStatus(owner,it,status);
+      if(!idea)owner.ideas.push(it);
+      save();closeSheet();render();
+      if(quick&&!idea)toast(`Добавено за ${owner.name}`);
+    };
+    const d=s.querySelector('#delI');
+    if(d)d.onclick=()=>{snapshot();p.ideas=p.ideas.filter(x=>x!==idea);save();closeSheet();render();toast('Идеята е изтрита',true)};
+  });
+}
+function setStatus(p,i,status){
+  if(i.status===status&&!(status==='given'&&!i.year))return;
+  const n=nextOcc(p);
+  if(status==='bought'){i.occ=i.occ||(n?n.label:'')}
+  if(status==='given'){i.occ=i.occ||(n?n.label:'Подарък');i.year=i.year||new Date().getFullYear()}
+  if(status==='idea'){delete i.occ;delete i.year}
+  i.status=status;
+}
+
+/* ---------- offline suggestions ---------- */
+const CAT=[
+ [['градин','цвет','растен','двор'],[['Комплект градински инструменти',35],['Красива саксия с растение',25],['Ръкавици и престилка за градина',20],['Семена от редки цветя',10],['Електрическа ножица за храсти',60]]],
+ [['чай','билк'],[['Чаена кутия с билки',20],['Стъклен чайник с цедка',25],['Подаръчен комплект чай от цял свят',30],['Мед и билков чай в кошница',22]]],
+ [['кафе','еспресо'],[['Ръчна мелничка за кафе',35],['Специално кафе от местна печене',18],['Френска преса',25],['Курс по латте арт',45]]],
+ [['книг','чет','роман'],[['Нова книга от любим автор',18],['Ваучер за книжарница',30],['Лампа за четене',20],['Кожен разделител с гравюра',12],['Абонамент за аудиокниги',40]]],
+ [['готв','кухн','печ','хляб','рецепт'],[['Курс по готвене за двама',60],['Чугунен съд',55],['Престилка с име',20],['Готварска книга',25],['Комплект подправки',22]]],
+ [['спорт','фитнес','бяга','тренир','йога'],[['Умна гривна за тренировки',45],['Постелка за йога',25],['Спортна бутилка-термос',18],['Масажна пушка',60],['Безжични спортни слушалки',50]]],
+ [['планин','туриз','поход','къмпинг','природ'],[['Челник',20],['Термос за планина',25],['Щеки за ходене',40],['Раница за еднодневен преход',45],['Карта и пътеводител на планина',15]]],
+ [['музик','китар','пиан','концерт','песн'],[['Билети за концерт',50],['Bluetooth колонка',40],['Плоча на любим изпълнител',30],['Слушалки',45]]],
+ [['игр','настолн','гейм','конзол','пъзел'],[['Настолна игра за компания',35],['Пъзел 1000 части',18],['Ваучер за игра в стаята на загадките',50],['Геймърски контролер',55]]],
+ [['технолог','компют','телефон','джаджа','техник','програм'],[['Външна батерия',25],['Безжично зарядно',22],['Смарт крушка',15],['Механична клавиатура',60],['Стойка за лаптоп',28]]],
+ [['снима','фото','камер'],[['Фотокнига от общи снимки',30],['Мини фотоапарат за моментни снимки',70],['Статив за телефон',18],['Курс по фотография',55]]],
+ [['пътув','почивк','море','екскурз'],[['Органайзер за куфар',20],['Възглавница за път',15],['Ваучер за уикенд',90],['Скреч карта на света',18]]],
+ [['вино','бира','ракия','уиски','коктейл'],[['Бутилка хубаво вино',25],['Дегустация на вина',45],['Декантер',30],['Комплект за коктейли',35]]],
+ [['козмет','грим','парфюм','спа','масаж'],[['Ваучер за масаж',50],['Комплект натурална козметика',30],['Парфюм',60],['Ароматна свещ',18]]],
+ [['мода','дрех','обувк','бижу','чант'],[['Шал от мериносова вълна',35],['Кожен портфейл',35],['Сребърно колие',45],['Ваучер за любим магазин',50]]],
+ [['кол','шофир','автомоб'],[['Комплект за почистване на кола',30],['Стойка за телефон за кола',15],['Видеорегистратор',60],['Ароматизатор и органайзер',15]]],
+ [['риболов','риба','въдиц'],[['Комплект примамки',20],['Сгъваем стол за риболов',30],['Риболовна кутия',25],['Челник',20]]],
+ [['рисув','изкуств','рисун','арт','творч'],[['Комплект акварелни бои',30],['Скицник от качествена хартия',15],['Работилница по керамика',45],['Билети за изложба',20]]],
+ [['кино','филм','сериал'],[['Ваучер за кино за двама',20],['Абонамент за стрийминг',30],['Проектор за телефон',60],['Кутия пуканки и любим филм',15]]],
+ [['звезд','телескоп','космос','астроном','физик','метеорит'],[['Звездна карта на небето от рожден ден',30],['Билет за планетариум',15],['Червен фенер за наблюдения',12],['Книга за космоса',25],['Сертификат за метеорит',45]]],
+ [['куче','котк','животн','домашен любимец'],[['Играчка за любимеца',12],['Портрет на любимеца',40],['Удобно легло за любимеца',35],['Фотосесия с любимеца',50]]],
+ [['дом','уют','интериор','декор'],[['Мек плед',30],['Ароматна свещ',18],['Растение в хубава саксия',25],['Рамка с обща снимка',20]]],
+ [['дет','бебе','играчк'],[['Конструктор',35],['Детска книжка с картинки',15],['Комплект за рисуване',20],['Билети за детско представление',25]]],
+];
+const GENERAL=[['Ваучер за преживяване',50],['Рамка с обща снимка',20],['Хубава чаша с послание',12],['Кошница с местни деликатеси',35],['Мек плед',30],['Ароматна свещ',18],['Ръчно написано писмо и цветя',15],['Вечеря в любим ресторант',60]];
+function suggestions(p){
+  const likes=(p.likes||'').toLowerCase(),have=new Set(p.ideas.map(i=>i.text.toLowerCase()));
+  let out=[];
+  for(const [keys,items] of CAT){if(keys.some(k=>likes.includes(k)))out.push(...items.map(([t,c])=>({t,c,why:keys[0]})))}
+  const matched=out.length>0;
+  out.push(...GENERAL.map(([t,c])=>({t,c,gen:true})));
+  const b=+p.budget||0;
+  out=out.filter(x=>!have.has(x.t.toLowerCase()));
+  if(b)out=out.filter(x=>x.c<=b*1.15);
+  const seen=new Set();out=out.filter(x=>!seen.has(x.t)&&seen.add(x.t));
+  return {list:out,matched};
+}
+function suggestSheet(p){
+  let page=0;const {list,matched}=suggestions(p);
+  const shuffled=[...list.filter(x=>!x.gen).sort(()=>Math.random()-.5),...list.filter(x=>x.gen).sort(()=>Math.random()-.5)];
+  const draw=s=>{
+    const items=shuffled.slice(page*6,page*6+6);
+    s.querySelector('#sl').innerHTML=items.length?items.map((x,k)=>`<div class="sug" data-k="${page*6+k}">
+      <div class="grow"><p class="ideat">${esc(x.t)}</p><p class="sub">около ${money(x.c)}</p></div>
+      <button data-add aria-label="Добави">${ic('plus')}</button></div>`).join(''):`<p class="sub" style="padding:14px 0">Изчерпах идеите за този бюджет.</p>`;
+    s.querySelector('#more').hidden=shuffled.length<=6;
+  };
+  const sub=[matched?`според: ${p.likes}`:(p.likes?'не разпознах интересите, ето общи идеи':'добави какво харесва, за по-точни идеи'),p.budget?`до ${money(+p.budget)}`:''].filter(Boolean).join(' · ');
+  openSheet(`${sheetHead(`Идеи за ${esc(p.name)}`)}
+    <p class="sub" style="margin-bottom:6px">${esc(sub)}</p>
+    <div id="sl"></div>
+    <div class="btns"><button id="more">${ic('refresh')} Още идеи</button></div>`,s=>{
+    draw(s);
+    s.querySelector('#more').onclick=()=>{page=(page+1)*6<shuffled.length?page+1:0;draw(s)};
+    s.querySelector('#sl').onclick=e=>{const b=e.target.closest('[data-add]');if(!b)return;const row=b.closest('.sug');if(row.classList.contains('added'))return;
+      const x=shuffled[+row.dataset.k];p.ideas.push({id:uid(),text:x.t,price:x.c,note:'',status:'idea',created:Date.now()});save();
+      row.classList.add('added');b.innerHTML=ic('check');render()};
+  });
+}
+
+/* ---------- backup ---------- */
+function backupSheet(){
+  const hasNative=!!window.Android;
+  openSheet(`${sheetHead('Архив')}
+    <p class="sub" style="margin:4px 0 14px">Данните се пазят само в този телефон. Запази архив, за да не ги загубиш. При запазване избери Google Drive.</p>
+    <div style="display:grid;gap:8px">
+      <button id="exp">${ic('down')} Запази архив</button>
+      <button id="imp">${ic('up')} Възстанови от архив</button>
+    </div>
+    <p class="err" id="bErr" hidden></p>
+    <input type="file" id="fileIn" accept="application/json,.json" hidden>`,s=>{
+    s.querySelector('#exp').onclick=()=>{
+      const name=`podaratsi-${new Date().toISOString().slice(0,10)}.json`,json=JSON.stringify(S,null,1);
+      if(hasNative)window.Android.exportData(json,name);
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;a.click()}
+    };
+    const imp=s.querySelector('#imp');
+    imp.onclick=()=>{
+      if(!imp.dataset.sure&&S.people.length){imp.dataset.sure=1;imp.innerHTML=`${ic('up')} Натисни пак – текущите данни ще се заменят`;return}
+      if(hasNative)window.Android.importData();else s.querySelector('#fileIn').click();
+    };
+    s.querySelector('#fileIn').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(window.onImport)};
+  });
+}
+window.onImport=txt=>{
+  try{const d=JSON.parse(txt);if(!d||!Array.isArray(d.people))throw 0;
+    d.people.forEach(p=>{p.ideas=Array.isArray(p.ideas)?p.ideas:[];p.id=p.id||uid();p.name=String(p.name||'Без име')});
+    snapshot();S=d;save();closeSheet();view={...view,screen:'home'};render();toast('Архивът е възстановен',true);
+  }catch(e){const er=document.querySelector('#bErr');if(er){er.hidden=false;er.textContent='Файлът не е архив от Подаръци.'}}
+};
+window.onExported=ok=>{closeSheet();toast(ok?'Архивът е запазен':'Архивът не беше запазен')};
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')){closeSheet();return}
+  const el=e.target.closest('[data-a]');if(!el||el.closest('.sheet'))return;
+  const a=el.dataset.a,p=person(view.pid);
+  if(a==='open'){view.screen='person';view.pid=el.dataset.id;render();scrollTo(0,0)}
+  else if(a==='home'){view.screen='home';render()}
+  else if(a==='filter'){view.filter=el.dataset.g;render()}
+  else if(a==='search'){view.searchOpen=!view.searchOpen;if(!view.searchOpen)view.q='';render()}
+  else if(a==='newPerson')personSheet();
+  else if(a==='editPerson'&&p)personSheet(p);
+  else if(a==='quickIdea'){ideaSheet(person(view.pid)||null,null,true)}
+  else if(a==='newIdea'&&p)ideaSheet(p);
+  else if(a==='suggest'&&p)suggestSheet(p);
+  else if(a==='backup'){e.preventDefault();backupSheet()}
+  else if(a==='cycle'&&p){e.stopPropagation();const i=p.ideas.find(x=>x.id===el.dataset.iid);if(!i)return;snapshot();
+    if(i.status==='idea'){setStatus(p,i,'bought');save();render();toast('Отбелязан като купен',true)}
+    else{setStatus(p,i,'given');save();render();toast('Отбелязан като подарен',true)}}
+  else if(a==='editIdea'&&p){const i=p.ideas.find(x=>x.id===el.dataset.iid);if(i)ideaSheet(p,i)}
+});
+document.addEventListener('input',e=>{if(e.target.id==='search'){view.q=e.target.value;const pos=e.target.selectionStart;render.keepFocus=true;render();render.keepFocus=false;const s=$('#search');s.focus();s.setSelectionRange(pos,pos)}});
+window.onBack=()=>{if(sheet){closeSheet();return true}if(view.screen==='person'){view.screen='home';render();return true}if(view.searchOpen){view.searchOpen=false;view.q='';render();return true}return false};
+dark.addEventListener('change',render);
+render();
+}
+</script>
+</body>
+</html>

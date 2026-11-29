@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'bg.ivo.podaratsi'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'bg.ivo.podaratsi'
+        minSdk 26
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv('BUILD_NUMBER') ?: '1')
+        versionName "1.0.${System.getenv('BUILD_NUMBER') ?: '0'}"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('podaratsi.keystore')
+            storePassword 'podaratsi'
+            keyAlias 'podaratsi'
+            keyPassword 'podaratsi'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
