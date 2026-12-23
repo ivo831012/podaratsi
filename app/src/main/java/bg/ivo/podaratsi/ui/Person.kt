@@ -116,7 +116,7 @@ private fun OccCard(o: Occ, on: Boolean, modifier: Modifier, onClick: () -> Unit
     Column(modifier.press(onClick = onClick).then(if (on) Modifier else Modifier.soft(sh)).clip(sh).background(if (on) C.primarySoft else C.surface).border(1.5.dp, if (on) C.primary else Color.Transparent, sh).padding(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) { Ic(o.icon, fg, 18.dp); T(o.label, 13.sp, 500, fg, max = 1) }
         T(o.date.long(), 19.sp, 700, modifier = Modifier.padding(top = 8.dp), max = 1)
-        T(Occs.after(o.days) + (o.age?.let { " · става на $it" } ?: ""), 13.sp, if (on) 600 else 400, if (on) C.primaryInk else C.ink3)
+        T(Occs.after(o.days) + (o.age?.let { " · на $it г." } ?: ""), 13.sp, if (on) 600 else 400, if (on) C.primaryInk else C.ink3)
     }
 }
 

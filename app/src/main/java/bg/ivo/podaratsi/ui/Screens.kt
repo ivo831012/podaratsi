@@ -260,7 +260,7 @@ fun XmasScreen(db: Db) {
                     T(if (o.days == 0) "ВЕСЕЛА КОЛЕДА!" else "КОЛЕДА · " + Occs.after(o.days).uppercase(), 12.5.sp, 600, Color.White.copy(alpha = .9f), spacing = 1.sp)
                     T(if (done == rows.size) "Всичко е купено" else "$done от ${rows.size} купени", 28.sp, 700, Color.White, Modifier.padding(top = 6.dp), spacing = Tight)
                     Row(Modifier.padding(top = 14.dp).fillMaxWidth().height(8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        rows.forEach { Box(Modifier.weight(1f).fillMaxHeight().clip(CircleShape).background(Color.White.copy(alpha = when (it.state) { Xmas.State.DONE -> 1f; Xmas.State.IDEA -> .45f; else -> .2f }))) }
+                        rows.sortedByDescending { it.state == Xmas.State.DONE }.forEach { Box(Modifier.weight(1f).fillMaxHeight().clip(CircleShape).background(Color.White.copy(alpha = when (it.state) { Xmas.State.DONE -> 1f; Xmas.State.IDEA -> .45f; else -> .2f }))) }
                     }
                     Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                         listOf("Похарчено" to Xmas.spent(rows), "Планирано" to Xmas.planned(rows)).forEach { (l, v) -> Column { T(l, 13.sp, 400, Color.White.copy(alpha = .85f)); T(eur(v), 19.sp, 700, Color.White) } }
@@ -306,7 +306,7 @@ fun StatusPill(p: Person, i: Idea) {
     LaunchedEffect(i.status) { if (seen != i.status) { seen = i.status; pop.snapTo(.8f); pop.animateTo(1f, spring(.35f, 500f)) } }
     Box(Modifier.press(i.status.title + (if (i.status == St.IDEA) ", маркирай като „Купен“" else if (i.status == St.BOUGHT) ", маркирай като „Подарен“" else ""), .9f, enabled = i.status != St.GIVEN) {
         hap.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); Ui.cycle(p, i)
-    }.padding(vertical = 8.dp)) {
+    }.padding(top = 6.dp, bottom = 4.dp)) {
         Row(Modifier.graphicsLayerScale(pop.value).clip(CircleShape).background(bg).padding(start = 8.dp, end = 10.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Ic(when (i.status) { St.IDEA -> "bulb"; St.BOUGHT -> "cart"; St.GIVEN -> "check" }, fg, 14.dp, stroke = 2.2f); T(i.status.title, 12.sp, 600, fg, max = 1)
         }

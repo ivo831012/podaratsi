@@ -30,7 +30,7 @@ class ShotTest {
     }
     private fun run(t: String) {
         val main = Thread.currentThread()
-        Thread { Thread.sleep(150000); java.io.File("shots").mkdirs(); java.io.File("shots/hang-$t.png").writeText(main.stackTrace.joinToString("\n")); Runtime.getRuntime().halt(3) }.apply { isDaemon = true }.start()
+        Thread { Thread.sleep(420000); java.io.File("shots").mkdirs(); java.io.File("shots/hang-$t.png").writeText(main.stackTrace.joinToString("\n")); Runtime.getRuntime().halt(3) }.apply { isDaemon = true }.start()
         r.mainClock.autoAdvance = false
         while (Ui.stack.size > 1) Ui.stack.removeAt(1); Ui.tab = Tab.PEOPLE; Ui.sheet = null; Ui.snack = null; Ui.filter = "Всички"
         Store.set(Db()); C.dark = t == "dark"; Store.prefs { it.copy(theme = t) }
@@ -45,7 +45,7 @@ class ShotTest {
         Ui.sheet = Sheet.IdeaEdit("p1", Store.db.person("p1")!!.ideas[0]); shot("$t-03-idea")
         Ui.sheet = null; shot("tmp"); Ui.sheet = Sheet.IdeaEdit("p1", null); shot("$t-04-idea-new")
         Ui.sheet = null; shot("tmp"); Ui.sheet = Sheet.PersonEdit(Store.db.person("p1")); shot("$t-05-edit")
-        if (t == "light") { r.onNodeWithText("Изтрий човека").performScrollTo(); shot("$t-05b-edit") }
+        Ui.sheet = null; shot("tmp"); Ui.sheet = Sheet.PersonEdit(Store.db.person("p1"), "budget"); shot("$t-05b-edit")
         Ui.sheet = null; shot("tmp"); Ui.sheet = Sheet.Menu(Store.db.person("p1")!!); shot("$t-06-menu")
         Ui.sheet = null; shot("tmp"); Ui.go(Scr.Suggest("p1")); shot("$t-07-suggest")
         Ui.back(); Ui.back(); Ui.go(Scr.One("t")); shot("$t-08-todor")
