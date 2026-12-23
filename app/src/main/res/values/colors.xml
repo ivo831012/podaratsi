@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="night_bg">#1f1f1f</color>
+    <color name="bg">#FBF8F4</color>
+    <color name="night_bg">#151213</color>
     <color name="icon_bg">#FAECE7</color>
 </resources>
