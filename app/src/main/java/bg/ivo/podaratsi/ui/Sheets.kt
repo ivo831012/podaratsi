@@ -172,7 +172,7 @@ fun ColumnScope.PersonSheet(p: Person?, focus: String) {
             DateRow(bd, { bd = it }, by, { by = it; byErr = false })
             val y = by.toIntOrNull(); val o = Dates.next(bd, LocalDate.now())
             if (byErr) Err("Годината е между 1900 и ${LocalDate.now().year}.")
-            else if (y != null && y in 1900..LocalDate.now().year && o != null) Help("Става на ${o.year - y} на ${o.long()}.") else Help("Годината е по желание – за да пише на колко става.")
+            else if (y != null && y in 1900..LocalDate.now().year && o != null) Help("${o.long().replaceFirstChar { it.uppercase() }} ${o.year}: става на ${o.year - y} г.") else Help("Годината е по желание – за да пише на колко става.")
             if (bd.isNotEmpty()) Clear("Без рожден ден") { bd = ""; by = "" }
         }
         Fld("Имен ден") {

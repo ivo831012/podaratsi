@@ -52,7 +52,7 @@ private val photoCache = object : LruCache<String, ImageBitmap>(48 * 1024 * 1024
 fun rememberPhoto(name: String, px: Int): ImageBitmap? {
     if (name.isEmpty()) return null
     val key = "$name@$px"
-    return produceState(photoCache.get(key), key) {
+    return key(key) { produceState(photoCache.get(key), key) {
         if (value == null) value = withContext(Dispatchers.IO) {
             runCatching {
                 val f = Store.photo(name).path
@@ -61,13 +61,13 @@ fun rememberPhoto(name: String, px: Int): ImageBitmap? {
                 BitmapFactory.decodeFile(f, BitmapFactory.Options().apply { inSampleSize = s })?.asImageBitmap()
             }.getOrNull()
         }?.also { photoCache.put(key, it) }
-    }.value
+    }.value }
 }
 
 @Composable
 fun Photo(name: String, modifier: Modifier, px: Int = 256, scale: ContentScale = ContentScale.Crop) {
     val b = rememberPhoto(name, px)
-    if (b != null) Image(b, null, modifier, contentScale = scale) else Box(modifier.background(C.surface2))
+    if (b != null) Image(b, null, modifier, contentScale = scale) else Box(if (scale == ContentScale.Fit) modifier else modifier.background(C.surface2))
 }
 
 /** Снимката на човека; без снимка – буквата му. */

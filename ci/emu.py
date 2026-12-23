@@ -25,18 +25,24 @@ def tap(q,cls=None,last=False,w=2.0):
             b=l[-1 if last else 0]; sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(w); return True
         time.sleep(1.5)
     P('НЯМА', q, texts()[:40]); return False
+def wait(q,s=60):
+    e=time.time()+s
+    while time.time()<e:
+        if any(q in t or q in c for t,c,_ in nodes()): return True
+        time.sleep(2)
+    P('НЕ ДОЧАКАХ',q,texts()[:20]); return False
 def ok(n,c): P(('OK  ' if c else 'FAIL ')+n)
 A='bg.ivo.podaratsi'
 sh('settings put global window_animation_scale 1'); 
 P(sp.run(['adb','install','old.apk'],capture_output=True,text=True).stdout)
-sh(f'monkey -p {A} -c android.intent.category.LAUNCHER 1'); time.sleep(9); shot('01-old-empty')
-tap('Добави първия човек'); 
+sh(f'monkey -p {A} -c android.intent.category.LAUNCHER 1'); wait('Добави първия',90); shot('01-old-empty')
+tap('Добави първия човек'); wait('EditText')
 e=[b for t,c,b in nodes() if 'EditText' in c][0]; sh(f'input tap {(e[0]+e[2])//2} {(e[1]+e[3])//2}'); time.sleep(1); sh('input text Maria'); time.sleep(1); shot('02-old-form')
 tap('Запази',last=True); shot('03-old-person')
 tap('Предложи идеи'); tap('Добави в идеите'); shot('04-old-idea'); P('старо:',texts()[:30])
 sh('input keyevent 4'); time.sleep(2); sh(f'am force-stop {A}') ; time.sleep(1)
 r=sp.run(['adb','install','-r','Podaratsi.apk'],capture_output=True,text=True); P(r.stdout,r.stderr)
-sh('logcat -c'); sh(f'monkey -p {A} -c android.intent.category.LAUNCHER 1'); time.sleep(8); shot('05-new-home'); t=texts(); P('ново:',t[:40])
+sh('logcat -c'); sh(f'monkey -p {A} -c android.intent.category.LAUNCHER 1'); wait('Maria',60); time.sleep(2); shot('05-new-home'); t=texts(); P('ново:',t[:40])
 ok('човекът е прехвърлен', any('Maria' in x for x in t)); ok('идеята е прехвърлена', any('1 идея' in x for x in t))
 ok('няма срив', 'FATAL' not in sh('logcat -d -b crash'))
 sh(f'am force-stop {A}'); sh(f'monkey -p {A} -c android.intent.category.LAUNCHER 1'); time.sleep(5); ok('остава след рестарт', any('Maria' in x for x in texts()))
@@ -49,7 +55,7 @@ sh('cmd statusbar expand-notifications'); time.sleep(3); shot('06-notif'); tap('
 # споделяне на снимка
 sp.run(['adb','push','app/src/main/res/mipmap-xxxhdpi/ic_launcher.png','/sdcard/Pictures/p.png']); sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/p.png'); sp.run(['adb','push','sample.png','/sdcard/Pictures/s.png']); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(3)
 q=sh('content query --uri content://media/external/images/media --projection _id:_display_name'); P(q); ids=re.findall(r'_id=(\d+)',q)
-if ids: sh(f"am start -a android.intent.action.SEND -t image/png --eu android.intent.extra.STREAM content://media/external/images/media/{ids[-1]} --grant-read-uri-permission -n {A}/.MainActivity"); time.sleep(5); shot('08-share-image'); ok('снимката влиза в нова идея', any('Нова идея' in x for x in texts()) and any('Друга снимка' in x for x in texts())); sh('input keyevent 4'); time.sleep(2)
+if ids: sh(f"am start -a android.intent.action.SEND -t image/png --eu android.intent.extra.STREAM content://media/external/images/media/{ids[-1]} --grant-read-uri-permission -n {A}/.MainActivity"); time.sleep(5); shot('08-share-image'); tap('Виж снимката',w=3); shot('08b-viewer'); tap('Затвори'); ok('снимката влиза в нова идея', any('Нова идея' in x for x in texts()) and any('Друга снимка' in x for x in texts())); sh('input keyevent 4'); time.sleep(2)
 # споделяне на линк
 for i,u in enumerate(['https://www.ozone.bg/product/kolekcionersko-izdanie-harry-potter/','https://www.emag.bg/slushalki-apple-airpods/pd/DM1/','https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html','https://github.com/ivo831012/podaratsi']):
     sh(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT '{u}' -n {A}/.MainActivity"); time.sleep(12); shot(f'09-link{i}'); P(u,[x for x in texts() if len(x)>3][-22:]); sh('input keyevent 4'); time.sleep(2)

@@ -172,7 +172,7 @@ fun SuggestScreen(p: Person) {
             T(if (s.matched) "Според: " + p.likesList.joinToString(", ") else if (p.likesList.isNotEmpty()) "Не разпознах интересите – ето общи идеи. Опитай „градинарство“, „книги“, „риболов“…" else "Добави какво харесва, за да са предложенията по-точни.", 13.sp, 400, C.primaryInk, Modifier.padding(top = 6.dp), 1.5f)
         }
         ChipRow(Modifier.padding(top = 18.dp, bottom = 14.dp)) { listOf("all" to "Всички", "u20" to "До 20 €", "e" to "Преживявания", "h" to "Ръчна изработка").forEach { (k, l) -> Chip(l, f == k) { f = k; n = 5 } } }
-        Column(Modifier.padding(horizontal = 16.dp).animateContentSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             list.take(n).forEachIndexed { k, x ->
                 val mine = p.open.firstOrNull { it.text.equals(x.s.text, true) }; val sh = RoundedCornerShape(22.dp)
                 key(x.s.text) {
