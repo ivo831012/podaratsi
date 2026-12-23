@@ -66,13 +66,13 @@ fun HomeScreen(db: Db) {
             val shown = all.filter { Ui.filter == "Всички" || it.first.group == Ui.filter }.filter { (p, _) ->
                 q.isEmpty() || p.name.lowercase().contains(q) || p.likes.lowercase().contains(q) || p.ideas.any { it.text.lowercase().contains(q) || it.note.lowercase().contains(q) }
             }
-            Sec(if (q.isEmpty()) "Наближават" else "Резултати", if (q.isEmpty()) "по дата" else plural(shown.size, "човек", "души"))
+            val hit = if (q.isEmpty()) emptyList() else db.free.filter { it.text.lowercase().contains(q) || it.note.lowercase().contains(q) }
+            if (shown.isNotEmpty() || hit.isEmpty()) Sec(if (q.isEmpty()) "Наближават" else "Резултати", if (q.isEmpty()) "по дата" else plural(shown.size, "човек", "души"))
             if (shown.isEmpty()) {
-                if (q.isNotEmpty()) Blank("Нищо не намерих", "Няма човек или идея с „${Ui.query.trim()}“.") else Blank("Няма никого в „${Ui.filter}“", "Добави човек и избери тази група.")
+                if (hit.isNotEmpty()) {} else if (q.isNotEmpty()) Blank("Нищо не намерих", "Няма човек или идея с „${Ui.query.trim()}“.") else Blank("Няма никого в „${Ui.filter}“", "Добави човек и избери тази група.")
             } else ListCard { shown.forEachIndexed { i, (p, o) -> if (i > 0) Line(); PersonRow(p, o, i) } }
-            if (q.isNotEmpty()) {
-                val hit = db.free.filter { it.text.lowercase().contains(q) || it.note.lowercase().contains(q) }
-                if (hit.isNotEmpty()) { Sec("Идеи без човек", plural(hit.size, "идея", "идеи")); hit.forEachIndexed { n, i -> key(i.id) { IdeaCard(null, i, true, n) } } }
+            if (hit.isNotEmpty()) {
+                Sec("Идеи без човек", plural(hit.size, "идея", "идеи")); hit.forEachIndexed { n, i -> key(i.id) { IdeaCard(null, i, true, n) } }
             }
             Spacer(Modifier.height(96.dp))
         }
