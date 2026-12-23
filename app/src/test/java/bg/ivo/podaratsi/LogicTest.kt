@@ -77,6 +77,21 @@ class LogicTest {
         assertTrue(Xmas.text(r).contains("✓ Иван: Челник"))
     }
 
+    @Test fun ideasWithoutAPerson() {
+        val a = idea("Ваза", 25.0, St.IDEA).copy(photo = "v.jpg", url = "https://x.bg", note = "синя"); val b = idea("Пъзел", 12.0, St.BOUGHT)
+        val m = Person("m", "Мама", bd = "01-08", photo = "m.jpg"); val i = Person("i", "Иван")
+        val db = Db(listOf(m, i)).place(a, null).place(b, null)
+        assertEquals(listOf(a, b), db.free); assertEquals(setOf("v.jpg", "m.jpg"), db.photos); assertEquals(db, dbOf(db.json()))
+        // Свързване, преместване и обратно – идеята е винаги само на едно място.
+        val x = db.place(a.copy(occ = "Рожден ден"), "m")
+        assertEquals(listOf(b), x.free); assertEquals("Рожден ден", x.person("m")!!.ideas.single().occ)
+        val y = x.place(a, "i"); assertTrue(y.person("m")!!.ideas.isEmpty()); assertEquals(a, y.person("i")!!.ideas.single())
+        assertEquals(listOf(b, a), y.place(a, null).free); assertTrue(y.place(a, null).person("i")!!.ideas.isEmpty())
+        assertEquals("нова", db.place(a.copy(text = "нова"), null).free[0].text)
+        assertTrue(db.drop(a.id).drop(b.id).free.isEmpty()); assertTrue(Db().empty); assertFalse(Db(free = listOf(a)).empty)
+        assertTrue(dbOf("""{"people":[]}""").free.isEmpty())
+    }
+
     @Test fun suggestions() {
         val p = Person("p", "Иван", likes = "планина, кафе", budget = 30.0, ideas = listOf(idea("Челник", 20.0, St.GIVEN, "Коледа", "2025-12-15")))
         val r = Catalog.suggest(p, 3)

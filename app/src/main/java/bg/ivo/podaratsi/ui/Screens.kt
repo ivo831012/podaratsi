@@ -70,6 +70,10 @@ fun HomeScreen(db: Db) {
             if (shown.isEmpty()) {
                 if (q.isNotEmpty()) Blank("Нищо не намерих", "Няма човек или идея с „${Ui.query.trim()}“.") else Blank("Няма никого в „${Ui.filter}“", "Добави човек и избери тази група.")
             } else ListCard { shown.forEachIndexed { i, (p, o) -> if (i > 0) Line(); PersonRow(p, o, i) } }
+            if (q.isNotEmpty()) {
+                val hit = db.free.filter { it.text.lowercase().contains(q) || it.note.lowercase().contains(q) }
+                if (hit.isNotEmpty()) { Sec("Идеи без човек", plural(hit.size, "идея", "идеи")); hit.forEachIndexed { n, i -> key(i.id) { IdeaCard(null, i, true, n) } } }
+            }
             Spacer(Modifier.height(96.dp))
         }
         Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(C.bg.copy(alpha = 0f), C.bg.copy(alpha = .92f), C.bg))).padding(horizontal = 16.dp, vertical = 12.dp),
@@ -299,12 +303,12 @@ fun XmasScreen(db: Db) {
 
 // ================= Идеи =================
 @Composable
-fun StatusPill(p: Person, i: Idea) {
+fun StatusPill(p: Person?, i: Idea) {
     val (fg, bg) = when (i.status) { St.IDEA -> C.ink2 to C.surface2; St.BOUGHT -> C.gold to C.goldSoft; St.GIVEN -> C.teal to C.tealSoft }
     val hap = androidx.compose.ui.platform.LocalHapticFeedback.current
     val pop = remember { Animatable(1f) }; var seen by remember { mutableStateOf(i.status) }
     LaunchedEffect(i.status) { if (seen != i.status) { seen = i.status; pop.snapTo(.8f); pop.animateTo(1f, spring(.35f, 500f)) } }
-    Box(Modifier.press(i.status.title + (if (i.status == St.IDEA) ", маркирай като „Купен“" else if (i.status == St.BOUGHT) ", маркирай като „Подарен“" else ""), .9f, enabled = i.status != St.GIVEN) {
+    Box(Modifier.press(i.status.title + (if (i.status == St.IDEA) ", маркирай като „Купен“" else if (i.status == St.BOUGHT) (if (p == null) ", избери на кого го подари" else ", маркирай като „Подарен“") else ""), .9f, enabled = i.status != St.GIVEN) {
         hap.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); Ui.cycle(p, i)
     }.padding(top = 6.dp, bottom = 4.dp)) {
         Row(Modifier.graphicsLayerScale(pop.value).clip(CircleShape).background(bg).padding(start = 8.dp, end = 10.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -314,36 +318,58 @@ fun StatusPill(p: Person, i: Idea) {
 }
 
 @Composable
-fun IdeaCard(p: Person, i: Idea, withName: Boolean = false, n: Int = 0) {
+fun IdeaCard(p: Person?, i: Idea, withName: Boolean = false, n: Int = 0) {
     val sh = RoundedCornerShape(20.dp)
     val store = if (i.url.isNotEmpty()) PageReader.storeOf(i.url) else ""
-    val note = listOf(if (withName) p.name else "", i.note.lines().first().ifEmpty { if (i.occ.isNotEmpty()) "за " + Occs.forText(i.occ) else "" }).filter { it.isNotBlank() }.joinToString(" · ")
-    Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().appear(n).press(scale = .98f) { Ui.sheet = Sheet.IdeaEdit(p.id, i) }.soft(sh).clip(sh).background(C.surface).heightIn(min = 72.dp)
+    val note = listOf(i.note.lines().first().ifEmpty { if (i.occ.isNotEmpty()) "за " + Occs.forText(i.occ) else "" }).filter { it.isNotBlank() }.joinToString(" · ")
+    Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth().appear(n).press(scale = .98f) { Ui.sheet = Sheet.IdeaEdit(p?.id, i) }.soft(sh).clip(sh).background(C.surface).heightIn(min = 72.dp)
         .padding(start = if (i.photo.isEmpty()) 16.dp else 10.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         if (i.photo.isNotEmpty()) Photo(i.photo, Modifier.size(64.dp).clip(RoundedCornerShape(14.dp)), 200)
         Column(Modifier.weight(1f)) {
             T(i.text, 15.sp, 600, max = 3)
+            if (withName && p != null) Row(Modifier.padding(top = 5.dp, bottom = 1.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) { Avatar(p, 20.dp, 10.5.sp); T(p.name, 13.sp, 500, C.ink2, max = 1) }
             if (note.isNotEmpty()) T(note, 13.sp, 400, C.ink3, Modifier.padding(top = 3.dp), max = 1)
             if (store.isNotEmpty()) Row(Modifier.padding(top = 3.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) { Ic("link", C.primary, 14.dp); T(store, 12.5.sp, 500, C.primary, max = 1) }
+            if (p == null) Row(Modifier.press("Свържи с човек", .94f) { Ui.sheet = Sheet.Bind(i) }.padding(top = 6.dp, bottom = 4.dp).clip(CircleShape).background(C.primarySoft).heightIn(min = 34.dp).padding(start = 10.dp, end = 14.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) { Ic("users", C.primaryInk, 16.dp, stroke = 2f); T("Свържи с човек", 13.sp, 600, C.primaryInk, max = 1) }
         }
         Column(horizontalAlignment = Alignment.End) { i.price?.let { T(eur(it), 16.sp, 700, max = 1) }; StatusPill(p, i) }
     }
 }
 
+/** Всички идеи на едно място: първо тези без човек, после за близките по ред на поводите. */
 @Composable
 fun IdeasScreen(db: Db) {
-    val all = sorted(db).flatMap { (p, _) -> p.open.sortedBy { if (it.status == St.BOUGHT) 0 else 1 }.map { p to it } }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        AppBar("Идеи") { if (db.people.isNotEmpty()) IconBtn("plus", "Бърза идея") { Ui.sheet = Sheet.IdeaEdit(null, null) } }
-        ChipRow(Modifier.padding(top = 4.dp, bottom = 10.dp)) {
-            Chip("Всички", Ui.ideaFilter == null, all.size) { Ui.ideaFilter = null }
-            Chip("Идеи", Ui.ideaFilter == St.IDEA, all.count { it.second.status == St.IDEA }) { Ui.ideaFilter = St.IDEA }
-            Chip("Купени", Ui.ideaFilter == St.BOUGHT, all.count { it.second.status == St.BOUGHT }) { Ui.ideaFilter = St.BOUGHT }
+    val mine = sorted(db).flatMap { (p, _) -> p.open.sortedBy { if (it.status == St.BOUGHT) 0 else 1 }.map { p to it } }
+    val free = db.free.sortedByDescending { it.created }
+    val all = free + mine.map { it.second }
+    val f = Ui.ideaFilter
+    fun ok(i: Idea) = when (f) { IF.IDEA -> i.status == St.IDEA; IF.BOUGHT -> i.status == St.BOUGHT; else -> true }
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+            AppBar("Идеи")
+            ChipRow(Modifier.padding(top = 4.dp, bottom = 4.dp)) {
+                Chip("Всички", f == IF.ALL, all.size) { Ui.ideaFilter = IF.ALL }
+                Chip("Без човек", f == IF.FREE, free.size) { Ui.ideaFilter = IF.FREE }
+                Chip("За купуване", f == IF.IDEA, all.count { it.status == St.IDEA }) { Ui.ideaFilter = IF.IDEA }
+                Chip("Купени", f == IF.BOUGHT, all.count { it.status == St.BOUGHT }) { Ui.ideaFilter = IF.BOUGHT }
+            }
+            val a = free.filter { ok(it) }; val b = if (f == IF.FREE) emptyList() else mine.filter { ok(it.second) }
+            if (a.isNotEmpty()) { Sec("Без човек", plural(a.size, "идея", "идеи")); a.forEachIndexed { n, i -> key(i.id) { IdeaCard(null, i, true, n) } } }
+            if (b.isNotEmpty()) { Sec("За близките", plural(b.size, "идея", "идеи")); b.forEachIndexed { n, (p, i) -> key(i.id) { IdeaCard(p, i, true, a.size + n) } } }
+            if (a.isEmpty() && b.isEmpty()) Box(Modifier.padding(top = 10.dp)) {
+                when {
+                    all.isEmpty() -> Blank("Още няма идеи", "Запиши всичко, което ти хареса, дори да не знаеш за кого е. После го свържи с човек.")
+                    f == IF.FREE -> Blank("Всяка идея си има човек", "Тук стоят идеите, които още не си решил за кого са.")
+                    f == IF.BOUGHT -> Blank("Още нищо не е купено", "Докосни „Идея“ вдясно на картата, когато купиш подаръка.")
+                    else -> Blank("Всичко е купено", "Няма идеи, които чакат.")
+                }
+            }
+            Spacer(Modifier.height(96.dp))
         }
-        val l = all.filter { Ui.ideaFilter == null || it.second.status == Ui.ideaFilter }
-        if (l.isEmpty()) { if (db.people.isEmpty()) Blank("Още няма идеи", "Първо добави човек от раздел „Хора“.") else Blank("Няма идеи тук", "Записвай ги с „Бърза идея“ или сподели линк от Chrome.") }
-        l.forEachIndexed { n, (p, i) -> key(i.id) { IdeaCard(p, i, true, n) } }
-        Spacer(Modifier.height(24.dp))
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(C.bg.copy(alpha = 0f), C.bg.copy(alpha = .92f), C.bg))).padding(horizontal = 16.dp, vertical = 12.dp)) {
+            Btn("Нова идея", "plus", K.FILLED, Modifier.fillMaxWidth()) { Ui.sheet = Sheet.IdeaEdit(null, null) }
+        }
     }
 }
