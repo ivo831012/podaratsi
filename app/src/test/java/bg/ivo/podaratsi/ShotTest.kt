@@ -29,6 +29,8 @@ class ShotTest {
         return b
     }
     private fun run(t: String) {
+        val main = Thread.currentThread()
+        Thread { Thread.sleep(150000); java.io.File("shots").mkdirs(); java.io.File("shots/hang-$t.png").writeText(main.stackTrace.joinToString("\n")); Runtime.getRuntime().halt(3) }.apply { isDaemon = true }.start()
         r.mainClock.autoAdvance = false
         while (Ui.stack.size > 1) Ui.stack.removeAt(1); Ui.tab = Tab.PEOPLE; Ui.sheet = null; Ui.snack = null; Ui.filter = "Всички"
         Store.set(Db()); C.dark = t == "dark"; Store.prefs { it.copy(theme = t) }
