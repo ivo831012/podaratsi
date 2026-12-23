@@ -241,8 +241,8 @@ fun SettingsScreen(db: Db) {
             runCatching { ctx.contentResolver.takePersistableUriPermission(u, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
             Store.prefs { it.copy(backupDir = u.toString(), backupLast = "") }
             val ok = withContext(Dispatchers.IO) { Store.autoBackup(ctx, true) }
-            if (!ok && db.people.isNotEmpty()) Store.prefs { it.copy(backupDir = "") }
-            Ui.say(if (ok) "Готово – архивът се прави сам всяка седмица" else if (db.people.isEmpty()) "Ще започна, щом добавиш хора" else "Не мога да пиша в тази папка – избери друга")
+            if (!ok && !db.empty) Store.prefs { it.copy(backupDir = "") }
+            Ui.say(if (ok) "Готово – архивът се прави сам всяка седмица" else if (db.empty) "Ще започна, щом добавиш хора или идеи" else "Не мога да пиша в тази папка – избери друга")
         }
     }
     val ask = rememberNotifAsk()
@@ -284,7 +284,7 @@ fun SettingsScreen(db: Db) {
         Card {
             Head("gift", "Подаръци")
             Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                val op = db.people.sumOf { it.open.size }; val g = db.people.sumOf { it.givenList.size }
+                val op = db.people.sumOf { it.open.size } + db.free.size; val g = db.people.sumOf { it.givenList.size }
                 listOf(db.people.size to (if (db.people.size == 1) "човек" else "души"), op to (if (op == 1) "идея" else "идеи"), g to "подарени").forEach { (n, l) ->
                     Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(C.surface2).padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) { T("$n", 20.sp, 700); T(l, 12.sp, 400, C.ink3) }
                 }

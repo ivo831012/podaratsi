@@ -74,7 +74,20 @@ data class Prefs(
     val askedNotif: Boolean = false,
 )
 
-data class Db(val people: List<Person> = emptyList(), val prefs: Prefs = Prefs()) {
+/** [free] са идеите, които още не са за определен човек. */
+data class Db(val people: List<Person> = emptyList(), val prefs: Prefs = Prefs(), val free: List<Idea> = emptyList()) {
+    val empty get() = people.isEmpty() && free.isEmpty()
+    val photos get() = (people.flatMap { p -> p.ideas.map { it.photo } + p.photo } + free.map { it.photo }).filter { it.isNotEmpty() }.toSet()
+    /** Слага идеята при човека [pid] (null = без човек) и я маха от предишното ѝ място. */
+    fun place(i: Idea, pid: String?): Db {
+        fun List<Idea>.put(here: Boolean) = when {
+            !here -> filter { it.id != i.id }
+            any { it.id == i.id } -> map { if (it.id == i.id) i else it }
+            else -> this + i
+        }
+        return copy(people = people.map { it.copy(ideas = it.ideas.put(it.id == pid)) }, free = free.put(pid == null))
+    }
+    fun drop(id: String) = copy(people = people.map { p -> p.copy(ideas = p.ideas.filter { it.id != id }) }, free = free.filter { it.id != id })
     fun person(id: String?) = people.firstOrNull { it.id == id }
     fun with(p: Person) = copy(people = people.map { if (it.id == p.id) p else it })
 }
@@ -126,9 +139,13 @@ fun dbOf(text: String): Db {
     val nn = s.optJSONArray("noNd")?.let { x -> (0 until x.length()).map { x.optString(it) }.toSet() } ?: emptySet()
     return Db(
         a.objects().mapIndexed { i, p -> personOf(p, i) },
-        Prefs(s.s("theme"), s.optBoolean("remind", true), s.optInt("hour", 10).coerceIn(0, 23), sent, s.s("bkdir"), s.s("bklast"), nn, s.optBoolean("asked"))
+        Prefs(s.s("theme"), s.optBoolean("remind", true), s.optInt("hour", 10).coerceIn(0, 23), sent, s.s("bkdir"), s.s("bklast"), nn, s.optBoolean("asked")),
+        o.optJSONArray("free").objects().map { ideaOf(it) }.map { if (it.status == St.GIVEN) it.copy(status = St.BOUGHT, given = "") else it }
     )
 }
+
+private fun Idea.json() = JSONObject().put("id", id).put("text", text).put("price", price ?: JSONObject.NULL).put("note", note).put("status", status.key)
+    .put("occ", occ).put("given", given).put("created", created).put("photo", photo).put("url", url)
 
 fun Db.json(): String = JSONObject().apply {
     put("v", 2); put("app", "Подаръци")
@@ -137,14 +154,10 @@ fun Db.json(): String = JSONObject().apply {
             put(JSONObject().put("id", p.id).put("name", p.name).put("group", p.group).put("bd", p.bd).put("by", p.birthYear).put("nd", p.nd).put("xmas", p.xmas)
                 .put("oName", p.oName).put("oDate", p.oDate).put("likes", p.likes).put("budget", p.budget ?: JSONObject.NULL).put("tint", p.tint).put("photo", p.photo)
                 .put("sizes", JSONObject().put("c", p.sizes.clothes).put("s", p.sizes.shoes).put("r", p.sizes.ring).put("o", p.sizes.other))
-                .put("ideas", JSONArray().apply {
-                    p.ideas.forEach { i ->
-                        put(JSONObject().put("id", i.id).put("text", i.text).put("price", i.price ?: JSONObject.NULL).put("note", i.note).put("status", i.status.key)
-                            .put("occ", i.occ).put("given", i.given).put("created", i.created).put("photo", i.photo).put("url", i.url))
-                    }
-                }))
+                .put("ideas", JSONArray().apply { p.ideas.forEach { put(it.json()) } }))
         }
     })
+    put("free", JSONArray().apply { free.forEach { put(it.json()) } })
     put("prefs", JSONObject().put("theme", prefs.theme).put("remind", prefs.remind).put("hour", prefs.hour).put("bkdir", prefs.backupDir).put("bklast", prefs.backupLast)
         .put("asked", prefs.askedNotif).put("noNd", JSONArray(prefs.noNameDay.toList()))
         .put("sent", JSONObject().apply { prefs.sent.forEach { (k, v) -> put(k, v) } }))

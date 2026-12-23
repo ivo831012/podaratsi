@@ -65,7 +65,7 @@ object Store {
     /** Данните от версия 1.0.2 (localStorage на страницата). Връща колко души са прехвърлени. */
     fun migrate(raw: String?): Int {
         val old = raw?.takeIf { it.isNotBlank() }?.let { runCatching { dbOf(it) }.getOrNull() }
-        set(old ?: Db())
+        set((old ?: Db()).let { it.copy(free = db.free + it.free) })
         return old?.people?.size ?: 0
     }
 
@@ -101,7 +101,7 @@ object Store {
 
     /** Маха снимките, които никой вече не ползва (по-стари от ден, за да може „Отмени“ да ги върне). */
     fun clean() = runCatching {
-        val used = db.people.flatMap { p -> p.ideas.map { it.photo } + p.photo }.toSet()
+        val used = db.photos
         photos.listFiles()?.filter { it.name !in used && System.currentTimeMillis() - it.lastModified() > 24 * 3600_000L }?.forEach { it.delete() }
     }
 
@@ -112,7 +112,7 @@ object Store {
     fun backup(out: OutputStream) {
         ZipOutputStream(out.buffered()).use { z ->
             z.putNextEntry(ZipEntry("podaratsi.json")); z.write(db.copy(prefs = db.prefs.copy(backupDir = "", backupLast = "")).json().toByteArray()); z.closeEntry()
-            db.people.flatMap { p -> p.ideas.map { it.photo } + p.photo }.filter { it.isNotEmpty() }.distinct().map { photo(it) }.filter { it.exists() }.forEach { f ->
+            db.photos.map { photo(it) }.filter { it.exists() }.forEach { f ->
                 z.putNextEntry(ZipEntry("photos/" + f.name)); f.inputStream().use { it.copyTo(z) }; z.closeEntry()
             }
         }
@@ -145,7 +145,7 @@ object Store {
     /** Седмичен архив в избраната папка; пази последните 4. */
     fun autoBackup(ctx: Context, force: Boolean = false): Boolean {
         val p = db.prefs
-        if (p.backupDir.isEmpty() || db.people.isEmpty()) return false
+        if (p.backupDir.isEmpty() || db.empty) return false
         val last = runCatching { LocalDate.parse(p.backupLast) }.getOrNull()
         if (!force && last != null && last.plusDays(7).isAfter(LocalDate.now())) return false
         return runCatching {

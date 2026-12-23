@@ -34,6 +34,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
+/** Филтрите в раздел „Идеи“. */
+enum class IF { ALL, FREE, IDEA, BOUGHT }
+
 enum class Tab(val icon: String, val title: String) { PEOPLE("users", "Хора"), OCC("cal", "Поводи"), IDEAS("bulb", "Идеи"), SETTINGS("cog", "Настройки") }
 
 sealed class Scr {
@@ -47,8 +50,11 @@ sealed class Scr {
 data class Draft(val url: String = "", val text: String = "", val image: Uri? = null)
 
 sealed class Sheet {
-    data class PersonEdit(val p: Person?, val focus: String = "") : Sheet()
+    /** [bind] – идеята, която чака новия човек. */
+    data class PersonEdit(val p: Person?, val focus: String = "", val bind: Idea? = null, val give: Boolean = false) : Sheet()
     data class IdeaEdit(val pid: String?, val idea: Idea?, val draft: Draft? = null) : Sheet()
+    /** „За кого е?“ – свързва идея без човек; с [give] я отбелязва и като подарена. */
+    data class Bind(val idea: Idea, val give: Boolean = false) : Sheet()
     data class Menu(val p: Person) : Sheet()
     data object Restore : Sheet()
 }
@@ -59,13 +65,11 @@ object Ui {
     var filter by mutableStateOf("Всички")
     var search by mutableStateOf(false)
     var query by mutableStateOf("")
-    var ideaFilter by mutableStateOf<St?>(null)
+    var ideaFilter by mutableStateOf(IF.ALL)
     var sheet by mutableStateOf<Sheet?>(null)
     var photo by mutableStateOf("")
     class Crop(val b: Bitmap, val done: (Bitmap) -> Unit)
     var crop by mutableStateOf<Crop?>(null)
-    /** Споделеното чака, докато се добави първият човек. */
-    var pending: Draft? = null
     var confetti by mutableIntStateOf(0)
 
     class Snack(val text: String, val undo: Db?)
@@ -83,25 +87,33 @@ object Ui {
 
     fun share(d: Draft) {
         crop = null; photo = ""
-        if (Store.db.people.isEmpty()) { pending = d; sheet = Sheet.PersonEdit(null); say("Първо добави за кого е подаръкът") }
-        else sheet = Sheet.IdeaEdit((top as? Scr.One)?.id, null, d)
+        sheet = Sheet.IdeaEdit((top as? Scr.One)?.id, null, d)
     }
 
     // ---------- действия ----------
-    fun applyStatus(p: Person, i: Idea, st: St): Idea = when (st) {
-        St.GIVEN -> i.copy(status = st, given = i.given.ifEmpty { java.time.LocalDate.now().toString() }, occ = i.occ.ifEmpty { Occs.nearestLabel(p) })
-        St.BOUGHT -> i.copy(status = st, given = "", occ = i.occ.ifEmpty { Occs.next(p)?.label ?: "" })
+    fun applyStatus(p: Person?, i: Idea, st: St): Idea = when (st) {
+        St.GIVEN -> i.copy(status = st, given = i.given.ifEmpty { java.time.LocalDate.now().toString() }, occ = i.occ.ifEmpty { p?.let { Occs.nearestLabel(it) } ?: "" })
+        St.BOUGHT -> i.copy(status = st, given = "", occ = i.occ.ifEmpty { p?.let { Occs.next(it) }?.label ?: "" })
         St.IDEA -> i.copy(status = st, given = "")
     }
     fun statusMsg(s: St) = when (s) { St.IDEA -> "Върнато като идея"; St.BOUGHT -> "Маркирано като „Купен“"; St.GIVEN -> "Маркирано като „Подарен“" }
 
     /** Идея → Купен → Подарен. */
-    fun cycle(p: Person, i: Idea) {
+    fun cycle(p: Person?, i: Idea) {
         if (i.status == St.GIVEN) return
+        if (p == null && i.status == St.BOUGHT) { sheet = Sheet.Bind(i, give = true); return }
         val before = Store.db; val st = if (i.status == St.IDEA) St.BOUGHT else St.GIVEN
-        Store.set(before.with(p.copy(ideas = p.ideas.map { if (it.id == i.id) applyStatus(p, it, st) else it })))
+        Store.set(before.place(applyStatus(p, i, st), p?.id))
         if (st == St.GIVEN) confetti++
         say(statusMsg(st), before)
+    }
+    /** Свързва идеята с човек, за най-близкия му повод. */
+    fun bound(d: Db, i: Idea, p: Person, give: Boolean) = d.place(applyStatus(p, i.copy(occ = if (give) "" else Occs.next(p)?.label ?: ""), if (give) St.GIVEN else i.status), p.id)
+    fun bind(i: Idea, p: Person, give: Boolean) {
+        val before = Store.db
+        Store.set(bound(before, i, p, give)); sheet = null
+        if (give) confetti++
+        say(if (give) "Подарено на ${p.name}" else "Свързано с ${p.name}", before)
     }
     fun deletePerson(p: Person) {
         val before = Store.db
@@ -182,6 +194,8 @@ private fun SheetHost() {
     var last by remember { mutableStateOf<Sheet?>(null) }
     var n by remember { mutableIntStateOf(0) }
     LaunchedEffect(s) { if (s != null && s != last) { last = s; n++ } else if (s == null) { delay(260); if (Ui.sheet == null) last = null } }
+    // Старото съобщение не бива да закрива новия лист.
+    LaunchedEffect(s) { if (s != null) Ui.snack = null }
     val show = s ?: last
     AnimatedVisibility(s != null, enter = fadeIn(tween(200)), exit = fadeOut(tween(200))) {
         Box(Modifier.fillMaxSize().background(C.scrim).press("Затвори", 1f) { Ui.sheet = null })
@@ -198,7 +212,8 @@ private fun SheetHost() {
                 }, contentAlignment = Alignment.Center) { Box(Modifier.size(36.dp, 4.dp).clip(CircleShape).background(C.ink3.copy(alpha = .5f))) }
                 key(n) {
                     when (show) {
-                        is Sheet.PersonEdit -> PersonSheet(show.p, show.focus)
+                        is Sheet.PersonEdit -> PersonSheet(show.p, show.focus, show.bind, show.give)
+                        is Sheet.Bind -> BindSheet(show.idea, show.give)
                         is Sheet.IdeaEdit -> IdeaSheet(show.pid, show.idea, show.draft)
                         is Sheet.Menu -> MenuSheet(show.p)
                         Sheet.Restore -> RestoreSheet()
@@ -221,7 +236,7 @@ private fun SnackHost() {
     var last by remember { mutableStateOf(s) }
     LaunchedEffect(s) { if (s != null) { last = s; delay(if (s.undo != null) 6000 else 3000); if (Ui.snack === s) Ui.snack = null } }
     val low = Ui.sheet != null
-    val bottom = when { low -> 96.dp; Ui.top != Scr.Tabs -> 88.dp; Ui.tab == Tab.PEOPLE && Store.db.people.isNotEmpty() -> 156.dp; else -> 88.dp }
+    val bottom = when { low -> 96.dp; Ui.top != Scr.Tabs -> 88.dp; Ui.tab == Tab.IDEAS || Ui.tab == Tab.PEOPLE && Store.db.people.isNotEmpty() -> 156.dp; else -> 88.dp }
     Box(Modifier.fillMaxSize().navigationBarsPadding().imePadding().padding(start = 16.dp, end = 16.dp, bottom = bottom), contentAlignment = Alignment.BottomCenter) {
         AnimatedVisibility(s != null, enter = slideInVertically { it / 2 } + fadeIn(), exit = fadeOut() + slideOutVertically { it / 2 }) {
             val x = s ?: last ?: return@AnimatedVisibility

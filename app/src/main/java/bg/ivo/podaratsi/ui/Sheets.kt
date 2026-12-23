@@ -107,7 +107,7 @@ private fun DateRow(md: String, onChange: (String) -> Unit, year: String? = null
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ColumnScope.PersonSheet(p: Person?, focus: String) {
+fun ColumnScope.PersonSheet(p: Person?, focus: String, bind: Idea? = null, give: Boolean = false) {
     val ctx = LocalContext.current; val fm = LocalFocusManager.current
     var name by remember { mutableStateOf(p?.name ?: "") }; var nameErr by remember { mutableStateOf(false) }
     var group by remember { mutableStateOf(p?.group ?: Ui.filter.takeIf { it in Groups } ?: Groups[0]) }
@@ -141,9 +141,9 @@ fun ColumnScope.PersonSheet(p: Person?, focus: String) {
             budget = b?.takeIf { it > 0 }, photo = photo, sizes = Sizes(sizes.clothes.trim(), sizes.shoes.trim(), sizes.ring.trim(), sizes.other.trim()))
         if (cur != null) { Store.update { it.with(r) }; Ui.sheet = null; Ui.say("Промените са запазени") }
         else {
-            Store.update { it.copy(people = it.people + r) }
-            val d = Ui.pending; Ui.pending = null
-            Ui.open(Tab.PEOPLE); Ui.go(Scr.One(r.id)); Ui.sheet = if (d != null) Sheet.IdeaEdit(r.id, null, d) else null; Ui.say("Добавих „$n“")
+            Store.update { d -> d.copy(people = d.people + r).let { if (bind != null) Ui.bound(it, bind, r, give) else it } }
+            if (bind != null && give) Ui.confetti++
+            Ui.open(Tab.PEOPLE); Ui.go(Scr.One(r.id)); Ui.sheet = null; Ui.say(if (bind != null) "Добавих „$n“ и свързах идеята" else "Добавих „$n“")
         }
         if (Store.db.prefs.remind && !Store.db.prefs.askedNotif && Occs.of(r).isNotEmpty()) { Store.prefs { it.copy(askedNotif = true) }; ask {} }
     }
@@ -247,9 +247,9 @@ private fun Moving(onPick: (String) -> Unit) {
 fun ColumnScope.IdeaSheet(pid: String?, idea: Idea?, draft: Draft?) {
     val ctx = LocalContext.current; val scope = rememberCoroutineScope(); val clip = LocalClipboardManager.current; val fm = LocalFocusManager.current
     val people = remember { Store.db.people.sortedWith(compareBy({ Occs.next(it)?.days ?: 9999 }, { it.name })) }
-    if (people.isEmpty()) { LaunchedEffect(Unit) { Ui.sheet = Sheet.PersonEdit(null) }; return }
     val owner = Store.db.person(pid)
-    var selId by remember { mutableStateOf(owner?.id ?: people.first().id) }; val sel = Store.db.person(selId) ?: people.first()
+    // null = без човек; може да се свърже и по-късно.
+    var selId by remember { mutableStateOf(owner?.id) }; val sel = Store.db.person(selId)
     var text by remember { mutableStateOf(idea?.text ?: draft?.text ?: "") }; var textErr by remember { mutableStateOf(false) }
     var price by remember { mutableStateOf(idea?.price?.let { num(it) } ?: "") }; var priceErr by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf(idea?.note ?: "") }
@@ -257,8 +257,8 @@ fun ColumnScope.IdeaSheet(pid: String?, idea: Idea?, draft: Draft?) {
     var photo by remember { mutableStateOf(idea?.photo ?: "") }
     var status by remember { mutableStateOf(idea?.status ?: St.IDEA) }
     var given by remember { mutableStateOf(idea?.givenDate) }
-    val occs = Occs.of(sel)
-    var occ by remember(selId) { mutableStateOf(if (idea != null && sel.id == owner?.id) idea.occ else occs.firstOrNull()?.label ?: "") }
+    val occs = sel?.let { Occs.of(it) } ?: emptyList()
+    var occ by remember(selId) { mutableStateOf(if (idea != null && sel?.id == owner?.id) idea.occ else occs.firstOrNull()?.label ?: "") }
     var busy by remember { mutableStateOf(false) }; var msg by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
     val pick = rememberPicker(1400) { photo = Store.savePhoto(it) }
     val link = PageReader.extractUrl(url.trim().let { if (it.isNotEmpty() && !it.startsWith("http", true) && it.contains('.') && !it.contains(' ')) "https://$it" else it })
@@ -304,26 +304,34 @@ fun ColumnScope.IdeaSheet(pid: String?, idea: Idea?, draft: Draft?) {
         val before = Store.db; val prev = idea?.status
         var i = (idea ?: Idea(uid(), t, created = System.currentTimeMillis())).copy(text = t, price = pr, note = note.trim(), url = link ?: url.trim(), photo = photo, occ = occ, given = if (status == St.GIVEN) given?.toString() ?: "" else "")
         i = Ui.applyStatus(sel, i, status)
-        val moved = idea != null && owner != null && owner.id != sel.id
-        var d = before
-        if (moved) d = d.with(owner!!.copy(ideas = owner.ideas.filter { it.id != i.id }))
-        val target = d.person(sel.id)!!
-        d = d.with(target.copy(ideas = if (target.ideas.any { it.id == i.id }) target.ideas.map { if (it.id == i.id) i else it } else target.ideas + i))
-        Store.set(d); Ui.sheet = null
+        val moved = idea != null && owner?.id != sel?.id
+        Store.set(before.place(i, sel?.id)); Ui.sheet = null
         if (status == St.GIVEN && prev != St.GIVEN) Ui.confetti++
-        Ui.say(when { idea == null -> "Добавено в идеите за ${sel.name}"; prev != status -> Ui.statusMsg(status); moved -> "Преместено при ${sel.name}"; else -> "Идеята е запазена" }, before)
+        Ui.say(when { idea == null -> if (sel == null) "Добавено в общите идеи" else "Добавено в идеите за ${sel.name}"; prev != status -> Ui.statusMsg(status); moved -> if (sel == null) "Вече е без човек" else if (owner == null) "Свързано с ${sel.name}" else "Преместено при ${sel.name}"; else -> "Идеята е запазена" }, before)
     }
 
     SheetHead(if (idea == null) "Нова идея" else "Редакция на идея")
     Body {
         Lbl("За кого", modifier = Modifier.padding(top = 6.dp))
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            people.forEach { q ->
-                val on = q.id == sel.id
+            // При свързана идея човекът е пръв, а „Без човек“ – веднага след него.
+            val none: @Composable () -> Unit = {
+                val on = sel == null
+                Row(Modifier.press { selId = null; if (status == St.GIVEN) status = St.BOUGHT }.clip(CircleShape).background(if (on) C.primarySoft else C.surface).border(if (on) 2.dp else 1.dp, if (on) C.primary else C.line, CircleShape).height(46.dp).padding(start = 6.dp, end = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(Modifier.size(34.dp).clip(CircleShape).background(C.surface2), contentAlignment = Alignment.Center) { Ic("bulb", C.ink2, 18.dp) }
+                    T("Без човек", 14.5.sp, 500, if (on) C.primaryInk else C.ink, max = 1); if (on) Ic("check", C.primaryInk, 18.dp)
+                }
+            }
+            if (owner == null) none()
+            people.sortedBy { if (it.id == owner?.id) 0 else 1 }.forEach { q ->
+                val on = q.id == sel?.id
                 Row(Modifier.press { selId = q.id }.clip(CircleShape).background(if (on) C.primarySoft else C.surface).border(if (on) 2.dp else 1.dp, if (on) C.primary else C.line, CircleShape).height(46.dp).padding(start = 6.dp, end = 14.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { Avatar(q, 34.dp, 14.sp); T(q.name, 14.5.sp, 500, if (on) C.primaryInk else C.ink, Modifier.widthIn(max = 170.dp), max = 1); if (on) Ic("check", C.primaryInk, 18.dp) }
+                if (q.id == owner?.id) none()
             }
         }
+        if (sel == null) Help("Идеята остава в общия списък. Можеш да я свържеш с човек и по-късно.")
         // Снимката: голяма горе, докосни за цял екран.
         if (photo.isNotEmpty()) Box(Modifier.padding(top = 14.dp).fillMaxWidth().height(210.dp).clip(RoundedCornerShape(20.dp)).background(if (C.dark) C.surface2 else Color.White).border(1.dp, C.line, RoundedCornerShape(20.dp))) {
             Photo(photo, Modifier.fillMaxSize().press("Виж снимката", 1f) { Ui.photo = photo }, 1000, ContentScale.Fit)
@@ -333,7 +341,7 @@ fun ColumnScope.IdeaSheet(pid: String?, idea: Idea?, draft: Draft?) {
         Fld("Идея") {
             Input(text, { text = it; textErr = false }, "Какво да подариш?", bad = textErr, focus = fr)
             if (textErr) Err("Напиши идеята.")
-            val hit = if (text.trim().length >= 3) sel.givenList.firstOrNull { it.id != idea?.id && Catalog.similar(text, it.text) } else null
+            val hit = if (text.trim().length >= 3) sel?.givenList?.firstOrNull { it.id != idea?.id && Catalog.similar(text, it.text) } else null
             if (hit != null) Help("Прилича на „${hit.text}“, подарено ${hit.givenDate?.let { "през ${it.year}" } ?: "преди"}.", warn = true, icon = "history")
         }
         Fld("Линк", "от магазина") {
@@ -356,14 +364,14 @@ fun ColumnScope.IdeaSheet(pid: String?, idea: Idea?, draft: Draft?) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Fld("Цена", modifier = Modifier.weight(1f)) { Input(price, { price = it; priceErr = false }, "0", suffix = "€", keyboard = KeyboardType.Decimal, bad = priceErr, max = 10) }
             val labels = (occs.map { it.label } + occ).filter { it.isNotEmpty() }.distinct()
-            Fld("Повод", modifier = Modifier.weight(1.4f)) { Select(labels + "Без повод", if (occ.isEmpty()) labels.size else labels.indexOf(occ), "Повод", icon = if (occ.isEmpty()) "cal" else Occs.icon(occ)) { occ = labels.getOrElse(it) { "" } } }
+            if (sel != null) Fld("Повод", modifier = Modifier.weight(1.4f)) { Select(labels + "Без повод", if (occ.isEmpty()) labels.size else labels.indexOf(occ), "Повод", icon = if (occ.isEmpty()) "cal" else Occs.icon(occ)) { occ = labels.getOrElse(it) { "" } } }
         }
         if (priceErr) Err("Въведи цена с цифри, например 24.")
         val o = occs.firstOrNull { it.label == occ }
-        if (o != null) Help("Купено за ${Occs.forText(occ)}: " + eur(Occs.spent(sel, o)) + (if (sel.hasBudget) " от ${eur(sel.budget!!)}" else ""))
+        if (sel != null && o != null) Help("Купено за ${Occs.forText(occ)}: " + eur(Occs.spent(sel, o)) + (if (sel.hasBudget) " от ${eur(sel.budget!!)}" else ""))
         Fld("Бележка") { Input(note, { note = it }, "Размер, цвят, къде се продава…", tall = true, max = 500) }
-        if (sel.sizes.any) Help("Размери: " + listOf("дрехи" to sel.sizes.clothes, "обувки" to sel.sizes.shoes, "пръстен" to sel.sizes.ring, "" to sel.sizes.other).filter { it.second.isNotBlank() }.joinToString(" · ") { (it.first + " " + it.second).trim() }, icon = "ruler")
-        Fld("Статус") { Seg(listOf("bulb" to "Идея", "cart" to "Купен", "gift" to "Подарен"), status.ordinal) { status = St.entries[it] } }
+        if (sel != null && sel.sizes.any) Help("Размери: " + listOf("дрехи" to sel.sizes.clothes, "обувки" to sel.sizes.shoes, "пръстен" to sel.sizes.ring, "" to sel.sizes.other).filter { it.second.isNotBlank() }.joinToString(" · ") { (it.first + " " + it.second).trim() }, icon = "ruler")
+        Fld("Статус") { Seg(listOf("bulb" to "Идея", "cart" to "Купен", "gift" to "Подарен").take(if (sel == null) 2 else 3), status.ordinal) { status = St.entries[it] } }
         AnimatedVisibility(status == St.GIVEN) {
             val g = given ?: LocalDate.now(); val now = LocalDate.now(); val years = (now.year downTo now.year - 25).toList()
             Fld("Кога е подарен") {
@@ -374,9 +382,38 @@ fun ColumnScope.IdeaSheet(pid: String?, idea: Idea?, draft: Draft?) {
                 }
             }
         }
-        if (idea != null && owner != null) Danger("Изтрий идеята") { val b = Store.db; Store.set(b.with(owner.copy(ideas = owner.ideas.filter { it.id != idea.id }))); Ui.sheet = null; Ui.say("Идеята е изтрита", b) }
+        if (idea != null) Danger("Изтрий идеята") { val b = Store.db; Store.set(b.drop(idea.id)); Ui.sheet = null; Ui.say("Идеята е изтрита", b) }
     }
     Foot("Запази идеята") { save() }
+}
+
+// ================= За кого е =================
+@Composable
+fun ColumnScope.BindSheet(idea: Idea, give: Boolean) {
+    val people = Store.db.people.map { it to Occs.next(it) }.sortedWith(compareBy({ it.second?.days ?: 9999 }, { it.first.name }))
+    SheetHead(if (give) "На кого го подари?" else "За кого е?")
+    Row(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(C.surface2).padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (idea.photo.isNotEmpty()) Photo(idea.photo, Modifier.size(44.dp).clip(RoundedCornerShape(11.dp)), 160)
+        else Box(Modifier.size(44.dp).clip(RoundedCornerShape(11.dp)).background(C.surface), contentAlignment = Alignment.Center) { Ic("gift", C.primary, 22.dp) }
+        T(idea.text, 15.sp, 600, modifier = Modifier.weight(1f), max = 2)
+        idea.price?.let { T(eur(it), 15.sp, 700, max = 1) }
+    }
+    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+        people.forEachIndexed { n, (p, o) ->
+            // За да не подариш същото втори път.
+            val had = p.givenList.firstOrNull { Catalog.similar(idea.text, it.text) }
+            Row(Modifier.fillMaxWidth().appear(n).press(scale = .985f) { Ui.bind(idea, p, give) }.heightIn(min = 68.dp).padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Avatar(p, 44.dp, 17.sp)
+                Column(Modifier.weight(1f)) {
+                    T(p.name, 16.sp, 600, max = 1)
+                    if (had != null) T("Вече си подарил „${had.text}“", 13.sp, 500, C.gold, max = 2)
+                    else T(o?.let { "${it.label}, ${it.date.long()}" } ?: "Няма зададен повод", 13.sp, 400, C.ink3, max = 1)
+                }
+                Days(o?.days)
+            }
+        }
+    }
+    Row(Modifier.navigationBarsPadding().padding(horizontal = 20.dp, vertical = 12.dp)) { Btn("Нов човек", "plus", K.TONAL, Modifier.fillMaxWidth()) { Ui.sheet = Sheet.PersonEdit(null, bind = idea, give = give) } }
 }
 
 @Composable
@@ -393,7 +430,8 @@ fun ColumnScope.MenuSheet(p: Person) {
 
 @Composable
 fun ColumnScope.RestoreSheet() {
-    val ctx = LocalContext.current; val scope = rememberCoroutineScope(); val n = Store.db.people.size
+    val ctx = LocalContext.current; val scope = rememberCoroutineScope(); val n = Store.db.people.size; val f = Store.db.free.size
+    val now = plural(n, "човек", "души") + (if (f > 0) " и " + plural(f, "идея", "идеи") + " без човек" else "")
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
         if (u != null) scope.launch {
             val b = Store.db
@@ -402,7 +440,7 @@ fun ColumnScope.RestoreSheet() {
         }
     }
     SheetHead("Възстановяване")
-    T(if (n == 0) "Избери архив (.zip) или стар архив (.json) от предишната версия." else "Данните от архива ще заменят сегашните (${plural(n, "човек", "души")}). След това можеш да натиснеш „Отмени“.", 15.sp, 400, C.ink2, Modifier.padding(horizontal = 20.dp), 1.5f)
+    T(if (Store.db.empty) "Избери архив (.zip) или стар архив (.json) от предишната версия." else "Данните от архива ще заменят сегашните ($now). След това можеш да натиснеш „Отмени“.", 15.sp, 400, C.ink2, Modifier.padding(horizontal = 20.dp), 1.5f)
     Foot("Избери архив") { open.launch(arrayOf("*/*")) }
 }
 
