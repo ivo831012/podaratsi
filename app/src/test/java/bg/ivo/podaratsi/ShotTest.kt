@@ -50,7 +50,7 @@ class ShotTest {
         Ui.back(); Ui.go(Scr.Christmas); shot("$t-09-xmas")
         Ui.back(); Ui.tab = Tab.OCC; shot("$t-10-occ")
         Ui.tab = Tab.IDEAS; shot("$t-11-ideas")
-        Ui.update = UpdateInfo("2.0.99", 99, "https://x", "Поправки по снимките"); Ui.tab = Tab.SETTINGS; shot("$t-12-settings"); Ui.update = null
+        Ui.update = UpdateInfo("2.0.99", 99, "Поправки по снимките", "https://x", 9000000L); Ui.tab = Tab.SETTINGS; shot("$t-12-settings"); Ui.update = null
         if (t == "light") { Ui.tab = Tab.PEOPLE; Ui.crop = Ui.Crop(pic(true)) {}; shot("$t-13-crop"); Ui.crop = null; Ui.photo = pot; shot("$t-14-view"); Ui.photo = ""; Ui.sheet = Sheet.PersonEdit(null); shot("$t-15-new") }
     }
     @Test fun light() = run("light")
