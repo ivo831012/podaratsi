@@ -41,12 +41,12 @@ S=f'am start -a android.intent.action.SEND -t image/png --eu android.intent.extr
 # без хора: първо човек, после споделеното
 P(sh(S+f' -d {u} --grant-read-uri-permission')); time.sleep(4); shot('a-first')
 b=[b for t,c,b in nodes() if 'EditText' in c][0]; sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); sh('input text Ivan'); time.sleep(1); tap('Запази',last=True,w=5); shot('b-idea'); P(texts()[:30])
-if any('Allow' in x for x in texts()): tap('Allow',w=3); shot('b2')
+if any('Allow' in x for x in texts()): tap('=Allow',w=3); shot('b2')
 ok('споделената снимка влиза', any('Виж снимката' in x for x in texts())); tap('Виж снимката',w=3); shot('c-viewer'); tap('Затвори',last=True)
 b=[b for t,c,b in nodes() if 'EditText' in c][0]; sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); sh('input text Vase'); sh('input keyevent 4'); time.sleep(1); tap('Запази идеята',w=2); shot('d-saved')
 sh(S); time.sleep(2.5); shot('e-noaccess'); sh('input keyevent 4'); time.sleep(1)
 tap('Снимай',w=6); shot('f-camera'); P(texts()[:20])
 for q in ('NEXT','Next','Allow','While using'): 
-    if any(q in x for x in texts()): tap(q,w=3)
+    if any(q == x for x in texts()): tap('='+q,w=3)
 sh('input keyevent 27'); time.sleep(5); shot('g-shutter'); P(texts()[:20])
 tap('Done',w=5); shot('h-after'); P(texts()[:20]); ok('няма срив','FATAL' not in sh('logcat -d -b crash'))
