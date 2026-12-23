@@ -20,21 +20,38 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - name: Build
+      - name: Font
+        run: |
+          mkdir -p app/src/main/res/font
+          curl -fsSL -o app/src/main/res/font/roboto.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/roboto/Roboto%5Bwdth%2Cwght%5D.ttf"
+      - name: Test and build
         env:
           BUILD_NUMBER: ${{ github.run_number }}
-        run: gradle :app:assembleRelease --no-daemon
+        run: |
+          set -o pipefail
+          gradle :app:testReleaseUnitTest :app:assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log
       - name: Rename
         run: cp app/build/outputs/apk/release/app-release.apk Podaratsi.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Podaratsi-apk
-          path: Podaratsi.apk
       - name: Publish release
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Подаръци 1.0.${{ github.run_number }}
+          tag_name: v2.0.${{ github.run_number }}
+          name: Подаръци 2.0.${{ github.run_number }}
           make_latest: true
           files: Podaratsi.apk
-          body: Свали Podaratsi.apk и го отвори на телефона, за да го инсталираш.
+          body: |
+            ${{ github.event.head_commit.message }}
+
+            Свали Podaratsi.apk и го отвори на телефона, или обнови от самото приложение (Настройки → Обновяване). Данните остават.
+      - name: Report status
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+        run: |
+          mkdir -p /tmp/st && cd /tmp/st && git init -q && git checkout -q -b ci-status
+          echo "run=${{ github.run_number }} sha=${{ github.sha }} status=$RESULT" > status.txt
+          if [ -f "$GITHUB_WORKSPACE/build.log" ]; then grep -E "^e: |error:|FAILED|BUILD|Test.*>|expected|Exception|Could not" "$GITHUB_WORKSPACE/build.log" | head -150 > errors.txt; tail -80 "$GITHUB_WORKSPACE/build.log" > tail.txt; fi
+          for f in $GITHUB_WORKSPACE/app/build/test-results/testReleaseUnitTest/*.xml $GITHUB_WORKSPACE/app/shots/*.png; do [ -f "$f" ] && cp "$f" .; done
+          git add -A && git -c user.name=ci -c user.email=ci@local commit -qm "status ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-status
