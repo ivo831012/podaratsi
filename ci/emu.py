@@ -33,6 +33,7 @@ def wait(q,s=60):
     P('НЕ ДОЧАКАХ',q,texts()[:20]); return False
 def ok(n,c): P(('OK  ' if c else 'FAIL ')+n)
 A='bg.ivo.podaratsi'
+sh('settings put global hide_error_dialogs 1'); time.sleep(20)
 P(sp.run(['adb','install','Podaratsi.apk'],capture_output=True,text=True).stdout)
 sh(f'monkey -p {A} -c android.intent.category.LAUNCHER 1'); wait('Добави първия',60)
 sp.run(['adb','push','sample.png','/sdcard/Pictures/s.png']); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(3)
