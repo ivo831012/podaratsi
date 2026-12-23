@@ -332,7 +332,7 @@ fun IdeaCard(p: Person?, i: Idea, withName: Boolean = false, n: Int = 0) {
             if (note.isNotEmpty()) T(note, 13.sp, 400, C.ink3, Modifier.padding(top = 3.dp), max = 1)
             if (store.isNotEmpty()) Row(Modifier.padding(top = 3.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) { Ic("link", C.primary, 14.dp); T(store, 12.5.sp, 500, C.primary, max = 1) }
             if (p == null) Row(Modifier.press("Свържи с човек", .94f) { Ui.sheet = Sheet.Bind(i) }.padding(top = 6.dp, bottom = 4.dp).clip(CircleShape).background(C.primarySoft).heightIn(min = 34.dp).padding(start = 10.dp, end = 14.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) { Ic("users", C.primaryInk, 16.dp, stroke = 2f); T("Свържи с човек", 13.sp, 600, C.primaryInk, max = 1) }
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) { Ic("users", C.primaryInk, 16.dp, stroke = 2f); T("Свържи", 13.sp, 600, C.primaryInk, max = 1) }
         }
         Column(horizontalAlignment = Alignment.End) { i.price?.let { T(eur(it), 16.sp, 700, max = 1) }; StatusPill(p, i) }
     }

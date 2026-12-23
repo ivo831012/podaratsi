@@ -194,6 +194,8 @@ private fun SheetHost() {
     var last by remember { mutableStateOf<Sheet?>(null) }
     var n by remember { mutableIntStateOf(0) }
     LaunchedEffect(s) { if (s != null && s != last) { last = s; n++ } else if (s == null) { delay(260); if (Ui.sheet == null) last = null } }
+    // Старото съобщение не бива да закрива новия лист.
+    LaunchedEffect(s) { if (s != null) Ui.snack = null }
     val show = s ?: last
     AnimatedVisibility(s != null, enter = fadeIn(tween(200)), exit = fadeOut(tween(200))) {
         Box(Modifier.fillMaxSize().background(C.scrim).press("Затвори", 1f) { Ui.sheet = null })

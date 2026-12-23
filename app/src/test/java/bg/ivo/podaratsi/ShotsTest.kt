@@ -59,7 +59,7 @@ class ShotsTest {
         tap("Отмени"); assertEquals(d.free, Store.db.free); assertEquals(d.people, Store.db.people)
         tap("Ваза от цветно стъкло"); shot("14-redakciya-bez-chovek")
         tap("Иван"); shot("15-izbran-ivan"); tap("Запази идеята"); assertTrue(Store.db.person("p2")!!.ideas.any { it.id == "f1" })
-        tap("Ваза от цветно стъкло"); shot("16-svarzana"); r.onNodeWithText("Без човек", useUnmergedTree = false).let { }
+        tap("Ваза от цветно стъкло"); shot("16-svarzana"); 
         ui { Store.set(Store.db.place(Store.db.person("p2")!!.ideas.first { it.id == "f1" }, null)); Ui.sheet = null }
         // Купена идея без човек → „Подарен“ пита на кого.
         reset(d); tap("Купен, избери на кого го подари"); shot("17-na-kogo")

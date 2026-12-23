@@ -314,7 +314,7 @@ fun ColumnScope.IdeaSheet(pid: String?, idea: Idea?, draft: Draft?) {
     Body {
         Lbl("За кого", modifier = Modifier.padding(top = 6.dp))
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            // Свързаната идея е по-напред от „Без човек“, за да се вижда за кого е.
+            // При свързана идея човекът е пръв, а „Без човек“ – веднага след него.
             val none: @Composable () -> Unit = {
                 val on = sel == null
                 Row(Modifier.press { selId = null; if (status == St.GIVEN) status = St.BOUGHT }.clip(CircleShape).background(if (on) C.primarySoft else C.surface).border(if (on) 2.dp else 1.dp, if (on) C.primary else C.line, CircleShape).height(46.dp).padding(start = 6.dp, end = 14.dp),
@@ -328,8 +328,8 @@ fun ColumnScope.IdeaSheet(pid: String?, idea: Idea?, draft: Draft?) {
                 val on = q.id == sel?.id
                 Row(Modifier.press { selId = q.id }.clip(CircleShape).background(if (on) C.primarySoft else C.surface).border(if (on) 2.dp else 1.dp, if (on) C.primary else C.line, CircleShape).height(46.dp).padding(start = 6.dp, end = 14.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { Avatar(q, 34.dp, 14.sp); T(q.name, 14.5.sp, 500, if (on) C.primaryInk else C.ink, Modifier.widthIn(max = 170.dp), max = 1); if (on) Ic("check", C.primaryInk, 18.dp) }
+                if (q.id == owner?.id) none()
             }
-            if (owner != null) none()
         }
         if (sel == null) Help("Идеята остава в общия списък. Можеш да я свържеш с човек и по-късно.")
         // Снимката: голяма горе, докосни за цял екран.
