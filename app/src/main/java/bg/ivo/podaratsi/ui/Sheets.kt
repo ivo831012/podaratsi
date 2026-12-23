@@ -289,7 +289,10 @@ fun ColumnScope.IdeaSheet(pid: String?, idea: Idea?, draft: Draft?) {
         }
     }
     LaunchedEffect(Unit) {
-        if (draft?.image != null) withContext(Dispatchers.IO) { Store.decode(ctx, draft.image, 1400)?.let { Store.savePhoto(it) } }?.let { photo = it }
+        if (draft?.image != null) {
+            val f = withContext(Dispatchers.IO) { Store.decode(ctx, draft.image, 1400)?.let { Store.savePhoto(it) } }
+            if (f != null) photo = f else Ui.say("Не успях да прочета снимката")
+        }
         if (draft != null && draft.url.isNotEmpty()) read(draft.url, shared = true)
         else if (idea == null) { delay(350); runCatching { fr.requestFocus() } }
     }
